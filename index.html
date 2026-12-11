@@ -38,8 +38,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="ghatal-voter-search.css">
 
     <style>
         :root {
@@ -280,21 +282,6 @@
         }
         .standalone-emergency-card:active { transform: scale(0.985); }
         
-        .standalone-cyber-card {
-            background: linear-gradient(135deg, #fefce8, #fef08a) !important;
-            border: 2px solid #eab308 !important;
-            border-radius: 14px;
-            padding: 11px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            box-shadow: 0 3px 10px rgba(234, 179, 8, 0.15);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-        .standalone-cyber-card:active { transform: scale(0.985); }
-
         .sec-left { display: flex; align-items: center; gap: 12px; }
         .sec-icon {
             width: 38px; height: 38px;
@@ -396,8 +383,6 @@
         [data-theme="dark"] .standalone-emergency-card { background: #1e151b !important; border-color: #ef4444 !important; }
         [data-theme="dark"] .standalone-emergency-card .sec-title { color: #fca5a5 !important; }
         [data-theme="dark"] .standalone-emergency-card .sec-icon { background: #7f1d1d !important; }
-        [data-theme="dark"] .standalone-cyber-card { background: #281c07 !important; border-color: #ca8a04 !important; }
-
         /* কার্ড লেআউট */
         .app-view-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .app-view-list { display: flex; flex-direction: column; gap: 8px; }
@@ -607,7 +592,7 @@
         [data-theme="dark"] .wb-tab-btn.active {
             background: #2563eb; border-color: #2563eb;
         }
-        
+
         /* স্পিনার অ্যানিমেশন */
         @keyframes scanSpin { 100% { transform: rotate(360deg); } }
 </style>
@@ -846,16 +831,16 @@
                 </div>
             </div>
 
-            <!-- Cyber Safety Category -->
+            <!-- Ghatal Municipality -->
 <div class="category-group soft-cat-amber"
-     id="groupCyberSafety">
+     id="groupGhatalMunicipality">
 
   <div class="category-header"
-       onclick="toggleCategory('groupCyberSafety')">
+       onclick="toggleCategory('groupGhatalMunicipality')">
 
     <div class="category-header-title">
-      <div class="category-icon-badge">🛡️</div>
-      <span>Updating...</span>
+      <div class="category-icon-badge">🏛️</div>
+      <span>ঘাটাল পৌরসভা</span>
     </div>
 
     <span class="material-symbols-outlined category-arrow">
@@ -865,8 +850,14 @@
   </div>
 
   <div class="category-body">
-    <div id="serviceGridCyber" class="app-view-grid">
-      <!-- Google Sheets থেকে Cyber Card আসবে -->
+    <div class="app-view-grid">
+      <div id="service_ghatal_voter_search" class="service-card clr-blue" onclick="openGhatalModal()" data-keywords="ghatal municipality ghatal voter list voter search ghatal municipality voter search ঘাটাল পৌরসভা ঘাটাল পৌরসভা ভোটার তালিকা ঘাটাল ভোটার তালিকা ভোটার লিস্ট ঘাটাল">
+        <div class="icon-circle">🏛️</div>
+        <div class="card-info">
+          <div class="card-title">ঘাটাল পৌরসভা — ভোটার তালিকা</div>
+          <div class="card-dept">SIR Final Roll – Rev 2 – 2026 • পার্ট ১২৯</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1266,70 +1257,117 @@
             <p id="cyberAlertContent" style="font-size: 15px; color: #92400e; line-height: 1.7; font-weight: 700; text-align: left; padding: 12px; background: #fef3c7; border-radius: 12px; margin-bottom: 0;">
                 <!-- জাভাস্ক্রিপ্ট দিয়ে শব্দগুলো এখানে বসবে -->
             </p>
+            <div style="font-size: 13.5px; font-weight: 800; color: #dc2626; margin: 14px 0 10px; text-align: center;">🚨 সাইবার ক্রাইম হেল্পলাইন</div>
+            <div style="display: flex; flex-direction: column; gap: 8px; text-align: left;">
+                <div class="sub-card-row" style="background: #fff1f2; border-color: #fecdd3; margin-bottom: 0;">
+                    <div class="bs-info">
+                        <span class="bs-title" style="color: #9f1239;">জাতীয় টোল-ফ্রি (National)</span>
+                        <span class="bs-desc">যেকোনো ফ্রড হলে সাথে সাথে কল করুন</span>
+                    </div>
+                    <a href="tel:1930" class="bs-btn btn-call" style="background: #e11d48;"><span class="material-symbols-outlined" style="font-size: 15px;">call</span> 1930</a>
+                </div>
+                <div class="sub-card-row" style="background: #eff6ff; border-color: #bfdbfe; margin-bottom: 0;">
+                    <div class="bs-info">
+                        <span class="bs-title" style="color: #1e40af;">লালবাজার সাইবার সেল</span>
+                        <span class="bs-desc">কলকাতা পুলিশ (Cyber Crime Branch)</span>
+                    </div>
+                    <a href="tel:03322143000" class="bs-btn btn-call" style="background: #2563eb;"><span class="material-symbols-outlined" style="font-size: 15px;">call</span> Call</a>
+                </div>
+            </div>
         </div>
     </div>
-    
-    <!-- সাইবার স্ক্যাম চেকার (লিংক ও স্ক্রিনশট স্ক্যানার) -->
-    <div id="cyberCheckModal" class="modal-overlay" onclick="closeModal('cyberCheckModal')">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <h3><span class="material-symbols-outlined" style="color:#ca8a04;">security</span> সাইবার স্ক্যাম চেকার</h3>
-                <button class="modal-close" onclick="closeModal('cyberCheckModal')">&times;</button>
+
+    <!-- ঘাটাল পৌরসভা ভোটার অনুসন্ধান: মূল prototype layout, তবে তালিকার ডেটা অনুপস্থিত -->
+    <div id="ghatalModal" class="ghatal-modal-overlay" onclick="closeGhatalModal()">
+        <div id="ghatalModalBox" class="ghatal-modal-box" role="dialog" aria-modal="true" aria-labelledby="ghatalModalTitle" onclick="event.stopPropagation()">
+            <div id="ghatalMainHeader" class="ghatal-modal-header">
+                <div>
+                    <h3 id="ghatalModalTitle" style="margin: 0; font-size: 17px;">🏛️ ঘাটাল পৌরসভা</h3>
+                    <small id="ghatalSubTitle" style="color: #cbd5e1;">নাগরিক পরিষেবা মেনু</small>
+                </div>
+                <button class="ghatal-close-btn" onclick="closeGhatalModal()" aria-label="বন্ধ করুন">✕</button>
             </div>
-            <div class="modal-scroll-area">
-                <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 15px; font-weight: 600;">
-                    পরিচিত ঠিকানা ও URL-এর ঝুঁকি পরীক্ষা করুন। যাচাই চাপলে লিংকটি Google Web Risk-এ পাঠানো হবে। ব্যক্তিগত token-সহ লিংক দেবেন না। ফল ভুলও হতে পারে; কোনো ফলই নিরাপত্তার নিশ্চয়তা নয়।
-                </p>
 
-                <!-- লিংক ইনপুট -->
-                <div style="margin-bottom: 12px;">
-                    <label style="font-size: 12px; font-weight: 800; color: var(--text-main); margin-bottom: 5px; display: block;">🔗 ওয়েবসাইট লিংক পেস্ট করুন:</label>
-                    <input type="url" id="cyberLinkInput" placeholder="যেমন: https://offer-free.com" style="width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--card-border); outline: none; font-size: 13.5px; background: var(--bg-color); color: var(--text-main);">
-                </div>
-
-                <!-- স্ক্রিনশট আপলোড -->
-                <div style="margin-bottom: 15px;">
-                    <label style="font-size: 12px; font-weight: 800; color: var(--text-main); margin-bottom: 5px; display: block;">📷 অথবা স্ক্রিনশট আপলোড করুন:</label>
-                    <label style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 90px; border: 2px dashed #94a3b8; border-radius: 12px; background: #f8fafc; cursor: pointer; color: #64748b;">
-                        <span class="material-symbols-outlined" style="font-size: 28px; margin-bottom: 4px;">cloud_upload</span>
-                        <span id="cyberFileName" style="font-size: 12px; font-weight: 600;">ছবি নির্বাচন করুন (স্বয়ংক্রিয় বিশ্লেষণ নেই)</span>
-                        <input type="file" id="cyberFileInput" accept="image/*" style="display: none;" onchange="document.getElementById('cyberFileName').innerText = this.files[0] ? this.files[0].name : 'ছবি নির্বাচন করুন'">
-                    </label>
-                </div>
-
-                <!-- স্ক্যান বাটন -->
-                <button onclick="triggerCyberScan()" style="width: 100%; background: linear-gradient(135deg, #eab308, #ca8a04); color: #ffffff; border: none; padding: 12px; border-radius: 12px; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(202, 138, 4, 0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    <span class="material-symbols-outlined">search</span> লিংক যাচাই করুন
+            <div id="ghatalMenuView" class="ghatal-menu-view">
+                <button type="button" class="ghatal-menu-option" onclick="showGhatalVoterSearch()">
+                    <span style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 28px;">🔍</span>
+                        <span>
+                            <span style="display: block; font-size: 16px; font-weight: bold; color: #0f172a;">ভোটার লিস্ট নাম অনুসন্ধান</span>
+                            <span style="display: block; font-size: 12px; color: #475569; margin-top: 3px;">SIR Final Roll – Rev 2 – 2026 • পার্ট ১২৯</span>
+                        </span>
+                    </span>
+                    <span style="font-size: 18px; color: #1b365d; font-weight: bold;">➔</span>
                 </button>
+            </div>
 
-                <!-- রেজাল্ট বক্স -->
-                <div id="cyberScanResult" style="display: none; margin-top: 15px; padding: 12px; border-radius: 12px; background: #f0fdf4; border: 1.5px solid #bbf7d0; font-size: 13px;">
-                    <!-- Result logic will inject here -->
-                </div>
+            <div id="ghatalSearchView" class="ghatal-search-view">
+                <div class="ghatal-search-controls">
+                    <div class="ghatal-single-row-bar">
+                        <button type="button" onclick="backToGhatalMenu()" class="ghatal-back-btn">← Back</button>
 
-                <hr style="border: none; border-top: 1px dashed var(--card-border); margin: 20px 0;">
+                        <select id="ghatalRollSelect" class="ghatal-roll-select" onchange="loadGhatalAvailableParts()" aria-label="রোল নির্বাচন">
+                            <option value="2027" disabled>2027</option>
+                            <option value="2026" selected>2026</option>
+                            <option value="2002" disabled>2002</option>
+                        </select>
 
-                <!-- হেল্পলাইন নম্বর -->
-                <div style="font-size: 13.5px; font-weight: 800; color: #dc2626; margin-bottom: 10px; text-align: center;">🚨 সাইবার ক্রাইম হেল্পলাইন</div>
-                
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                    <div class="sub-card-row" style="background: #fff1f2; border-color: #fecdd3; margin-bottom: 0;">
-                        <div class="bs-info">
-                            <span class="bs-title" style="color: #9f1239;">জাতীয় টোল-ফ্রি (National)</span>
-                            <span class="bs-desc">যেকোনো ফ্রড হলে সাথে সাথে কল করুন</span>
+                        <div class="ghatal-part-picker">
+                            <button id="ghatalPartTrigger" type="button" class="ghatal-part-select" onclick="toggleGhatalPartPanel()" aria-haspopup="dialog" aria-expanded="false">
+                                <span id="ghatalPartTriggerText">All Part</span>
+                                <span style="font-size: 9px;">▼</span>
+                            </button>
+                            <div id="ghatalPartPanel" class="ghatal-part-panel" role="dialog" aria-label="পার্ট নির্বাচন">
+                                <div class="ghatal-part-filter-wrap">
+                                    <input id="ghatalPartFilterInput" type="text" class="ghatal-part-filter-input"
+                                           placeholder="Part নং বা স্কুলের নাম লিখুন (যেমন 128)..."
+                                           oninput="filterGhatalPartPanel(this.value)">
+                                </div>
+                                <div id="ghatalPartCheckboxes" class="ghatal-part-checkboxes"></div>
+                            </div>
                         </div>
-                        <a href="tel:1930" class="bs-btn btn-call" style="background: #e11d48;"><span class="material-symbols-outlined" style="font-size: 15px;">call</span> 1930</a>
+
+                        <div class="ghatal-autocomplete-wrapper">
+                            <span class="ghatal-left-search-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </span>
+                            <input id="ghatalSearchInput" class="ghatal-search-input" type="text" autocomplete="off" placeholder="নাম, অভিভাবক বা EPIC..." aria-label="ভোটার অনুসন্ধান" oninput="handleGhatalSearchInput()" onkeydown="if(event.key === 'Enter') searchGhatalVoters()">
+                            <div class="ghatal-input-actions">
+                                <button id="ghatalClearBtn" type="button" class="ghatal-clear-btn" title="মুছে ফেলুন" aria-label="অনুসন্ধান মুছুন" onclick="clearGhatalSearch()">✕</button>
+                                <button type="button" class="ghatal-send-btn" title="সার্চ করুন" aria-label="অনুসন্ধান করুন" onclick="searchGhatalVoters()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="ghatal-mic-btn" disabled title="মুখে বলে খুঁজুন" aria-label="ভয়েস অনুসন্ধান বন্ধ">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                                        <path d="M5 10a7 7 0 0 0 14 0"></path>
+                                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="ghatal-close-btn" style="width: 28px; height: 28px;" onclick="closeGhatalModal()" aria-label="বন্ধ করুন">✕</button>
                     </div>
 
-                    <div class="sub-card-row" style="background: #eff6ff; border-color: #bfdbfe; margin-bottom: 0;">
-                        <div class="bs-info">
-                            <span class="bs-title" style="color: #1e40af;">লালবাজার সাইবার সেল</span>
-                            <span class="bs-desc">কলকাতা পুলিশ (Cyber Crime Branch)</span>
-                        </div>
-                        <a href="tel:03322143000" class="bs-btn btn-call" style="background: #2563eb;"><span class="material-symbols-outlined" style="font-size: 15px;">call</span> Call</a>
+                    <ul class="ghatal-suggestion-list" aria-hidden="true"></ul>
+
+                    <div class="ghatal-list-count" role="status">
+                        SIR 2026 • All Part থেকে নাম বা EPIC লিখে অনুসন্ধান করুন
                     </div>
                 </div>
 
+                <div class="ghatal-results-area" role="status">
+                    <p class="ghatal-no-data">
+                        <strong>নাম বা EPIC লিখুন</strong>
+                        খালি অনুসন্ধান চালানো হবে না। চার অক্ষর লিখলেই স্বয়ংক্রিয়ভাবে মিল পাওয়া যাবে।
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -1833,344 +1871,10 @@
     </footer>
 
 </div>
-<script>
-function handleVoiceCommandLogic(text) {
-    const lowerText = text.toLowerCase();
-    
-    // ব্যবসার সাথে যুক্ত কি-ওয়ার্ড (যেখানে আপনার প্রফেশনাল সাহায্য লাগবে)
-    const requiresProHelp = ['ভুল', 'সংশোধন', 'নতুন', 'পিভিসি', 'pvc', 'কারেকশন', 'ঠিকানা', 'নাম চেঞ্জ', 'লিংক', 'আপডেট'];
-    const needsHelp = requiresProHelp.some(keyword => lowerText.includes(keyword));
 
-    // সাধারণ সেবার কি-ওয়ার্ড (যেগুলো অ্যাপের কার্ডে সরাসরি আছে)
-    const basicServices = ['ব্যালেন্স', 'স্ট্যাটাস', 'ডাউনলোড', 'গ্যাস', 'বিদ্যুৎ', 'বিল', 'পর্চা', 'খাজনা', 'চেক'];
-    const isBasic = basicServices.some(keyword => lowerText.includes(keyword));
-
-    // প্রশ্নবোধক বা ব্যাখ্যামূলক শব্দ (যেগুলোর জন্য সত্যিই AI দরকার)
-    const needsKnowledge = ['কীভাবে', 'কিভাবে', 'কোথায়', 'নিয়ম', 'ফর্ম', 'উপায়', 'পদ্ধতি', 'ডিটেইলস'];
-    const isQuestion = needsKnowledge.some(keyword => lowerText.includes(keyword));
-
-    const aiBox = document.getElementById('aiResultBox');
-    const aiText = document.getElementById('aiResultText');
-
-    if (needsHelp) {
-        // API কল বাঁচিয়ে অফলাইন স্মার্ট রেসপন্স
-        const displayMsg = "কাজটি অত্যন্ত জটিল। ⚠️ সামান্য ভুল আপনার আবেদন রিজেক্ট হতে পারে। তাই আমাদের সাথে অথবা যেকোনো ডিজিট্যাল সেবা কেন্দ্রে যোগাযোগ করুন।";
-        const audioMsg = "কাজটি অত্যন্ত জটিল। সামান্য ভুল আপনার আবেদন রিজেক্ট হতে পারে। তাই আমাদের সাথে অথবা যেকোনো ডিজিট্যাল সেবা কেন্দ্রে যোগাযোগ করুন।";
-        
-        if(aiBox && aiText) {
-            aiBox.style.display = 'block';
-            aiText.innerHTML = `<span style="color:#b45309; font-weight:700;">${displayMsg}</span>`;
-        }
-
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            let ut = new SpeechSynthesisUtterance(audioMsg);
-            ut.lang = 'bn-IN';
-            ut.rate = 0.9;
-            window.speechSynthesis.speak(ut);
-        }
-        
-        highlightSupportCard();
-    } 
-    else if (isBasic && !isQuestion) {
-        // সাধারণ সার্চ হলে শুধু কার্ড ফিল্টার হবে, API কল হবে না
-        const msg = "আপনার খোঁজা পরিষেবাটি নিচে দেওয়া হলো। কার্ডে ক্লিক করে সহজেই নিজে কাজটি করতে পারেন।";
-        if(aiBox && aiText) {
-            aiBox.style.display = 'block';
-            aiText.innerHTML = `<span style="color:#0f766e; font-weight:700;">${msg}</span>`;
-        }
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            let ut = new SpeechSynthesisUtterance(msg);
-            ut.lang = 'bn-IN';
-            ut.rate = 0.9;
-            window.speechSynthesis.speak(ut);
-        }
-    } 
-    else {
-        // শুধুমাত্র অজানা বা জটিল প্রশ্ন হলেই জেমিনি এআই-কে কল করা হবে
-        askGeminiAI(text);
-    }
-}
-
-function highlightSupportCard() {
-    const supportCard = document.getElementById('digitalSupportCard');
-    if(supportCard) {
-        setTimeout(() => {
-            supportCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            supportCard.style.transform = 'scale(1.03)';
-            supportCard.style.boxShadow = '0 0 25px rgba(37, 99, 235, 0.4)';
-            supportCard.style.border = '2px solid #2563eb';
-            
-            setTimeout(() => {
-                supportCard.style.transform = 'scale(1)';
-                supportCard.style.boxShadow = 'none';
-                supportCard.style.border = '1.5px solid #bfdbfe';
-            }, 4000); 
-        }, 800); 
-    }
-}
-
-// এআই ডেইলি লিমিট ও জেমিনি কল করার ফাংশন
-async function askGeminiAI(userQuery) {
-    const aiBox = document.getElementById('aiResultBox');
-    const aiText = document.getElementById('aiResultText');
-    
-    if(!aiBox || !aiText) return;
-
-    const MAX_AI_SEARCHES = 3; // দিনে ৩ বারের লিমিট সেট করা হলো
-    const todayDate = new Date().toLocaleDateString('en-GB'); 
-    
-    let aiUsage = JSON.parse(localStorage.getItem('userAiUsage')) || { date: todayDate, count: 0 };
-
-    if (aiUsage.date !== todayDate) {
-        aiUsage = { date: todayDate, count: 0 };
-    }
-
-    if (aiUsage.count >= MAX_AI_SEARCHES) {
-        aiBox.style.display = 'block';
-        aiText.innerHTML = '<span style="color:#d97706; font-weight: 700;">⚠️ আপনার আজকের ফ্রি AI সার্চ লিমিট শেষ হয়েছে। সাধারণ সার্চ ব্যবহার করুন অথবা কাল আবার চেষ্টা করুন।</span>';
-        
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            let ut = new SpeechSynthesisUtterance("আপনার আজকের ফ্রি এআই সার্চ লিমিট শেষ হয়েছে। সাধারণ সার্চ ব্যবহার করুন।");
-            ut.lang = 'bn-IN';
-            ut.rate = 0.9;
-            window.speechSynthesis.speak(ut);
-        }
-        return; 
-    }
-
-    aiBox.style.display = 'block';
-    aiText.innerHTML = '<span style="color:#0d9488;">একটু অপেক্ষা করুন, AI আপনার উত্তর তৈরি করছে... ⏳</span>';
-
-    try {
-        aiUsage.count += 1;
-        localStorage.setItem('userAiUsage', JSON.stringify(aiUsage));
-
-        const response = await fetch('/api/gemini', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query: userQuery })
-        });
-
-        const data = await response.json();
-
-        if (response.ok && data.reply) {
-            let formattedReply = data.reply.replace(/\n/g, '<br>');
-            formattedReply = formattedReply.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>'); 
-            aiText.innerHTML = formattedReply;
-
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                let cleanText = data.reply.replace(/[*#]/g, ''); 
-                let ut = new SpeechSynthesisUtterance(cleanText);
-                ut.lang = 'bn-IN';
-                ut.rate = 0.85;
-                window.speechSynthesis.speak(ut);
-            }
-        } else {
-            aiText.innerHTML = '<span style="color:#dc2626;">দুঃখিত, কোনো উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।</span>';
-        }
-    } catch (error) {
-        console.error("AI Fetch Error:", error);
-        aiText.innerHTML = '<span style="color:#dc2626;">সার্ভারে কোনো সমস্যা হয়েছে। দয়া করে একটু পর আবার চেষ্টা করুন।</span>';
-        
-        // সার্ভার এরর হলে লিমিট কাউন্ট ফেরত দেওয়া
-        aiUsage.count -= 1;
-        localStorage.setItem('userAiUsage', JSON.stringify(aiUsage));
-    }
-}
-</script>
-    
 <script>
 // ==========================================
-// 1. সাইবার স্ক্যাম স্ক্যানার লজিক
-// ==========================================
-const cyberVerifiedHosts = new Set([
-    'wbseba.vercel.app',
-    'test-wbseba.vercel.app'
-]);
-const cyberOfficialSuffixes = ['gov.in', 'nic.in', 'bank.in'];
-const cyberShortenerHosts = new Set([
-    'bit.ly', 'tinyurl.com', 't.co', 'cutt.ly', 'rb.gy', 'shorturl.at'
-]);
-
-function classifyCyberLink(rawValue) {
-    const raw = rawValue.trim();
-    if (!raw) return { level: 'unknown', reason: 'কোনো ওয়েবসাইটের ঠিকানা দেওয়া হয়নি।' };
-
-    const hasScheme = /^[a-z][a-z\d+.-]*:/i.test(raw);
-    const candidate = hasScheme ? raw : `https://${raw}`;
-    let parsed;
-    try {
-        parsed = new URL(candidate);
-    } catch (_) {
-        return { level: 'unknown', reason: 'ঠিকানাটি পড়া যাচ্ছে না। বানান ও সম্পূর্ণ URL যাচাই করুন।' };
-    }
-
-    if (!['http:', 'https:'].includes(parsed.protocol)) {
-        return { level: 'unknown', reason: 'এটি সাধারণ HTTP/HTTPS ওয়েব ঠিকানা নয়, তাই যাচাই করা যাচ্ছে না।' };
-    }
-
-    const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
-    if (!host) return { level: 'unknown', reason: 'লিংকে ওয়েবসাইটের হোস্টনেম নেই।' };
-
-    if (parsed.username || parsed.password) {
-        return { level: 'risk', reason: 'ঠিকানার মধ্যে username/password ঢোকানো আছে—এটি পরিচয় আড়াল করার কৌশল হতে পারে।' };
-    }
-    if (parsed.protocol === 'http:' && host !== 'localhost') {
-        return { level: 'risk', reason: 'HTTP সংযোগ এনক্রিপ্টেড নয়। এতে লগইন, OTP, PIN বা পেমেন্টের তথ্য দেবেন না। এটি নিজে থেকে স্ক্যাম প্রমাণ করে না।' };
-    }
-    if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.startsWith('[')) {
-        return { level: 'risk', reason: 'ওয়েবসাইটটি পরিচিত ডোমেইনের বদলে সরাসরি IP address ব্যবহার করছে। সংবেদনশীল তথ্য দেবেন না।' };
-    }
-
-    if (cyberVerifiedHosts.has(host)) {
-        return {
-            level: 'known',
-            normalizedUrl: parsed.href,
-            reason: 'এই হোস্টটি WBSEBA-র পরিচিত ঠিকানার তালিকায় আছে।'
-        };
-    }
-
-    const matchesOfficialEnding = cyberOfficialSuffixes.some(suffix => host === suffix || host.endsWith(`.${suffix}`));
-    if (parsed.protocol === 'https:' && matchesOfficialEnding) {
-        return {
-            level: 'known',
-            normalizedUrl: parsed.href,
-            reason: 'হোস্টনেমটি সরকারি/ব্যাংক ডোমেইনের পরিচিত ending-এর সাথে মেলে। তবু পুরো address মিলিয়ে নিন; এই পরীক্ষা পেজটি compromised কি না যাচাই করে না।'
-        };
-    }
-
-    if (cyberShortenerHosts.has(host) || host.split('.').some(label => label.startsWith('xn--'))) {
-        return {
-            level: 'caution',
-            normalizedUrl: parsed.href,
-            reason: 'লিংকটি shortener বা বিশেষভাবে লেখা domain ব্যবহার করছে, তাই আসল গন্তব্য এখানে নিশ্চিত করা যাচ্ছে না। খোলার আগে প্রেরকের কাছে যাচাই করুন।'
-        };
-    }
-
-    const trustedWords = ['gov.in', 'nic.in', 'bank.in', 'wbseba'];
-    if (trustedWords.some(word => host.includes(word))) {
-        return {
-            level: 'risk',
-            reason: 'ডোমেইনে পরিচিত সরকারি/ব্যাংক/WBSEBA নাম অনুকরণ করা হয়েছে, কিন্তু আসল যাচাইকৃত হোস্টের সাথে মেলে না। এটি নকল হওয়ার জোরালো সংকেত—লিংক খুলবেন না বা তথ্য দেবেন না। এই নিয়ম ভুল ইতিবাচক ফলও দিতে পারে।'
-        };
-    }
-
-    return {
-        level: 'unknown',
-        normalizedUrl: parsed.href,
-        reason: 'এই local পরীক্ষায় পরিচিত ঠিকানা বা স্পষ্ট ঝুঁকির সংকেত মেলেনি। এর মানে লিংকটি নিরাপদ প্রমাণিত নয়; OTP/PIN দেবেন না এবং প্রেরককে যাচাই করুন।'
-    };
-}
-
-function showCyberScanResult(resultBox, result) {
-    const styles = {
-        known: { background: '#f0fdf4', border: '#bbf7d0', icon: 'verified_user', iconColor: '#16a34a', title: 'পরিচিত ডোমেইন (সবুজ)' , titleColor: '#166534', textColor: '#15803d' },
-        caution: { background: '#fffbeb', border: '#fde68a', icon: 'info', iconColor: '#d97706', title: 'সতর্কতা—ঠিকানা যাচাই করুন', titleColor: '#92400e', textColor: '#b45309' },
-        unknown: { background: '#fffbeb', border: '#fde68a', icon: 'help', iconColor: '#d97706', title: 'অজানা ডোমেইন—নিরাপদ প্রমাণিত নয়', titleColor: '#92400e', textColor: '#b45309' },
-        risk: { background: '#fef2f2', border: '#fecaca', icon: 'warning', iconColor: '#dc2626', title: 'লাল সতর্কতা—উচ্চ ঝুঁকির সংকেত', titleColor: '#9f1239', textColor: '#be123c' }
-    };
-    const style = styles[result.level] || styles.unknown;
-    resultBox.style.display = 'block';
-    resultBox.style.background = style.background;
-    resultBox.style.borderColor = style.border;
-    const googleAttribution = result.googleAdvisory
-        ? '<div style="font-size:11px; margin-top:6px;"><a href="https://docs.cloud.google.com/web-risk/docs/advisory" target="_blank" rel="noopener noreferrer">Advisory provided by Google</a></div>'
-        : '';
-    resultBox.innerHTML = `
-        <div style="display:flex; gap:10px; align-items:flex-start;">
-            <span class="material-symbols-outlined" style="color:${style.iconColor}; font-size:24px;">${style.icon}</span>
-            <div>
-                <div style="color:${style.titleColor}; font-weight:800; font-size:14px;">${style.title}</div>
-                <div style="color:${style.textColor}; font-size:12px; margin-top:3px;">${result.reason}</div>
-                ${googleAttribution}
-            </div>
-        </div>`;
-}
-
-async function triggerCyberScan() {
-    const linkInput = document.getElementById('cyberLinkInput').value.trim();
-    const hasScreenshot = document.getElementById('cyberFileInput').files.length > 0;
-    const resultBox = document.getElementById('cyberScanResult');
-
-    if (!linkInput && !hasScreenshot) {
-        alert('অনুগ্রহ করে একটি ওয়েবসাইটের লিংক দিন।');
-        return;
-    }
-
-    if (linkInput) {
-        const localResult = classifyCyberLink(linkInput);
-        if (localResult.level === 'risk' || !localResult.normalizedUrl) {
-            showCyberScanResult(resultBox, localResult);
-            return;
-        }
-
-        resultBox.style.display = 'block';
-        resultBox.style.background = '#f8fafc';
-        resultBox.style.borderColor = '#cbd5e1';
-        resultBox.textContent = 'Google Web Risk-এর তালিকার সাথে লিংকটি মিলিয়ে দেখা হচ্ছে…';
-
-        try {
-            const response = await fetch('/api/check-url', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ url: localResult.normalizedUrl })
-            });
-            const data = await response.json().catch(() => ({}));
-
-            if (!response.ok || data.checked !== true) throw new Error(data.code || 'lookup_unavailable');
-
-            if (data.threatDetected === true) {
-                const threatLabels = {
-                    SOCIAL_ENGINEERING: 'phishing বা প্রতারণামূলক পেজ',
-                    MALWARE: 'malware ছড়ানোর পেজ',
-                    UNWANTED_SOFTWARE: 'অনাকাঙ্ক্ষিত software ছড়ানোর পেজ'
-                };
-                const labels = Array.isArray(data.threatTypes)
-                    ? data.threatTypes.map(type => threatLabels[type]).filter(Boolean)
-                    : [];
-                showCyberScanResult(resultBox, {
-                    level: 'risk',
-                    googleAdvisory: true,
-                    reason: `Google Web Risk এই লিংকটিকে সম্ভাব্য ঝুঁকিপূর্ণ হিসেবে চিহ্নিত করেছে${labels.length ? `: ${labels.join(', ')}` : ''}। লিংকটি খুলবেন না বা ব্যক্তিগত/আর্থিক তথ্য দেবেন না।`
-                });
-            } else if (localResult.level === 'known') {
-                showCyberScanResult(resultBox, {
-                    level: 'known',
-                    reason: `${localResult.reason} Google Web Risk-এর তালিকায় এই URL-এর কোনো মিল পাওয়া যায়নি। এটি নিরাপত্তার নিশ্চয়তা নয়।`
-                });
-            } else if (localResult.level === 'caution') {
-                showCyberScanResult(resultBox, {
-                    level: 'caution',
-                    reason: `${localResult.reason} Google Web Risk-এর তালিকায় কোনো মিল পাওয়া যায়নি, তবু গন্তব্য যাচাই করুন।`
-                });
-            } else {
-                showCyberScanResult(resultBox, {
-                    level: 'unknown',
-                    reason: 'Google Web Risk-এর তালিকায় এই URL-এর কোনো মিল পাওয়া যায়নি। এটি নিরাপদ প্রমাণ করে না; অজানা সাইটে OTP/PIN দেবেন না।'
-                });
-            }
-        } catch (_) {
-            const fallbackLevel = localResult.level === 'known' ? 'known' : 'unknown';
-            showCyberScanResult(resultBox, {
-                level: fallbackLevel,
-                reason: `Google-এর live check এখন পাওয়া যাচ্ছে না। ${localResult.reason} live check ছাড়া লিংকটি নিরাপদ বলে নিশ্চিত করা যাচ্ছে না।`
-            });
-        }
-        return;
-    }
-
-    showCyberScanResult(resultBox, {
-        level: 'caution',
-        reason: 'এই সংস্করণে স্ক্রিনশটের লেখা বা লিংক পড়া হয় না। ছবির লিংকটি উপরের ঘরে কপি করে যাচাই করুন; ছবিটি স্ক্যান হয়েছে বা নিরাপদ—এমন দাবি করা হচ্ছে না।'
-    });
-}
-
-// ==========================================
-// 2. সাইবার সতর্কবার্তা ও স্পিচ সিন্থেসিস
+// 1. সাইবার সতর্কবার্তা ও স্পিচ সিন্থেসিস
 // ==========================================
 const cyberAlertRawText = "সরকারি ওয়েবসাইটের শেষে .gov.in অথবা .nic.in থাকে। ভারতীয় সমস্ত ব্যাংকের ওয়েবসাইটে শেষে .bank.in হয়। ব্যক্তিগত তথ্য ও আধার ওটিপি দিয়ে অচেনা লিংকে ভেরিফাই করবেন না।";
 let cyberUtterance = null;
@@ -2402,6 +2106,438 @@ function openComingSoon(serviceName) {
         titleElem.innerText = serviceName;
     }
     openModal('comingSoonModal');
+}
+
+let ghatalVoterCache = {};
+let ghatalPartsCatalog = [];
+let ghatalSelectedParts = new Set();
+let ghatalAllPartsSelected = true;
+
+function normalizeGhatalText(value) {
+    return String(value || '')
+        .toLocaleLowerCase('bn')
+        .replace(/[\u200b-\u200d\uFEFF]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function escapeGhatalHtml(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+function getGhatalVoterField(voter, field) {
+    const aliases = {
+        name: ['name', 'Name'],
+        guardian: ['guardian', 'Guardian'],
+        relation: ['relation', 'Relation'],
+        epic: ['epic', 'EPIC'],
+        sn: ['sn', 'SN'],
+        part: ['partNo', 'Part No'],
+        gender: ['gender', 'Gender'],
+        age: ['age', 'Age'],
+        house: ['houseNo', 'House No']
+    };
+    const keys = aliases[field] || [field];
+    for (const key of keys) {
+        if (voter[key] !== undefined && voter[key] !== null) return voter[key];
+    }
+    return '';
+}
+
+async function loadGhatalAvailableParts() {
+    const yearSelect = document.getElementById('ghatalRollSelect');
+    if (!yearSelect) return;
+
+    const year = yearSelect.value || '2026';
+    let manifest = null;
+    let catalog = [];
+    try {
+        const response = await fetch('data/ghatal/manifest.json', { cache: 'no-store' });
+        if (response.ok) manifest = await response.json();
+    } catch (error) {
+        manifest = { '2026': ['129'], '2027': [], '2002': [] };
+    }
+    try {
+        const response = await fetch(`data/ghatal/${encodeURIComponent(year)}/parts.json`, { cache: 'no-store' });
+        if (response.ok) catalog = await response.json();
+    } catch (error) {
+        catalog = [];
+    }
+
+    ['2027', '2026', '2002'].forEach((availableYear) => {
+        const option = yearSelect.querySelector(`option[value="${availableYear}"]`);
+        if (option) option.disabled = !(manifest && Array.isArray(manifest[availableYear]) && manifest[availableYear].length);
+    });
+
+    ghatalPartsCatalog = Array.isArray(catalog) ? catalog : [];
+    const availableParts = manifest && Array.isArray(manifest[year]) ? manifest[year] : [];
+    ghatalPartsCatalog.forEach((part) => {
+        if (availableParts.includes(part.code) && part.status === 'pending') part.status = 'available';
+    });
+
+    ghatalSelectedParts.forEach((part) => {
+        if (!availableParts.includes(part)) ghatalSelectedParts.delete(part);
+    });
+
+    renderGhatalPartPanel();
+    updateGhatalPartTrigger();
+    if (ghatalAllPartsSelected || ghatalSelectedParts.size) loadGhatalPartData();
+    else clearGhatalSearch();
+}
+
+function toggleGhatalPartPanel(force) {
+    const panel = document.getElementById('ghatalPartPanel');
+    const trigger = document.getElementById('ghatalPartTrigger');
+    if (!panel || !trigger) return;
+    const open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+    panel.classList.toggle('open', open);
+    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function renderGhatalPartPanel() {
+    const container = document.getElementById('ghatalPartCheckboxes');
+    if (!container) return;
+    filterGhatalPartPanel(document.getElementById('ghatalPartFilterInput')?.value || '');
+}
+
+function filterGhatalPartPanel(query) {
+    const container = document.getElementById('ghatalPartCheckboxes');
+    if (!container) return;
+    const normalizedQuery = normalizeGhatalText(query);
+    let html = '';
+    if (!normalizedQuery) {
+        const allSelected = ghatalAllPartsSelected;
+        html += `
+            <label class="ghatal-part-check${allSelected ? ' active-part' : ''}">
+                <input type="checkbox" ${allSelected ? 'checked' : ''}
+                       onchange="selectAllGhatalParts(this.checked)">
+                <span>All Part</span>
+            </label>
+        `;
+    }
+    const filtered = ghatalPartsCatalog.filter((part) =>
+        `${part.code} ${part.station}`.toLocaleLowerCase('bn').includes(normalizedQuery)
+    );
+    html += filtered.map((part) => {
+        const available = part.status === 'available';
+        const checked = available && (ghatalAllPartsSelected || ghatalSelectedParts.has(part.code));
+        return `
+            <label class="ghatal-part-check${available ? '' : ' pending'}${checked ? ' active-part' : ''}">
+                <input type="checkbox" value="${escapeGhatalHtml(part.code)}"
+                       ${checked ? 'checked' : ''} ${available ? '' : 'disabled'}
+                       onchange="toggleGhatalPartSelection('${escapeGhatalHtml(part.code)}', this.checked)">
+                <span>${escapeGhatalHtml(part.code)} - ${escapeGhatalHtml(part.station)}</span>
+            </label>
+        `;
+    }).join('');
+    container.innerHTML = html || '<div class="ghatal-part-check pending">কোনো Part পাওয়া যায়নি</div>';
+}
+
+function selectAllGhatalParts(checked) {
+    ghatalAllPartsSelected = checked;
+    ghatalSelectedParts = new Set();
+    updateGhatalPartTrigger();
+    renderGhatalPartPanel();
+    if (checked) loadGhatalPartData();
+    else clearGhatalSearch();
+}
+
+function toggleGhatalPartSelection(code, checked) {
+    if (ghatalAllPartsSelected) {
+        ghatalAllPartsSelected = false;
+        ghatalSelectedParts = new Set(ghatalPartsCatalog
+            .filter((part) => part.status === 'available')
+            .map((part) => part.code));
+    }
+    if (checked) ghatalSelectedParts.add(code);
+    else ghatalSelectedParts.delete(code);
+    updateGhatalPartTrigger();
+    renderGhatalPartPanel();
+    loadGhatalPartData();
+}
+
+function updateGhatalPartTrigger() {
+    const triggerText = document.getElementById('ghatalPartTriggerText');
+    if (!triggerText) return;
+    const selected = [...ghatalSelectedParts].sort((a, b) => Number(a) - Number(b));
+    triggerText.textContent = ghatalAllPartsSelected ? 'All Part'
+        : selected.length === 0 ? 'No Part'
+        : selected.length === 1 ? `Part ${selected[0]}`
+        : `Part ${selected.join(',')}`;
+}
+
+async function loadGhatalPartData() {
+    const year = document.getElementById('ghatalRollSelect').value;
+    const selectedParts = ghatalAllPartsSelected
+        ? [...new Set(ghatalPartsCatalog.filter((part) => part.status === 'available').map((part) => part.code))]
+        : [...ghatalSelectedParts];
+    if (!year || !selectedParts.length) {
+        clearGhatalSearch();
+        return;
+    }
+
+    for (const part of selectedParts) {
+        const cacheKey = `${year}/${part}`;
+        if (ghatalVoterCache[cacheKey]) continue;
+        try {
+            const candidateUrls = [
+                `data/ghatal/${encodeURIComponent(year)}/${encodeURIComponent('Part_' + part + '.json')}`,
+                `data/ghatal/${encodeURIComponent(year)}/${encodeURIComponent(part + '.json')}`
+            ];
+            let data = null;
+            for (const url of candidateUrls) {
+                const response = await fetch(url, { cache: 'no-store' });
+                if (!response.ok) continue;
+                const candidate = await response.json();
+                if (Array.isArray(candidate)) {
+                    data = candidate;
+                    break;
+                }
+            }
+            if (!data) throw new Error('Part JSON unavailable');
+            ghatalVoterCache[cacheKey] = data;
+        } catch (error) {
+            const catalogPart = ghatalPartsCatalog.find((item) => item.code === part);
+            if (catalogPart) catalogPart.status = 'pending';
+            ghatalSelectedParts.delete(part);
+            if (ghatalAllPartsSelected) ghatalAllPartsSelected = false;
+        }
+    }
+
+    renderGhatalPartPanel();
+    updateGhatalPartTrigger();
+    clearGhatalSearch();
+}
+
+function handleGhatalSearchInput() {
+    const input = document.getElementById('ghatalSearchInput');
+    const clearBtn = document.getElementById('ghatalClearBtn');
+    if (clearBtn) clearBtn.style.display = input.value ? 'block' : 'none';
+    const query = normalizeGhatalText(input.value);
+    if (!query) {
+        clearGhatalSearch();
+        return;
+    }
+    if (query.length < 4) {
+        hideGhatalSuggestions();
+        const count = document.querySelector('.ghatal-list-count');
+        if (count) count.textContent = 'সার্চের জন্য অন্তত ৪ অক্ষর লিখুন';
+        const results = document.querySelector('.ghatal-results-area');
+        if (results) results.innerHTML =
+            '<p class="ghatal-no-data"><strong>আরও অক্ষর লিখুন</strong>মিল দেখাতে কমপক্ষে ৪ অক্ষর প্রয়োজন।</p>';
+        return;
+    }
+    searchGhatalVoters();
+}
+
+function hideGhatalSuggestions() {
+    const list = document.querySelector('.ghatal-suggestion-list');
+    if (list) {
+        list.innerHTML = '';
+        list.style.display = 'none';
+        list.setAttribute('aria-hidden', 'true');
+    }
+}
+
+function renderGhatalSuggestions(list, rawQuery) {
+    const suggestionList = document.querySelector('.ghatal-suggestion-list');
+    if (!suggestionList) return;
+    if (!list.length) {
+        suggestionList.innerHTML = '<li class="ghatal-suggestion-item">নির্বাচিত পার্টে কোনো মিল পাওয়া যায়নি</li>';
+        suggestionList.style.display = 'block';
+        suggestionList.setAttribute('aria-hidden', 'false');
+        return;
+    }
+    suggestionList.innerHTML = list.map((voter) => `
+        <li class="ghatal-suggestion-item" onclick="selectGhatalSuggestion('${escapeGhatalHtml(getGhatalVoterField(voter, 'epic'))}')">
+            <strong>${escapeGhatalHtml(getGhatalVoterField(voter, 'name'))}</strong>
+            <span>${escapeGhatalHtml(getGhatalVoterField(voter, 'relation'))}: ${escapeGhatalHtml(getGhatalVoterField(voter, 'guardian'))}
+            • EPIC: ${escapeGhatalHtml(getGhatalVoterField(voter, 'epic'))} • Part ${escapeGhatalHtml(getGhatalVoterField(voter, 'part'))}</span>
+        </li>
+    `).join('');
+    suggestionList.style.display = 'block';
+    suggestionList.setAttribute('aria-hidden', 'false');
+}
+
+function selectGhatalSuggestion(epic) {
+    const input = document.getElementById('ghatalSearchInput');
+    const clearBtn = document.getElementById('ghatalClearBtn');
+    if (input) input.value = epic;
+    if (clearBtn) clearBtn.style.display = 'block';
+    hideGhatalSuggestions();
+    searchGhatalVoters();
+}
+
+function clearGhatalSearch() {
+    const input = document.getElementById('ghatalSearchInput');
+    if (input) input.value = '';
+    const clearBtn = document.getElementById('ghatalClearBtn');
+    if (clearBtn) clearBtn.style.display = 'none';
+    hideGhatalSuggestions();
+
+    const count = document.querySelector('.ghatal-list-count');
+    const year = document.getElementById('ghatalRollSelect')?.value || '2026';
+    const parts = ghatalAllPartsSelected
+        ? [...new Set(ghatalPartsCatalog.filter((part) => part.status === 'available').map((part) => part.code))]
+        : [...ghatalSelectedParts];
+    const voters = parts.flatMap((part) => ghatalVoterCache[`${year}/${part}`] || []);
+    if (count) count.textContent = voters.length
+        ? `${ghatalAllPartsSelected ? 'All Part' : `${parts.length}টি নির্বাচিত Part`} • মোট ${voters.length} জন • প্রথম ${Math.min(voters.length, 100)} জন দেখানো হচ্ছে`
+        : ghatalAllPartsSelected
+        ? 'SIR 2026 • All Part থেকে নাম বা EPIC লিখে অনুসন্ধান করুন'
+        : ghatalSelectedParts.size
+            ? `SIR 2026 • ${ghatalSelectedParts.size}টি নির্বাচিত পার্টে নাম বা EPIC লিখে অনুসন্ধান করুন`
+            : 'SIR 2026 • কোনো Part নির্বাচন করা হয়নি';
+    const results = document.querySelector('.ghatal-results-area');
+    if (voters.length) {
+        renderGhatalVoterTable(voters.slice(0, 100));
+    } else if (results) {
+        results.innerHTML =
+            '<p class="ghatal-no-data"><strong>নাম বা EPIC লিখুন</strong>খালি অনুসন্ধান চালানো হবে না। চার অক্ষর লিখলেই স্বয়ংক্রিয়ভাবে মিল পাওয়া যাবে।</p>';
+    }
+}
+
+function getGhatalStationName(code) {
+    const part = ghatalPartsCatalog.find((item) => item.code === String(code));
+    return part ? part.station : '';
+}
+
+function renderGhatalVoterTable(voters) {
+    const results = document.querySelector('.ghatal-results-area');
+    if (!results) return;
+    results.innerHTML = `
+        <div class="ghatal-voter-table-wrap">
+            <table class="ghatal-voter-table">
+                <thead>
+                    <tr>
+                        <th>ক্রম</th><th>নাম</th><th>লিঙ্গ</th><th>বয়স</th><th>অভিভাবক</th>
+                        <th>সম্পর্ক</th><th>EPIC</th><th>বাড়ি</th><th>Part</th><th>Polling Station</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${voters.map((voter) => `
+                        <tr>
+                            <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'sn'))}</td>
+                            <td class="ghatal-voter-name">${escapeGhatalHtml(getGhatalVoterField(voter, 'name'))}</td>
+                            <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'gender'))}</td>
+                            <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'age'))}</td>
+                            <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'guardian'))}</td>
+                            <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'relation'))}</td>
+                            <td class="ghatal-voter-epic">${escapeGhatalHtml(getGhatalVoterField(voter, 'epic'))}</td>
+                            <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'house'))}</td>
+                            <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'part'))}</td>
+                            <td>${escapeGhatalHtml(getGhatalStationName(getGhatalVoterField(voter, 'part')))}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>`;
+}
+
+function searchGhatalVoters() {
+    const input = document.getElementById('ghatalSearchInput');
+    const year = document.getElementById('ghatalRollSelect').value;
+    const selectedParts = ghatalAllPartsSelected
+        ? [...new Set(ghatalPartsCatalog.filter((part) => part.status === 'available').map((part) => part.code))]
+        : [...ghatalSelectedParts];
+    const query = normalizeGhatalText(input && input.value);
+    const results = document.querySelector('.ghatal-results-area');
+    const count = document.querySelector('.ghatal-list-count');
+
+    if (!query) {
+        if (count) count.textContent = 'নাম বা EPIC লিখুন';
+        if (results) results.innerHTML =
+            '<p class="ghatal-no-data"><strong>নাম বা EPIC লিখুন</strong>খালি অনুসন্ধান চালানো হবে না।</p>';
+        return;
+    }
+
+    if (query.length < 4) {
+        if (count) count.textContent = 'কমপক্ষে ৪ অক্ষর লিখুন';
+        if (results) results.innerHTML =
+            '<p class="ghatal-no-data"><strong>আরও নির্দিষ্টভাবে লিখুন</strong>কমপক্ষে ৪ অক্ষর প্রয়োজন।</p>';
+        return;
+    }
+
+    if (!selectedParts.length) {
+        if (count) count.textContent = 'Part নির্বাচন করুন';
+        if (results) results.innerHTML =
+            '<p class="ghatal-no-data"><strong>Part নির্বাচন করুন</strong>কমপক্ষে একটি available পার্ট সিলেক্ট করুন।</p>';
+        return;
+    }
+
+    const combinedData = [];
+    selectedParts.forEach((part) => {
+        const data = ghatalVoterCache[`${year}/${part}`];
+        if (Array.isArray(data)) {
+            data.forEach((voter) => combinedData.push({ ...voter, _selectedPart: part }));
+        }
+    });
+
+    if (!combinedData.length) {
+        if (count) count.textContent = 'তালিকা লোড করা হয়নি';
+        if (results) results.innerHTML =
+            '<p class="ghatal-no-data"><strong>তালিকা লোড হয়নি</strong>পার্ট নির্বাচন করে আবার চেষ্টা করুন।</p>';
+        return;
+    }
+
+    const startsWith = [];
+    const contains = [];
+    combinedData.forEach((voter) => {
+        const name = normalizeGhatalText(getGhatalVoterField(voter, 'name'));
+        const searchable = normalizeGhatalText(
+            `${getGhatalVoterField(voter, 'name')} ${getGhatalVoterField(voter, 'guardian')} ${getGhatalVoterField(voter, 'epic')}`
+        );
+        if (name.startsWith(query)) startsWith.push(voter);
+        else if (searchable.includes(query)) contains.push(voter);
+    });
+    const orderedMatches = [...startsWith, ...contains];
+    const matches = orderedMatches.slice(0, 100);
+
+    renderGhatalSuggestions(orderedMatches.slice(0, 20), input.value);
+
+    if (count) count.textContent = matches.length
+        ? orderedMatches.length > 100
+            ? `মোট ${orderedMatches.length}টি ফল • প্রথম ১০০টি দেখানো হচ্ছে`
+            : `${matches.length}টি ফল পাওয়া গেছে`
+        : 'কোনো ফল পাওয়া যায়নি';
+
+    if (!matches.length) {
+        results.innerHTML =
+            '<p class="ghatal-no-data"><strong>কোনো ফল পাওয়া যায়নি</strong>নাম, অভিভাবকের নাম বা EPIC নম্বরটি আবার পরীক্ষা করুন।</p>';
+        return;
+    }
+
+    renderGhatalVoterTable(matches);
+}
+
+function showGhatalVoterSearch() {
+    document.getElementById('ghatalMainHeader').style.display = 'none';
+    document.getElementById('ghatalMenuView').style.display = 'none';
+    document.getElementById('ghatalSearchView').style.display = 'flex';
+    document.getElementById('ghatalModalBox').classList.add('search-mode');
+    loadGhatalAvailableParts();
+}
+
+function backToGhatalMenu() {
+    document.getElementById('ghatalSearchView').style.display = 'none';
+    document.getElementById('ghatalMenuView').style.display = 'block';
+    document.getElementById('ghatalMainHeader').style.display = 'flex';
+    document.getElementById('ghatalModalBox').classList.remove('search-mode');
+}
+
+function openGhatalModal() {
+    backToGhatalMenu();
+    document.getElementById('ghatalModal').style.display = 'flex';
+}
+
+function closeGhatalModal() {
+    document.getElementById('ghatalModal').style.display = 'none';
+    backToGhatalMenu();
 }
 
 window.addEventListener('popstate', () => {
@@ -2727,7 +2863,6 @@ const categoryContainerMap = {
     'top': 'serviceGridBanking',
     'certificate': 'serviceGridCert',
     'social': 'serviceGrid1',
-    'cyber': 'serviceGridCyber',
     'food': 'serviceGrid2',
     'farmer': 'serviceGrid3',
     'health': 'serviceGrid4',

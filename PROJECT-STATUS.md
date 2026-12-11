@@ -54,33 +54,31 @@ backup-before-search-2.4-cleanup
 
 Other project files:
 
-- smart-search.js
-- location-search.js
-- emergency-location.js
 - district_skeleton.json
 
 ## Scanner Feature Status
 
 - Removed from the WBSEBA web app on 2026-11-02 at the user's request. Camera/Gallery scanning, QR/Barcode decoding, ID-card recognition, the scanner modal/home entry point, and the scanner JavaScript/CSS integration are not included.
 - The user plans to build a separate small application for scanning codes and ID cards. That separate application is outside this WBSEBA website change.
-- Static checks on 2026-11-02: scanner modal, launcher, library dependency, JavaScript file, styles, and modal close hooks are absent; 129 HTML IDs are unique; relevant JavaScript syntax and diff checks passed. Existing unrelated cyber-safety scan service and government QR verification link remain. No browser UI test was run for this removal.
+- Static checks on 2026-11-02: scanner modal, launcher, library dependency, JavaScript file, styles, and modal close hooks are absent; 129 HTML IDs are unique; relevant JavaScript syntax and diff checks passed. At that time, the separate cyber-safety URL checker and government QR verification link were unaffected; the URL checker was later removed as recorded below. No browser UI test was run for this removal.
 - No browser deployment or production change was performed.
 
-## Cyber Scam Link Checker
+## Cyber Safety
 
-- The link checker now returns three cautious outcomes: known/recognized (green), caution or unknown (amber), and high-risk signals (red).
-- The exact WBSEBA hosts `wbseba.vercel.app` and `test-wbseba.vercel.app` are on the known-host list. Government/bank suffix checks use the parsed hostname boundary rather than matching text anywhere in the URL.
-- Red warnings cover non-encrypted HTTP, embedded credentials, direct IP hosts, and trusted-name lookalikes that do not match a recognized host. A red warning is a risk signal, not proof of fraud; lookalike matching may produce false positives.
-- Shortened and punycode hosts receive an amber caution. Other unrecognized links remain unknown/amber and are not described as safe.
-- A server-side Google Web Risk Lookup endpoint checks malware, social engineering, and unwanted-software lists. ChatGPT/Gemini is not used to guess whether a URL is safe.
-- When a user presses the check button, the normalized URL is sent to this site's `/api/check-url` endpoint and then to Google Web Risk. The API key remains server-side; this code does not log or persist submitted URLs. The checker explains this before the user submits a link.
-- Deployment requires the Google Cloud Web Risk API to be enabled and `WEBRISK_API_KEY` configured in the Vercel Test environment. Until configured, the live check returns unavailable and the page falls back to local risk signals; it does not claim a clean Web Risk result.
-- Google threat matches produce a qualified red warning with Google attribution. A no-match response is not presented as proof that the website is safe. Screenshot upload still is not analyzed and the UI says so.
-- Local checks on 2026-11-02: 13 URL-classification cases and 6 mocked API-handler cases passed; the changed inline JavaScript syntax passed; all 129 HTML IDs remain unique; whitespace checks passed.
-- Deployed feature-preview smoke check on 2026-11-02: the refreshed preview showed the Web Risk disclosure, the "লিংক যাচাই করুন" action, and the notice that screenshot uploads are not analyzed. Submitting the public test URL `https://example.com/` returned the expected cautious unknown/amber local result, but explicitly reported that Google live check was unavailable. This does not verify a live Web Risk lookup or threat-match behavior.
-- Google Cloud project `wbseba`: Web Risk API was enabled on 2026-11-02 and the adjustable project-wide `SearchUris per minute` quota was reduced from 6,000 to 1. This limits Lookup API calls to about 44,640 per 31-day calendar month (plus a small boundary allowance), below the 100,000-call monthly free tier. This quota does not limit other paid Web Risk methods or unrelated Google Cloud services. Google documents quota-enforcement latency, so this is a large safety buffer rather than a mathematical zero-charge guarantee.
-- Vercel Test project environment-variable page was checked by name only: `WEBRISK_API_KEY` is absent. The latest Test preview request therefore used the local fallback; no live Google lookup or threat-match behavior was verified. The key must be added as a Vercel Preview secret before another live test. Do not paste it into chat.
-- Browser console also showed existing OneSignal origin restriction and unified-search "Result panel not found" errors on the Test preview; these are outside the checker flow and need separate investigation. Production website code was not changed. The Google Cloud project quota/API settings above were changed as part of the requested cost cap.
+- The Cyber Scam Checker and its URL/screenshot scanning code have been removed from the testing site.
+- The Cyber Warning modal/audio and cybercrime hotline contacts remain available; the former category and search aliases have been repurposed for Ghatal Municipality voter-list search.
+
+## Ghatal Municipality Voter Search
+- SIR Final Roll – Rev 2 – 2026 Part 129 voter data is stored under `data/ghatal/2026/129.json`.
+- All 53 Ghatal SIR 2026 Part numbers and polling-station names are stored in `data/ghatal/2026/parts.json`.
+- The Part selector supports multiple selections; only parts with an available JSON file are selectable.
+- Uploaded SIR 2026 Part JSON files use `Part_<part>.json`; Parts 128, 129, 130, 148, 149, and 150 are available.
+- All Part is the default; typing four or more characters filters name, guardian, or EPIC automatically.
+- Clearing the search resets it; up to 100 matching voter rows are shown for All Part or selected Parts.
+- Search results and the cleared list use a compact, scrollable spreadsheet-style table; All Part can be unchecked to search only explicitly selected parts.
+- Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
+- Search requires a non-empty, at least two-character query and runs only against the selected local JSON file.
+- Empty searches and unavailable files do not show completed lookup results.
 
 ## Known Search Problems
 
