@@ -1337,12 +1337,7 @@
                             <input id="ghatalSearchInput" class="ghatal-search-input" type="text" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="নাম, অভিভাবক বা EPIC..." aria-label="ভোটার অনুসন্ধান" oninput="handleGhatalSearchInput()" onkeydown="if(event.key === 'Enter') searchGhatalVoters()">
                             <div class="ghatal-input-actions">
                                 <button id="ghatalClearBtn" type="button" class="ghatal-clear-btn" title="মুছে ফেলুন" aria-label="অনুসন্ধান মুছুন" onclick="clearGhatalSearch()">✕</button>
-                                <button type="button" class="ghatal-send-btn" title="সার্চ করুন" aria-label="অনুসন্ধান করুন" onclick="searchGhatalVoters()">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
-                                    </svg>
-                                </button>
-                                <button type="button" class="ghatal-mic-btn" disabled title="মুখে বলে খুঁজুন" aria-label="ভয়েস অনুসন্ধান বন্ধ">
+                                <button id="ghatalMicBtn" type="button" class="ghatal-mic-btn" onclick="toggleGhatalVoiceSearch()" title="মুখে বলে খুঁজুন" aria-label="ভয়েস অনুসন্ধান">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="9" y="2" width="6" height="11" rx="3"></rect>
                                         <path d="M5 10a7 7 0 0 0 14 0"></path>
@@ -1351,8 +1346,6 @@
                                 </button>
                             </div>
                         </div>
-
-                        <button type="button" class="ghatal-close-btn" style="width: 28px; height: 28px;" onclick="closeGhatalModal()" aria-label="বন্ধ করুন">✕</button>
                     </div>
 
                     <div class="ghatal-list-count" role="status">
@@ -2110,6 +2103,8 @@ let ghatalVoterCache = {};
 let ghatalPartsCatalog = [];
 let ghatalSelectedParts = new Set();
 let ghatalAllPartsSelected = true;
+let ghatalSpeechRecognition = null;
+let ghatalSpeechActive = false;
 
 function normalizeGhatalText(value) {
     return String(value || '')
@@ -2332,6 +2327,52 @@ function handleGhatalSearchInput() {
     searchGhatalVoters();
 }
 
+function toggleGhatalVoiceSearch() {
+    if (ghatalSpeechActive && ghatalSpeechRecognition) {
+        ghatalSpeechRecognition.stop();
+        return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const count = document.querySelector('.ghatal-list-count');
+    if (!SpeechRecognition) {
+        if (count) count.textContent = 'এই ব্রাউজারে voice search সমর্থিত নয়';
+        return;
+    }
+
+    ghatalSpeechRecognition = new SpeechRecognition();
+    ghatalSpeechRecognition.lang = 'en-IN';
+    ghatalSpeechRecognition.interimResults = false;
+    ghatalSpeechRecognition.maxAlternatives = 1;
+    ghatalSpeechRecognition.onstart = () => {
+        ghatalSpeechActive = true;
+        const button = document.getElementById('ghatalMicBtn');
+        button?.classList.add('recording');
+        button?.setAttribute('aria-pressed', 'true');
+        if (count) count.textContent = 'শুনছি... নাম বা EPIC বলুন';
+    };
+    ghatalSpeechRecognition.onresult = (event) => {
+        const input = document.getElementById('ghatalSearchInput');
+        if (input) {
+            input.value = event.results[0][0].transcript;
+            handleGhatalSearchInput();
+        }
+    };
+    ghatalSpeechRecognition.onerror = (event) => {
+        if (event.error === 'aborted') return;
+        if (count) count.textContent = event.error === 'not-allowed'
+            ? 'মাইক্রোফোন ব্যবহারের অনুমতি দিন'
+            : 'কথা বোঝা যায়নি, আবার চেষ্টা করুন';
+    };
+    ghatalSpeechRecognition.onend = () => {
+        ghatalSpeechActive = false;
+        const button = document.getElementById('ghatalMicBtn');
+        button?.classList.remove('recording');
+        button?.setAttribute('aria-pressed', 'false');
+    };
+    ghatalSpeechRecognition.start();
+}
+
 function clearGhatalSearch() {
     const input = document.getElementById('ghatalSearchInput');
     if (input) input.value = '';
@@ -2343,19 +2384,20 @@ function clearGhatalSearch() {
         ? [...new Set(ghatalPartsCatalog.filter((part) => part.status === 'available').map((part) => part.code))]
         : [...ghatalSelectedParts];
     const voters = parts.flatMap((part) => ghatalVoterCache[`${year}/${part}`] || []);
-    if (count) count.textContent = voters.length
-        ? `${ghatalAllPartsSelected ? 'All Part' : `${parts.length}টি নির্বাচিত Part`} • মোট ${voters.length} জন • প্রথম ${Math.min(voters.length, 100)} জন দেখানো হচ্ছে`
+    const showUnfilteredList = !ghatalAllPartsSelected && parts.length === 1;
+    if (count) count.textContent = showUnfilteredList && voters.length
+        ? `Part ${parts[0]} • মোট ${voters.length} জন`
         : ghatalAllPartsSelected
-        ? 'SIR 2026 • All Part থেকে নাম বা EPIC লিখে অনুসন্ধান করুন'
-        : ghatalSelectedParts.size
-            ? `SIR 2026 • ${ghatalSelectedParts.size}টি নির্বাচিত পার্টে নাম বা EPIC লিখে অনুসন্ধান করুন`
-            : 'SIR 2026 • কোনো Part নির্বাচন করা হয়নি';
+            ? 'All Part • নাম বা EPIC লিখে সার্চ করুন'
+            : ghatalSelectedParts.size
+                ? `${ghatalSelectedParts.size}টি Part • নাম বা EPIC লিখে সার্চ করুন`
+                : 'কোনো Part নির্বাচন করা হয়নি';
     const results = document.querySelector('.ghatal-results-area');
-    if (voters.length) {
-        renderGhatalVoterTable(voters.slice(0, 100));
+    if (showUnfilteredList && voters.length) {
+        renderGhatalVoterTable(voters);
     } else if (results) {
         results.innerHTML =
-            '<p class="ghatal-no-data"><strong>নাম বা EPIC লিখুন</strong>খালি অনুসন্ধান চালানো হবে না। চার অক্ষর লিখলেই স্বয়ংক্রিয়ভাবে মিল পাওয়া যাবে।</p>';
+            `<p class="ghatal-no-data"><strong>${ghatalAllPartsSelected || parts.length > 1 ? 'নাম বা EPIC লিখুন' : 'এই Part-এ ডেটা নেই'}</strong>${ghatalAllPartsSelected || parts.length > 1 ? 'খালি তালিকা দেখানো হচ্ছে না। অন্তত ৪ অক্ষর লিখলে সব matching record দেখাবে।' : 'তালিকার ফাইল পাওয়া যায়নি।'}</p>`;
     }
 }
 
@@ -2364,7 +2406,24 @@ function getGhatalStationName(code) {
     return part ? part.station : '';
 }
 
-function renderGhatalVoterTable(voters) {
+function highlightGhatalMatch(value, query) {
+    const text = String(value ?? '');
+    const normalizedQuery = String(query || '').trim();
+    if (!normalizedQuery) return escapeGhatalHtml(text);
+    const escapedPattern = normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const expression = new RegExp(escapedPattern, 'gi');
+    let result = '';
+    let cursor = 0;
+    let match;
+    while ((match = expression.exec(text)) !== null) {
+        result += escapeGhatalHtml(text.slice(cursor, match.index));
+        result += `<mark>${escapeGhatalHtml(match[0])}</mark>`;
+        cursor = match.index + match[0].length;
+    }
+    return result + escapeGhatalHtml(text.slice(cursor));
+}
+
+function renderGhatalVoterTable(voters, query = '') {
     const results = document.querySelector('.ghatal-results-area');
     if (!results) return;
     results.innerHTML = `
@@ -2380,12 +2439,12 @@ function renderGhatalVoterTable(voters) {
                     ${voters.map((voter) => `
                         <tr>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'sn'))}</td>
-                            <td class="ghatal-voter-name">${escapeGhatalHtml(getGhatalVoterField(voter, 'name'))}</td>
+                            <td class="ghatal-voter-name">${highlightGhatalMatch(getGhatalVoterField(voter, 'name'), query)}</td>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'gender'))}</td>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'age'))}</td>
-                            <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'guardian'))}</td>
+                            <td>${highlightGhatalMatch(getGhatalVoterField(voter, 'guardian'), query)}</td>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'relation'))}</td>
-                            <td class="ghatal-voter-epic">${escapeGhatalHtml(getGhatalVoterField(voter, 'epic'))}</td>
+                            <td class="ghatal-voter-epic">${highlightGhatalMatch(getGhatalVoterField(voter, 'epic'), query)}</td>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'house'))}</td>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'part'))}</td>
                             <td>${escapeGhatalHtml(getGhatalStationName(getGhatalVoterField(voter, 'part')))}</td>
@@ -2453,12 +2512,10 @@ function searchGhatalVoters() {
         else if (searchable.includes(query)) contains.push(voter);
     });
     const orderedMatches = [...startsWith, ...contains];
-    const matches = orderedMatches.slice(0, 100);
+    const matches = orderedMatches;
 
     if (count) count.textContent = matches.length
-        ? orderedMatches.length > 100
-            ? `মোট ${orderedMatches.length}টি ফল • প্রথম ১০০টি দেখানো হচ্ছে`
-            : `${matches.length}টি ফল পাওয়া গেছে`
+        ? `মোট ${matches.length}টি matching voter`
         : 'কোনো ফল পাওয়া যায়নি';
 
     if (!matches.length) {
@@ -2467,7 +2524,7 @@ function searchGhatalVoters() {
         return;
     }
 
-    renderGhatalVoterTable(matches);
+    renderGhatalVoterTable(matches, query);
 }
 
 function showGhatalVoterSearch() {
@@ -2479,6 +2536,7 @@ function showGhatalVoterSearch() {
 }
 
 function backToGhatalMenu() {
+    if (ghatalSpeechActive && ghatalSpeechRecognition) ghatalSpeechRecognition.stop();
     document.getElementById('ghatalSearchView').style.display = 'none';
     document.getElementById('ghatalMenuView').style.display = 'block';
     document.getElementById('ghatalMainHeader').style.display = 'flex';
