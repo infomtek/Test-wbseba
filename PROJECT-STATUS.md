@@ -66,7 +66,12 @@ Other project files:
 ## Cyber Safety
 
 - The Cyber Scam Checker and its URL/screenshot scanning code have been removed from the testing site.
-- The Cyber Safety category/search aliases, warning modal and audio, and cybercrime hotline contacts remain available.
+- The Cyber Warning modal/audio and cybercrime hotline contacts remain available; the former category and search aliases have been repurposed for Ghatal Municipality voter-list search.
+
+## Ghatal Municipality Voter Search
+
+- The voter-search UI is a placeholder only. No voter-list data has been added; search controls remain disabled and no records are fetched or displayed.
+- The UI explicitly says that no lookup was performed. Do not treat an empty result as a completed search.
 
 ## Known Search Problems
 

@@ -590,6 +590,58 @@
         [data-theme="dark"] .wb-tab-btn.active {
             background: #2563eb; border-color: #2563eb;
         }
+
+        .ghatal-search-note {
+            padding: 12px;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            background: #fffbeb;
+            color: #92400e;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .ghatal-search-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 14px 0;
+        }
+        .ghatal-search-controls select,
+        .ghatal-search-controls input,
+        .ghatal-search-controls button {
+            min-height: 40px;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            background: var(--search-bg);
+            color: var(--text-sub);
+            font-size: 13px;
+            padding: 8px 10px;
+        }
+        .ghatal-search-controls input {
+            flex: 1;
+            min-width: 180px;
+        }
+        .ghatal-search-controls :disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+        .ghatal-back-btn {
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 10px;
+            background: #16a34a;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .ghatal-search-status {
+            padding: 24px 14px;
+            border: 1px dashed var(--card-border);
+            border-radius: 12px;
+            color: var(--text-sub);
+            line-height: 1.7;
+            text-align: center;
+        }
         
         /* স্পিনার অ্যানিমেশন */
         @keyframes scanSpin { 100% { transform: rotate(360deg); } }
@@ -829,16 +881,16 @@
                 </div>
             </div>
 
-            <!-- Cyber Safety Category -->
+            <!-- Ghatal Municipality -->
 <div class="category-group soft-cat-amber"
-     id="groupCyberSafety">
+     id="groupGhatalMunicipality">
 
   <div class="category-header"
-       onclick="toggleCategory('groupCyberSafety')">
+       onclick="toggleCategory('groupGhatalMunicipality')">
 
     <div class="category-header-title">
-      <div class="category-icon-badge">🛡️</div>
-      <span>Updating...</span>
+      <div class="category-icon-badge">🏛️</div>
+      <span>ঘাটাল পৌরসভা</span>
     </div>
 
     <span class="material-symbols-outlined category-arrow">
@@ -848,8 +900,14 @@
   </div>
 
   <div class="category-body">
-    <div id="serviceGridCyber" class="app-view-grid">
-      <!-- Google Sheets থেকে Cyber Card আসবে -->
+    <div class="app-view-grid">
+      <div id="service_ghatal_voter_search" class="service-card clr-blue" onclick="openModal('ghatalMunicipalityModal')" data-keywords="ghatal municipality ghatal voter list voter search ghatal municipality voter search ঘাটাল পৌরসভা ঘাটাল পৌরসভা ভোটার তালিকা ঘাটাল ভোটার তালিকা ভোটার লিস্ট ঘাটাল">
+        <div class="icon-circle">🏛️</div>
+        <div class="card-info">
+          <div class="card-title">ঘাটাল পৌরসভা — ভোটার তালিকা</div>
+          <div class="card-dept">নাম অনুসন্ধান UI • ভোটার তালিকার তথ্য এখনও যোগ করা হয়নি</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1264,6 +1322,50 @@
                         <span class="bs-desc">কলকাতা পুলিশ (Cyber Crime Branch)</span>
                     </div>
                     <a href="tel:03322143000" class="bs-btn btn-call" style="background: #2563eb;"><span class="material-symbols-outlined" style="font-size: 15px;">call</span> Call</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ঘাটাল পৌরসভা ভোটার অনুসন্ধান UI; ভোটার তালিকার ডেটা যুক্ত হয়নি -->
+    <div id="ghatalMunicipalityModal" class="modal-overlay" onclick="closeModal('ghatalMunicipalityModal')">
+        <div class="modal-box" style="max-width: 680px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="ghatalModalTitle">🏛️ ঘাটাল পৌরসভা</h3>
+                <button class="modal-close" onclick="closeModal('ghatalMunicipalityModal')" aria-label="বন্ধ করুন">✕</button>
+            </div>
+            <div class="modal-scroll-area">
+                <div id="ghatalMenuView">
+                    <div class="ghatal-search-note" style="margin-bottom: 14px;">
+                        এই পরীক্ষামূলক UI-তে ভোটার তালিকার তথ্য এখনও যোগ করা হয়নি। কোনো নাম বা EPIC অনুসন্ধান করা হচ্ছে না।
+                    </div>
+                    <button type="button" class="service-card clr-blue" style="width: 100%; text-align: left;" onclick="showGhatalVoterSearch()">
+                        <span class="icon-circle">🔍</span>
+                        <span class="card-info">
+                            <span class="card-title">ভোটার লিস্ট নাম অনুসন্ধান</span>
+                            <span class="card-dept">রোল ও পার্ট বাছাইয়ের UI দেখুন • ডেটা উপলব্ধ নয়</span>
+                        </span>
+                    </button>
+                </div>
+                <div id="ghatalSearchView" style="display: none;">
+                    <button type="button" class="ghatal-back-btn" style="margin-bottom: 10px;" onclick="backToGhatalMenu()">← পৌরসভা মেনু</button>
+                    <div class="ghatal-search-note">
+                        ভোটার তালিকার ডেটা এখনও যোগ করা হয়নি। এটি কোনো পূর্ণ lookup নয়; কোনো নাম/EPIC সংরক্ষণ বা পাঠানো হচ্ছে না।
+                    </div>
+                    <div class="ghatal-search-controls" aria-label="ভোটার তালিকা অনুসন্ধানের নিষ্ক্রিয় ফিল্টার">
+                        <select disabled aria-label="রোল নির্বাচন">
+                            <option>2027 — তথ্য নেই</option>
+                            <option>2026 — তথ্য নেই</option>
+                            <option>2002 — তথ্য নেই</option>
+                        </select>
+                        <button type="button" disabled>পার্ট — তথ্য নেই</button>
+                        <input type="search" disabled placeholder="তথ্য যোগ না হওয়া পর্যন্ত অনুসন্ধান বন্ধ" aria-label="নিষ্ক্রিয় ভোটার নাম অনুসন্ধান">
+                        <button type="button" disabled aria-label="অনুসন্ধান বন্ধ">খুঁজুন</button>
+                        <button type="button" disabled aria-label="ভয়েস অনুসন্ধান বন্ধ">🎙️</button>
+                    </div>
+                    <div class="ghatal-search-status" role="status">
+                        ভোটার তালিকার ডেটা যোগ করা হয়নি। তাই কোনো অনুসন্ধান চালানো হয়নি এবং কোনো ফল দেখানো হচ্ছে না।
+                    </div>
                 </div>
             </div>
         </div>
@@ -2005,6 +2107,18 @@ function openComingSoon(serviceName) {
     openModal('comingSoonModal');
 }
 
+function showGhatalVoterSearch() {
+    document.getElementById('ghatalMenuView').style.display = 'none';
+    document.getElementById('ghatalSearchView').style.display = 'block';
+    document.getElementById('ghatalModalTitle').innerText = '🏛️ ঘাটাল পৌরসভা — ভোটার তালিকা';
+}
+
+function backToGhatalMenu() {
+    document.getElementById('ghatalSearchView').style.display = 'none';
+    document.getElementById('ghatalMenuView').style.display = 'block';
+    document.getElementById('ghatalModalTitle').innerText = '🏛️ ঘাটাল পৌরসভা';
+}
+
 window.addEventListener('popstate', () => {
     const openModals = document.querySelectorAll('.modal-overlay');
     openModals.forEach(m => {
@@ -2328,7 +2442,6 @@ const categoryContainerMap = {
     'top': 'serviceGridBanking',
     'certificate': 'serviceGridCert',
     'social': 'serviceGrid1',
-    'cyber': 'serviceGridCyber',
     'food': 'serviceGrid2',
     'farmer': 'serviceGrid3',
     'health': 'serviceGrid4',

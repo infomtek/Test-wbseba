@@ -120,10 +120,10 @@
     "aliases": ["আবাস ২", "আবাস ২.০", "আবাস যোজনা ২", "পিএমএওয়াই ইউ ২", "pmay u 2.0", "pmay urban 2.0", "urban awas 2", "pmay 2.0"]
   },
   {
-    "id": "service_cyber_safety",
-    "name": "সাইবার সুরক্ষা",
-    "category": "groupCyberSafety",
-    "aliases": ["সাইবার", "সাইবার সুরক্ষা", "সাইবার স্ক্যাম", "সাইবার প্রতারণা", "অনলাইন প্রতারণা", "ফিশিং", "জাল লিংক", "সাইবার ক্রাইম", "cyber", "cyber safety", "cyber scam", "scam checker", "phishing", "fraud link", "cybercrime"]
+    "id": "service_ghatal_voter_search",
+    "name": "ঘাটাল পৌরসভা — ভোটার তালিকা",
+    "category": "groupGhatalMunicipality",
+    "aliases": ["ঘাটাল পৌরসভা", "ঘাটাল পৌরসভা ভোটার তালিকা", "ঘাটাল ভোটার তালিকা", "ভোটার লিস্ট ঘাটাল", "ঘাটাল ভোটার অনুসন্ধান", "ghatal municipality", "ghatal voter list", "ghatal municipality voter search"]
   },
   {
     "id": "service_ration",
