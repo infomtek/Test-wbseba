@@ -77,8 +77,9 @@ Other project files:
 - Searches display every match and highlight matching text; no unfiltered rows are shown for All Part or multiple selected Parts.
 - Name matching handles either including or omitting parenthetical name parts; voice input removes only trailing sentence punctuation before searching.
 - Clearing a search shows the complete list only when exactly one Part is selected; voice search uses the browser SpeechRecognition API when supported.
-- The voter-search toolbar keeps the clear and microphone controls; the unused send/search and red close controls are removed.
-- Search results and the cleared list use a compact, scrollable spreadsheet-style table; All Part can be unchecked to search only explicitly selected parts.
+- The voter-search input omits the leading search icon and clear-X; users can edit the text directly, and the microphone remains available.
+- The compact spreadsheet table abbreviates gender to M/F and the serial header to SL; the serial and name columns stay frozen during horizontal scrolling.
+- Search results and the single-Part cleared list use a compact, scrollable spreadsheet-style table; All Part can be unchecked to search only explicitly selected parts.
 - Selecting an individual Part closes the Part menu; voter matches are shown only in the table, with no floating suggestion panel covering the rows.
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
 - Search requires a non-empty, at least four-character query and runs only against the selected local JSON files.
