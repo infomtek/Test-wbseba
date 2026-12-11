@@ -75,6 +75,7 @@ Other project files:
 - Uploaded SIR 2026 Part JSON files use `Part_<part>.json`; Parts 128, 129, 130, 148, 149, and 150 are available.
 - All Part is the default; searches require four characters and filter name, guardian, or EPIC automatically.
 - Searches display every match and highlight matching text; no unfiltered rows are shown for All Part or multiple selected Parts.
+- Name matching handles either including or omitting parenthetical name parts; voice input removes only trailing sentence punctuation before searching.
 - Clearing a search shows the complete list only when exactly one Part is selected; voice search uses the browser SpeechRecognition API when supported.
 - The voter-search toolbar keeps the clear and microphone controls; the unused send/search and red close controls are removed.
 - Search results and the cleared list use a compact, scrollable spreadsheet-style table; All Part can be unchecked to search only explicitly selected parts.
@@ -82,6 +83,7 @@ Other project files:
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
 - Search requires a non-empty, at least four-character query and runs only against the selected local JSON files.
 - Empty searches and unavailable files do not show completed lookup results.
+- Focused name and speech-normalization regressions are covered by `node --test tests/ghatal-search-utils.test.js`.
 
 ## Known Search Problems
 

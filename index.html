@@ -1863,6 +1863,7 @@
 
 </div>
 
+<script src="/ghatal-search-utils.js"></script>
 <script>
 // ==========================================
 // 1. সাইবার সতর্কবার্তা ও স্পিচ সিন্থেসিস
@@ -2107,11 +2108,7 @@ let ghatalSpeechRecognition = null;
 let ghatalSpeechActive = false;
 
 function normalizeGhatalText(value) {
-    return String(value || '')
-        .toLocaleLowerCase('bn')
-        .replace(/[\u200b-\u200d\uFEFF]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
+    return GhatalSearchUtils.normalizeText(value);
 }
 
 function escapeGhatalHtml(value) {
@@ -2354,7 +2351,7 @@ function toggleGhatalVoiceSearch() {
     ghatalSpeechRecognition.onresult = (event) => {
         const input = document.getElementById('ghatalSearchInput');
         if (input) {
-            input.value = event.results[0][0].transcript;
+            input.value = GhatalSearchUtils.normalizeSpeechTranscript(event.results[0][0].transcript);
             handleGhatalSearchInput();
         }
     };
@@ -2408,9 +2405,12 @@ function getGhatalStationName(code) {
 
 function highlightGhatalMatch(value, query) {
     const text = String(value ?? '');
-    const normalizedQuery = String(query || '').trim();
-    if (!normalizedQuery) return escapeGhatalHtml(text);
-    const escapedPattern = normalizedQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const terms = GhatalSearchUtils.getHighlightTerms(query)
+        .sort((left, right) => right.length - left.length);
+    if (!terms.length) return escapeGhatalHtml(text);
+    const escapedPattern = terms
+        .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('|');
     const expression = new RegExp(escapedPattern, 'gi');
     let result = '';
     let cursor = 0;
@@ -2504,12 +2504,14 @@ function searchGhatalVoters() {
     const startsWith = [];
     const contains = [];
     combinedData.forEach((voter) => {
-        const name = normalizeGhatalText(getGhatalVoterField(voter, 'name'));
-        const searchable = normalizeGhatalText(
-            `${getGhatalVoterField(voter, 'name')} ${getGhatalVoterField(voter, 'guardian')} ${getGhatalVoterField(voter, 'epic')}`
-        );
-        if (name.startsWith(query)) startsWith.push(voter);
-        else if (searchable.includes(query)) contains.push(voter);
+        const name = getGhatalVoterField(voter, 'name');
+        const searchableFields = [
+            name,
+            getGhatalVoterField(voter, 'guardian'),
+            getGhatalVoterField(voter, 'epic')
+        ];
+        if (GhatalSearchUtils.startsWithText(query, name)) startsWith.push(voter);
+        else if (GhatalSearchUtils.matchesText(query, searchableFields)) contains.push(voter);
     });
     const orderedMatches = [...startsWith, ...contains];
     const matches = orderedMatches;
