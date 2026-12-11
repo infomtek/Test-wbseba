@@ -69,9 +69,10 @@ Other project files:
 - The Cyber Warning modal/audio and cybercrime hotline contacts remain available; the former category and search aliases have been repurposed for Ghatal Municipality voter-list search.
 
 ## Ghatal Municipality Voter Search
-
-- The voter-search UI is a placeholder only. No voter-list data has been added; search controls remain disabled and no records are fetched or displayed.
-- The UI explicitly says that no lookup was performed. Do not treat an empty result as a completed search.
+- Part 129 voter data is stored under `data/ghatal/2027/129.json`.
+- Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
+- Search requires a non-empty, at least two-character query and runs only against the selected local JSON file.
+- Empty searches and unavailable files do not show completed lookup results.
 
 ## Known Search Problems
 

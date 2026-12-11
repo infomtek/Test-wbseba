@@ -855,7 +855,7 @@
         <div class="icon-circle">🏛️</div>
         <div class="card-info">
           <div class="card-title">ঘাটাল পৌরসভা — ভোটার তালিকা</div>
-          <div class="card-dept">নাম অনুসন্ধান UI • ভোটার তালিকার তথ্য এখনও যোগ করা হয়নি</div>
+          <div class="card-dept">নাম ও EPIC অনুসন্ধান • পার্ট ১২৯-এর তালিকা যুক্ত</div>
         </div>
       </div>
     </div>
@@ -1294,7 +1294,7 @@
                         <span style="font-size: 28px;">🔍</span>
                         <span>
                             <span style="display: block; font-size: 16px; font-weight: bold; color: #0f172a;">ভোটার লিস্ট নাম অনুসন্ধান</span>
-                            <span style="display: block; font-size: 12px; color: #475569; margin-top: 3px;">রোল ও পার্ট অনুসন্ধান UI • ভোটার ডেটা এখনও যোগ করা হয়নি</span>
+                            <span style="display: block; font-size: 12px; color: #475569; margin-top: 3px;">রোল ও পার্ট অনুসন্ধান • পার্ট ১২৯-এর ডেটা উপলব্ধ</span>
                         </span>
                     </span>
                     <span style="font-size: 18px; color: #1b365d; font-weight: bold;">➔</span>
@@ -1306,17 +1306,17 @@
                     <div class="ghatal-single-row-bar">
                         <button type="button" onclick="backToGhatalMenu()" class="ghatal-back-btn">← Back</button>
 
-                        <select id="ghatalRollSelect" class="ghatal-roll-select" disabled title="ভোটার তালিকার ডেটা নেই" aria-label="রোল নির্বাচন">
-                            <option selected>2027</option>
-                            <option>2026</option>
-                            <option>2002</option>
+                        <select id="ghatalRollSelect" class="ghatal-roll-select" onchange="loadGhatalAvailableParts()" aria-label="রোল নির্বাচন">
+                            <option value="2027" selected>2027</option>
+                            <option value="2026" disabled>2026</option>
+                            <option value="2002" disabled>2002</option>
                         </select>
 
                         <div class="ghatal-part-picker">
-                            <button type="button" class="ghatal-part-trigger" disabled title="ভোটার তালিকার ডেটা নেই">
-                                <span>Part —</span>
-                                <span style="font-size: 9px; flex-shrink: 0;">▼</span>
-                            </button>
+                            <select id="ghatalPartSelect" class="ghatal-part-select" onchange="loadGhatalPartData()" aria-label="পার্ট নির্বাচন">
+                                <option value="">Part —</option>
+                                <option value="129" selected>Part 129</option>
+                            </select>
                         </div>
 
                         <div class="ghatal-autocomplete-wrapper">
@@ -1326,10 +1326,10 @@
                                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                                 </svg>
                             </span>
-                            <input id="ghatalSearchInput" class="ghatal-search-input" type="text" autocomplete="off" disabled placeholder="নাম, অভিভাবক বা EPIC..." aria-label="নিষ্ক্রিয় ভোটার অনুসন্ধান">
+                            <input id="ghatalSearchInput" class="ghatal-search-input" type="text" autocomplete="off" placeholder="নাম, অভিভাবক বা EPIC..." aria-label="ভোটার অনুসন্ধান" oninput="handleGhatalSearchInput()" onkeydown="if(event.key === 'Enter') searchGhatalVoters()">
                             <div class="ghatal-input-actions">
-                                <button type="button" class="ghatal-clear-btn" disabled title="মুছে ফেলুন" aria-label="অনুসন্ধান মুছুন">✕</button>
-                                <button type="button" class="ghatal-send-btn" disabled title="সার্চ করুন" aria-label="অনুসন্ধান বন্ধ">
+                                <button id="ghatalClearBtn" type="button" class="ghatal-clear-btn" title="মুছে ফেলুন" aria-label="অনুসন্ধান মুছুন" onclick="clearGhatalSearch()">✕</button>
+                                <button type="button" class="ghatal-send-btn" title="সার্চ করুন" aria-label="অনুসন্ধান করুন" onclick="searchGhatalVoters()">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                         <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
                                     </svg>
@@ -1350,14 +1350,14 @@
                     <ul class="ghatal-suggestion-list" aria-hidden="true"></ul>
 
                     <div class="ghatal-list-count" role="status">
-                        ভোটার তালিকার তথ্য এখনও যোগ করা হয়নি • কোনো lookup করা হয়নি
+                        পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন
                     </div>
                 </div>
 
                 <div class="ghatal-results-area" role="status">
                     <p class="ghatal-no-data">
-                        <strong>ভোটার তালিকার ডেটা উপলব্ধ নয়</strong>
-                        এই prototype-এ কোনো নাম বা EPIC অনুসন্ধান চালানো হয়নি। তালিকার তথ্য যোগ না হওয়া পর্যন্ত কোনো ফল দেখানো হবে না।
+                        <strong>নাম বা EPIC লিখুন</strong>
+                        খালি অনুসন্ধান চালানো হবে না। Part 129-এর 709 জন ভোটারের মধ্যে স্থানীয়ভাবে অনুসন্ধান হবে।
                     </p>
                 </div>
             </div>
@@ -2100,11 +2100,174 @@ function openComingSoon(serviceName) {
     openModal('comingSoonModal');
 }
 
+let ghatalVoterCache = {};
+
+function normalizeGhatalText(value) {
+    return String(value || '')
+        .toLocaleLowerCase('bn')
+        .replace(/[\u200b-\u200d\uFEFF]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function escapeGhatalHtml(value) {
+    return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+async function loadGhatalAvailableParts() {
+    const yearSelect = document.getElementById('ghatalRollSelect');
+    const partSelect = document.getElementById('ghatalPartSelect');
+    if (!yearSelect || !partSelect) return;
+
+    const year = yearSelect.value || '2027';
+    let manifest = null;
+    try {
+        const response = await fetch('data/ghatal/manifest.json', { cache: 'no-store' });
+        if (response.ok) manifest = await response.json();
+    } catch (error) {
+        manifest = { '2027': ['129'] };
+    }
+
+    ['2027', '2026', '2002'].forEach((availableYear) => {
+        const option = yearSelect.querySelector(`option[value="${availableYear}"]`);
+        if (option) option.disabled = !(manifest && Array.isArray(manifest[availableYear]) && manifest[availableYear].length);
+    });
+
+    const parts = manifest && Array.isArray(manifest[year]) ? manifest[year] : [];
+    partSelect.innerHTML = '<option value="">Part —</option>' +
+        parts.map((part) => `<option value="${escapeGhatalHtml(part)}">Part ${escapeGhatalHtml(part)}</option>`).join('');
+
+    if (year === '2027' && parts.includes('129')) partSelect.value = '129';
+    else if (parts.length) partSelect.value = parts[0];
+
+    if (year === '2027' && partSelect.value) loadGhatalPartData();
+    else clearGhatalSearch();
+}
+
+async function loadGhatalPartData() {
+    const year = document.getElementById('ghatalRollSelect').value;
+    const part = document.getElementById('ghatalPartSelect').value;
+    if (!year || !part) {
+        clearGhatalSearch();
+        return;
+    }
+
+    const cacheKey = `${year}/${part}`;
+    if (!ghatalVoterCache[cacheKey]) {
+        try {
+            const response = await fetch(`data/ghatal/${encodeURIComponent(year)}/${encodeURIComponent(part)}.json`, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            if (!Array.isArray(data)) throw new Error('Invalid voter JSON');
+            ghatalVoterCache[cacheKey] = data;
+        } catch (error) {
+            document.querySelector('.ghatal-list-count').textContent = 'তালিকা ফাইল লোড করা যায়নি';
+            document.querySelector('.ghatal-results-area').innerHTML =
+                '<p class="ghatal-no-data"><strong>তালিকা লোড হয়নি</strong>ডেটা ফাইল যোগ বা আপডেট করার পর আবার চেষ্টা করুন।</p>';
+            return;
+        }
+    }
+
+    clearGhatalSearch();
+}
+
+function handleGhatalSearchInput() {
+    const input = document.getElementById('ghatalSearchInput');
+    const clearBtn = document.getElementById('ghatalClearBtn');
+    if (clearBtn) clearBtn.style.display = input.value ? 'block' : 'none';
+
+    const count = document.querySelector('.ghatal-list-count');
+    if (count) count.textContent = input.value.trim()
+        ? 'অনুসন্ধানের জন্য সার্চ বোতাম চাপুন'
+        : 'পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন';
+}
+
+function clearGhatalSearch() {
+    const input = document.getElementById('ghatalSearchInput');
+    if (input) input.value = '';
+    const clearBtn = document.getElementById('ghatalClearBtn');
+    if (clearBtn) clearBtn.style.display = 'none';
+
+    const count = document.querySelector('.ghatal-list-count');
+    if (count) count.textContent = 'পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন';
+    const results = document.querySelector('.ghatal-results-area');
+    if (results) {
+        results.innerHTML =
+            '<p class="ghatal-no-data"><strong>নাম বা EPIC লিখুন</strong>খালি অনুসন্ধান চালানো হবে না। Part 129-এর 709 জন ভোটারের মধ্যে স্থানীয়ভাবে অনুসন্ধান হবে।</p>';
+    }
+}
+
+function searchGhatalVoters() {
+    const input = document.getElementById('ghatalSearchInput');
+    const year = document.getElementById('ghatalRollSelect').value;
+    const part = document.getElementById('ghatalPartSelect').value;
+    const query = normalizeGhatalText(input && input.value);
+    const results = document.querySelector('.ghatal-results-area');
+    const count = document.querySelector('.ghatal-list-count');
+
+    if (!query) {
+        if (count) count.textContent = 'নাম বা EPIC লিখুন';
+        if (results) results.innerHTML =
+            '<p class="ghatal-no-data"><strong>নাম বা EPIC লিখুন</strong>খালি অনুসন্ধান চালানো হবে না।</p>';
+        return;
+    }
+
+    if (query.length < 2) {
+        if (count) count.textContent = 'কমপক্ষে ২ অক্ষর লিখুন';
+        if (results) results.innerHTML =
+            '<p class="ghatal-no-data"><strong>আরও নির্দিষ্টভাবে লিখুন</strong>কমপক্ষে ২ অক্ষর প্রয়োজন।</p>';
+        return;
+    }
+
+    const data = ghatalVoterCache[`${year}/${part}`];
+    if (!Array.isArray(data)) {
+        if (count) count.textContent = 'তালিকা লোড করা হয়নি';
+        if (results) results.innerHTML =
+            '<p class="ghatal-no-data"><strong>তালিকা লোড হয়নি</strong>পার্ট নির্বাচন করে আবার চেষ্টা করুন।</p>';
+        return;
+    }
+
+    const matches = data.filter((voter) => {
+        const searchable = normalizeGhatalText(
+            `${voter.Name || ''} ${voter.Guardian || ''} ${voter.EPIC || ''}`
+        );
+        return searchable.includes(query);
+    }).slice(0, 50);
+
+    if (count) count.textContent = matches.length
+        ? `${matches.length}${matches.length === 50 ? '+' : ''}টি ফল পাওয়া গেছে`
+        : 'কোনো ফল পাওয়া যায়নি';
+
+    if (!matches.length) {
+        results.innerHTML =
+            '<p class="ghatal-no-data"><strong>কোনো ফল পাওয়া যায়নি</strong>নাম, অভিভাবকের নাম বা EPIC নম্বরটি আবার পরীক্ষা করুন।</p>';
+        return;
+    }
+
+    results.innerHTML =
+        '<div class="ghatal-voter-results">' +
+        matches.map((voter) => `
+            <div class="ghatal-voter-card">
+                <strong>${escapeGhatalHtml(voter.Name)}</strong>
+                <span>EPIC: ${escapeGhatalHtml(voter.EPIC)} • SL: ${escapeGhatalHtml(voter.SN)}</span>
+                <span>পার্ট: ${escapeGhatalHtml(voter['Part No'])} • ${escapeGhatalHtml(voter.Relation)}: ${escapeGhatalHtml(voter.Guardian)}</span>
+                <span>${escapeGhatalHtml(voter.Gender)} • বয়স: ${escapeGhatalHtml(voter.Age)} • বাড়ি: ${escapeGhatalHtml(voter['House No'])}</span>
+            </div>
+        `).join('') +
+        '</div>';
+}
+
 function showGhatalVoterSearch() {
     document.getElementById('ghatalMainHeader').style.display = 'none';
     document.getElementById('ghatalMenuView').style.display = 'none';
     document.getElementById('ghatalSearchView').style.display = 'flex';
     document.getElementById('ghatalModalBox').classList.add('search-mode');
+    loadGhatalAvailableParts();
 }
 
 function backToGhatalMenu() {
