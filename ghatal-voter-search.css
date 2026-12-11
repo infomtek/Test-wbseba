@@ -175,7 +175,7 @@
   z-index: 180;
   left: -68px;
   top: calc(100% + 8px);
-  width: 520px;
+  width: 340px;
   max-height: 330px;
   background: #ffffff;
   border: 1px solid #94a3b8;
@@ -209,17 +209,30 @@
   cursor: pointer;
 }
 
-.ghatal-part-panel-grid {
-  display: grid;
-  grid-template-columns: 155px 1fr;
-  height: 288px;
-}
-
 .ghatal-part-checkboxes {
-  border-right: 1px solid #e2e8f0;
   overflow-y: auto;
+  height: 288px;
   padding: 6px;
   background: #f8fafc;
+}
+
+.ghatal-part-filter-wrap {
+  position: sticky;
+  top: 0;
+  background: #f8fafc;
+  padding: 6px 8px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.ghatal-part-filter-input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #0f172a;
+  outline: none;
+  background: #ffffff;
 }
 
 .ghatal-part-check {
@@ -386,6 +399,35 @@
   list-style: none;
 }
 
+.ghatal-suggestion-item {
+  display: block;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  cursor: pointer;
+  color: #0f172a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ghatal-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.ghatal-suggestion-item:hover,
+.ghatal-suggestion-item:active {
+  background: #eff6ff;
+}
+
+.ghatal-suggestion-item strong,
+.ghatal-suggestion-item span {
+  display: block;
+}
+
+.ghatal-suggestion-item span {
+  color: #475569;
+  margin-top: 2px;
+}
+
 .ghatal-list-count {
   font-size: 11px;
   color: #dbeafe;
@@ -474,9 +516,6 @@
     width: calc(100vw - 32px);
   }
 
-  .ghatal-part-panel-grid {
-    grid-template-columns: 112px 1fr;
-  }
 
   .ghatal-autocomplete-wrapper {
     min-width: 80px;
