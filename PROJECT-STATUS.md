@@ -76,6 +76,7 @@ Other project files:
 - All Part is the default; typing four or more characters filters name, guardian, or EPIC automatically.
 - Clearing the search resets it; up to 100 matching voter rows are shown for All Part or selected Parts.
 - Search results and the cleared list use a compact, scrollable spreadsheet-style table; All Part can be unchecked to search only explicitly selected parts.
+- Selecting an individual Part closes the Part menu; voter matches are shown only in the table, with no floating suggestion panel covering the rows.
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
 - Search requires a non-empty, at least two-character query and runs only against the selected local JSON file.
 - Empty searches and unavailable files do not show completed lookup results.

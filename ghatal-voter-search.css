@@ -380,54 +380,6 @@
   transition: all 0.15s ease;
 }
 
-.ghatal-suggestion-list {
-  display: none;
-  position: fixed;
-  left: 16px;
-  right: 16px;
-  max-width: 648px;
-  margin: 0 auto;
-  top: 66px;
-  background: #ffffff;
-  border: 1px solid #94a3b8;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
-  max-height: 260px;
-  overflow-y: auto;
-  z-index: 150;
-  padding: 4px 0;
-  list-style: none;
-}
-
-.ghatal-suggestion-item {
-  display: block;
-  padding: 8px 12px;
-  border-bottom: 1px solid #e2e8f0;
-  cursor: pointer;
-  color: #0f172a;
-  font-size: 12px;
-  line-height: 1.45;
-}
-
-.ghatal-suggestion-item:last-child {
-  border-bottom: none;
-}
-
-.ghatal-suggestion-item:hover,
-.ghatal-suggestion-item:active {
-  background: #eff6ff;
-}
-
-.ghatal-suggestion-item strong,
-.ghatal-suggestion-item span {
-  display: block;
-}
-
-.ghatal-suggestion-item span {
-  color: #475569;
-  margin-top: 2px;
-}
-
 .ghatal-list-count {
   font-size: 11px;
   color: #dbeafe;
