@@ -1358,14 +1358,14 @@
                     <ul class="ghatal-suggestion-list" aria-hidden="true"></ul>
 
                     <div class="ghatal-list-count" role="status">
-                        SIR 2026 • 1টি নির্বাচিত পার্টে নাম বা EPIC লিখে অনুসন্ধান করুন
+                        SIR 2026 • All Part থেকে নাম বা EPIC লিখে অনুসন্ধান করুন
                     </div>
                 </div>
 
                 <div class="ghatal-results-area" role="status">
                     <p class="ghatal-no-data">
                         <strong>নাম বা EPIC লিখুন</strong>
-                        খালি অনুসন্ধান চালানো হবে না। SIR Final Roll – Rev 2 – 2026-এর Part 129-এ 709 জন ভোটারের মধ্যে স্থানীয়ভাবে অনুসন্ধান হবে।
+                        খালি অনুসন্ধান চালানো হবে না। চার অক্ষর লিখলেই স্বয়ংক্রিয়ভাবে মিল পাওয়া যাবে।
                     </p>
                 </div>
             </div>
@@ -2129,6 +2129,25 @@ function escapeGhatalHtml(value) {
         .replace(/'/g, '&#039;');
 }
 
+function getGhatalVoterField(voter, field) {
+    const aliases = {
+        name: ['name', 'Name'],
+        guardian: ['guardian', 'Guardian'],
+        relation: ['relation', 'Relation'],
+        epic: ['epic', 'EPIC'],
+        sn: ['sn', 'SN'],
+        part: ['partNo', 'Part No'],
+        gender: ['gender', 'Gender'],
+        age: ['age', 'Age'],
+        house: ['houseNo', 'House No']
+    };
+    const keys = aliases[field] || [field];
+    for (const key of keys) {
+        if (voter[key] !== undefined && voter[key] !== null) return voter[key];
+    }
+    return '';
+}
+
 async function loadGhatalAvailableParts() {
     const yearSelect = document.getElementById('ghatalRollSelect');
     if (!yearSelect) return;
@@ -2189,8 +2208,6 @@ function filterGhatalPartPanel(query) {
     const container = document.getElementById('ghatalPartCheckboxes');
     if (!container) return;
     const normalizedQuery = normalizeGhatalText(query);
-    const availableYear = document.getElementById('ghatalRollSelect')?.value || '2026';
-    const manifestAvailable = availableYear === '2026' ? ['129'] : [];
     let html = '';
     if (!normalizedQuery) {
         const allSelected = ghatalSelectedParts.size === 0;
@@ -2206,7 +2223,7 @@ function filterGhatalPartPanel(query) {
         `${part.code} ${part.station}`.toLocaleLowerCase('bn').includes(normalizedQuery)
     );
     html += filtered.map((part) => {
-        const available = manifestAvailable.includes(part.code) && part.status === 'available';
+        const available = part.status === 'available';
         const checked = !ghatalSelectedParts.size
             ? available
             : ghatalSelectedParts.has(part.code);
@@ -2253,8 +2270,7 @@ async function loadGhatalPartData() {
         selectedParts = year === '2026'
             ? [...new Set(ghatalPartsCatalog
                 .filter((part) => part.status === 'available')
-                .map((part) => part.code)
-                .filter((code) => code === '129'))]
+                .map((part) => part.code))]
             : [];
     }
     if (!year || !selectedParts.length) {
@@ -2266,10 +2282,21 @@ async function loadGhatalPartData() {
         const cacheKey = `${year}/${part}`;
         if (ghatalVoterCache[cacheKey]) continue;
         try {
-            const response = await fetch(`data/ghatal/${encodeURIComponent(year)}/${encodeURIComponent(part)}.json`, { cache: 'no-store' });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const data = await response.json();
-            if (!Array.isArray(data)) throw new Error('Invalid voter JSON');
+            const candidateUrls = [
+                `data/ghatal/${encodeURIComponent(year)}/${encodeURIComponent('Part_' + part + '.json')}`,
+                `data/ghatal/${encodeURIComponent(year)}/${encodeURIComponent(part + '.json')}`
+            ];
+            let data = null;
+            for (const url of candidateUrls) {
+                const response = await fetch(url, { cache: 'no-store' });
+                if (!response.ok) continue;
+                const candidate = await response.json();
+                if (Array.isArray(candidate)) {
+                    data = candidate;
+                    break;
+                }
+            }
+            if (!data) throw new Error('Part JSON unavailable');
             ghatalVoterCache[cacheKey] = data;
         } catch (error) {
             ghatalSelectedParts.delete(part);
@@ -2318,10 +2345,10 @@ function renderGhatalSuggestions(list, rawQuery) {
         return;
     }
     suggestionList.innerHTML = list.map((voter) => `
-        <li class="ghatal-suggestion-item" onclick="selectGhatalSuggestion('${escapeGhatalHtml(voter.EPIC)}')">
-            <strong>${escapeGhatalHtml(voter.Name)}</strong>
-            <span>${escapeGhatalHtml(voter.Relation)}: ${escapeGhatalHtml(voter.Guardian)}
-            • EPIC: ${escapeGhatalHtml(voter.EPIC)} • Part ${escapeGhatalHtml(voter['Part No'])}</span>
+        <li class="ghatal-suggestion-item" onclick="selectGhatalSuggestion('${escapeGhatalHtml(getGhatalVoterField(voter, 'epic'))}')">
+            <strong>${escapeGhatalHtml(getGhatalVoterField(voter, 'name'))}</strong>
+            <span>${escapeGhatalHtml(getGhatalVoterField(voter, 'relation'))}: ${escapeGhatalHtml(getGhatalVoterField(voter, 'guardian'))}
+            • EPIC: ${escapeGhatalHtml(getGhatalVoterField(voter, 'epic'))} • Part ${escapeGhatalHtml(getGhatalVoterField(voter, 'part'))}</span>
         </li>
     `).join('');
     suggestionList.style.display = 'block';
@@ -2414,9 +2441,9 @@ function searchGhatalVoters() {
     const startsWith = [];
     const contains = [];
     combinedData.forEach((voter) => {
-        const name = normalizeGhatalText(voter.Name);
+        const name = normalizeGhatalText(getGhatalVoterField(voter, 'name'));
         const searchable = normalizeGhatalText(
-            `${voter.Name || ''} ${voter.Guardian || ''} ${voter.EPIC || ''}`
+            `${getGhatalVoterField(voter, 'name')} ${getGhatalVoterField(voter, 'guardian')} ${getGhatalVoterField(voter, 'epic')}`
         );
         if (name.startsWith(query)) startsWith.push(voter);
         else if (searchable.includes(query)) contains.push(voter);
@@ -2439,11 +2466,11 @@ function searchGhatalVoters() {
         '<div class="ghatal-voter-results">' +
         matches.map((voter) => `
             <div class="ghatal-voter-card">
-                <strong>${escapeGhatalHtml(voter.Name)}</strong>
-                <span>EPIC: ${escapeGhatalHtml(voter.EPIC)} • SL: ${escapeGhatalHtml(voter.SN)}</span>
-                <span>পার্ট: ${escapeGhatalHtml(voter['Part No'])} • ${escapeGhatalHtml(voter.Relation)}: ${escapeGhatalHtml(voter.Guardian)}</span>
-                <span>Polling Station: ${escapeGhatalHtml(getGhatalStationName(voter['Part No']))}</span>
-                <span>${escapeGhatalHtml(voter.Gender)} • বয়স: ${escapeGhatalHtml(voter.Age)} • বাড়ি: ${escapeGhatalHtml(voter['House No'])}</span>
+                <strong>${escapeGhatalHtml(getGhatalVoterField(voter, 'name'))}</strong>
+                <span>EPIC: ${escapeGhatalHtml(getGhatalVoterField(voter, 'epic'))} • SL: ${escapeGhatalHtml(getGhatalVoterField(voter, 'sn'))}</span>
+                <span>পার্ট: ${escapeGhatalHtml(getGhatalVoterField(voter, 'part'))} • ${escapeGhatalHtml(getGhatalVoterField(voter, 'relation'))}: ${escapeGhatalHtml(getGhatalVoterField(voter, 'guardian'))}</span>
+                <span>Polling Station: ${escapeGhatalHtml(getGhatalStationName(getGhatalVoterField(voter, 'part')))}</span>
+                <span>${escapeGhatalHtml(getGhatalVoterField(voter, 'gender'))} • বয়স: ${escapeGhatalHtml(getGhatalVoterField(voter, 'age'))} • বাড়ি: ${escapeGhatalHtml(getGhatalVoterField(voter, 'house'))}</span>
             </div>
         `).join('') +
         '</div>';

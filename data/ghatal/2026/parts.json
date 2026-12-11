@@ -165,7 +165,7 @@
         "code":  "128",
         "file":  "128.json",
         "station":  "Yogada Satsang Shriyukteshbar Bidyapith(Pashchim)",
-        "status":  "pending"
+        "status":  "available"
     },
     {
         "code":  "129",
@@ -177,7 +177,7 @@
         "code":  "130",
         "file":  "130.json",
         "station":  "Yogda Satsanga Srijukteswar Bidyapith (East)",
-        "status":  "pending"
+        "status":  "available"
     },
     {
         "code":  "131",
@@ -285,19 +285,19 @@
         "code":  "148",
         "file":  "148.json",
         "station":  "Raghunathachak Prathamik Bidyalay",
-        "status":  "pending"
+        "status":  "available"
     },
     {
         "code":  "149",
         "file":  "149.json",
         "station":  "Shukachandrapur Junior High School",
-        "status":  "pending"
+        "status":  "available"
     },
     {
         "code":  "150",
         "file":  "150.json",
         "station":  "Sukchandrapur Prathamik Bidyalay",
-        "status":  "pending"
+        "status":  "available"
     },
     {
         "code":  "151",

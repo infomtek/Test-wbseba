@@ -72,6 +72,7 @@ Other project files:
 - SIR Final Roll – Rev 2 – 2026 Part 129 voter data is stored under `data/ghatal/2026/129.json`.
 - All 53 Ghatal SIR 2026 Part numbers and polling-station names are stored in `data/ghatal/2026/parts.json`.
 - The Part selector supports multiple selections; only parts with an available JSON file are selectable.
+- Uploaded SIR 2026 Part JSON files use `Part_<part>.json`; Parts 128, 129, 130, 148, 149, and 150 are available.
 - All Part is the default; typing four or more characters filters name, guardian, or EPIC automatically.
 - Clearing the search resets it; up to 100 matching voter rows are shown for All Part or selected Parts.
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
