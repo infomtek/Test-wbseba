@@ -1328,15 +1328,8 @@
                         </div>
 
                         <div class="ghatal-autocomplete-wrapper">
-                            <span class="ghatal-left-search-icon" aria-hidden="true">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                </svg>
-                            </span>
                             <input id="ghatalSearchInput" class="ghatal-search-input" type="text" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="নাম, অভিভাবক বা EPIC..." aria-label="ভোটার অনুসন্ধান" oninput="handleGhatalSearchInput()" onkeydown="if(event.key === 'Enter') searchGhatalVoters()">
                             <div class="ghatal-input-actions">
-                                <button id="ghatalClearBtn" type="button" class="ghatal-clear-btn" title="মুছে ফেলুন" aria-label="অনুসন্ধান মুছুন" onclick="clearGhatalSearch()">✕</button>
                                 <button id="ghatalMicBtn" type="button" class="ghatal-mic-btn" onclick="toggleGhatalVoiceSearch()" title="মুখে বলে খুঁজুন" aria-label="ভয়েস অনুসন্ধান">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="9" y="2" width="6" height="11" rx="3"></rect>
@@ -2306,8 +2299,6 @@ async function loadGhatalPartData() {
 
 function handleGhatalSearchInput() {
     const input = document.getElementById('ghatalSearchInput');
-    const clearBtn = document.getElementById('ghatalClearBtn');
-    if (clearBtn) clearBtn.style.display = input.value ? 'block' : 'none';
     const query = normalizeGhatalText(input.value);
     if (!query) {
         clearGhatalSearch();
@@ -2373,8 +2364,6 @@ function toggleGhatalVoiceSearch() {
 function clearGhatalSearch() {
     const input = document.getElementById('ghatalSearchInput');
     if (input) input.value = '';
-    const clearBtn = document.getElementById('ghatalClearBtn');
-    if (clearBtn) clearBtn.style.display = 'none';
     const count = document.querySelector('.ghatal-list-count');
     const year = document.getElementById('ghatalRollSelect')?.value || '2026';
     const parts = ghatalAllPartsSelected
@@ -2403,6 +2392,13 @@ function getGhatalStationName(code) {
     return part ? part.station : '';
 }
 
+function getGhatalGenderLabel(value) {
+    const gender = String(value ?? '').trim().toLocaleLowerCase('en');
+    if (gender === 'male' || gender === 'm') return 'M';
+    if (gender === 'female' || gender === 'f') return 'F';
+    return String(value ?? '');
+}
+
 function highlightGhatalMatch(value, query) {
     const text = String(value ?? '');
     const terms = GhatalSearchUtils.getHighlightTerms(query)
@@ -2429,9 +2425,15 @@ function renderGhatalVoterTable(voters, query = '') {
     results.innerHTML = `
         <div class="ghatal-voter-table-wrap">
             <table class="ghatal-voter-table">
+                <colgroup>
+                    <col class="ghatal-col-sl"><col class="ghatal-col-name"><col class="ghatal-col-gender">
+                    <col class="ghatal-col-age"><col class="ghatal-col-guardian"><col class="ghatal-col-relation">
+                    <col class="ghatal-col-epic"><col class="ghatal-col-house"><col class="ghatal-col-part">
+                    <col class="ghatal-col-station">
+                </colgroup>
                 <thead>
                     <tr>
-                        <th>ক্রম</th><th>নাম</th><th>লিঙ্গ</th><th>বয়স</th><th>অভিভাবক</th>
+                        <th>SL</th><th>নাম</th><th>লিঙ্গ</th><th>বয়স</th><th>অভিভাবক</th>
                         <th>সম্পর্ক</th><th>EPIC</th><th>বাড়ি</th><th>Part</th><th>Polling Station</th>
                     </tr>
                 </thead>
@@ -2440,7 +2442,7 @@ function renderGhatalVoterTable(voters, query = '') {
                         <tr>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'sn'))}</td>
                             <td class="ghatal-voter-name">${highlightGhatalMatch(getGhatalVoterField(voter, 'name'), query)}</td>
-                            <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'gender'))}</td>
+                            <td>${escapeGhatalHtml(getGhatalGenderLabel(getGhatalVoterField(voter, 'gender')))}</td>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'age'))}</td>
                             <td>${highlightGhatalMatch(getGhatalVoterField(voter, 'guardian'), query)}</td>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'relation'))}</td>
