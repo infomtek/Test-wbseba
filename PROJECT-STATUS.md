@@ -73,12 +73,14 @@ Other project files:
 - All 53 Ghatal SIR 2026 Part numbers and polling-station names are stored in `data/ghatal/2026/parts.json`.
 - The Part selector supports multiple selections; only parts with an available JSON file are selectable.
 - Uploaded SIR 2026 Part JSON files use `Part_<part>.json`; Parts 128, 129, 130, 148, 149, and 150 are available.
-- All Part is the default; typing four or more characters filters name, guardian, or EPIC automatically.
-- Clearing the search resets it; up to 100 matching voter rows are shown for All Part or selected Parts.
+- All Part is the default; searches require four characters and filter name, guardian, or EPIC automatically.
+- Searches display every match and highlight matching text; no unfiltered rows are shown for All Part or multiple selected Parts.
+- Clearing a search shows the complete list only when exactly one Part is selected; voice search uses the browser SpeechRecognition API when supported.
+- The voter-search toolbar keeps the clear and microphone controls; the unused send/search and red close controls are removed.
 - Search results and the cleared list use a compact, scrollable spreadsheet-style table; All Part can be unchecked to search only explicitly selected parts.
 - Selecting an individual Part closes the Part menu; voter matches are shown only in the table, with no floating suggestion panel covering the rows.
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
-- Search requires a non-empty, at least two-character query and runs only against the selected local JSON file.
+- Search requires a non-empty, at least four-character query and runs only against the selected local JSON files.
 - Empty searches and unavailable files do not show completed lookup results.
 
 ## Known Search Problems
