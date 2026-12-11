@@ -1,0 +1,353 @@
+#ghatalModal,
+#ghatalModal * {
+  box-sizing: border-box;
+  font-family: "Noto Serif Bengali", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ghatal-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.68);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+.ghatal-modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 680px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.ghatal-modal-box.search-mode {
+  height: 92vh;
+}
+
+.ghatal-modal-header {
+  background: #1b365d;
+  color: #ffffff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ghatal-close-btn {
+  background: #dc2626;
+  border: 1px solid #fca5a5;
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.ghatal-close-btn:hover {
+  background: #b91c1c;
+  transform: scale(1.05);
+}
+
+.ghatal-menu-view {
+  padding: 18px;
+}
+
+.ghatal-menu-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.ghatal-menu-option:hover {
+  background: #eff6ff;
+}
+
+.ghatal-search-view {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ghatal-search-controls {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  padding: 8px 10px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border-bottom: 1px solid #172554;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
+  flex-shrink: 0;
+}
+
+.ghatal-single-row-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.ghatal-back-btn {
+  background: #16a34a;
+  border: 1px solid #86efac;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 6px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.ghatal-back-btn:hover {
+  background: #15803d;
+}
+
+.ghatal-roll-select {
+  padding: 6px 4px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1b365d;
+  background: #ffffff;
+  cursor: pointer;
+  width: 58px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.ghatal-part-picker {
+  position: relative;
+  width: auto;
+  max-width: 96px;
+  flex-shrink: 0;
+}
+
+.ghatal-part-trigger {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1b365d;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ghatal-part-trigger span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ghatal-part-trigger:disabled,
+.ghatal-roll-select:disabled,
+.ghatal-search-input:disabled,
+.ghatal-input-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.ghatal-part-trigger:disabled,
+.ghatal-roll-select:disabled {
+  color: #1b365d;
+  background: #ffffff;
+}
+
+.ghatal-search-input:disabled {
+  -webkit-text-fill-color: #0f172a;
+}
+
+.ghatal-autocomplete-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 3px 4px 3px 10px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.ghatal-left-search-icon {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+
+.ghatal-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  font-size: 13px;
+  outline: none;
+  padding: 3px 0;
+}
+
+.ghatal-search-input::placeholder {
+  color: #64748b;
+}
+
+.ghatal-input-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ghatal-clear-btn {
+  display: none;
+  background: #f1f5f9;
+  border: none;
+  color: #475569;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 10px;
+  cursor: not-allowed;
+  line-height: 1;
+  padding: 0;
+}
+
+.ghatal-send-btn {
+  background: transparent;
+  border: none;
+  color: #2563eb;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.12s ease, color 0.15s ease;
+}
+
+.ghatal-mic-btn {
+  background: #eff6ff;
+  border: none;
+  color: #2563eb;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.ghatal-suggestion-list {
+  display: none;
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  max-width: 648px;
+  margin: 0 auto;
+  top: 66px;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 150;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.ghatal-list-count {
+  font-size: 11px;
+  color: #dbeafe;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.ghatal-results-area {
+  padding: 8px 12px 12px;
+  overflow: auto;
+  flex: 1;
+  background: #ffffff;
+}
+
+.ghatal-no-data {
+  color: #64748b;
+  text-align: center;
+  margin-top: 32px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ghatal-no-data strong {
+  display: block;
+  color: #334155;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 560px) {
+  .ghatal-modal-overlay {
+    padding: 8px;
+  }
+
+  .ghatal-modal-box {
+    max-height: 94vh;
+  }
+
+  .ghatal-modal-box.search-mode {
+    height: 94vh;
+  }
+
+  .ghatal-single-row-bar {
+    gap: 4px;
+  }
+
+  .ghatal-back-btn {
+    padding-inline: 7px;
+  }
+
+  .ghatal-part-picker {
+    max-width: 82px;
+  }
+
+  .ghatal-autocomplete-wrapper {
+    min-width: 80px;
+  }
+}

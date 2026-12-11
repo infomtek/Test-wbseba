@@ -38,8 +38,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="ghatal-voter-search.css">
 
     <style>
         :root {
@@ -591,58 +593,6 @@
             background: #2563eb; border-color: #2563eb;
         }
 
-        .ghatal-search-note {
-            padding: 12px;
-            border: 1px solid #fcd34d;
-            border-radius: 12px;
-            background: #fffbeb;
-            color: #92400e;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-        .ghatal-search-controls {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin: 14px 0;
-        }
-        .ghatal-search-controls select,
-        .ghatal-search-controls input,
-        .ghatal-search-controls button {
-            min-height: 40px;
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            background: var(--search-bg);
-            color: var(--text-sub);
-            font-size: 13px;
-            padding: 8px 10px;
-        }
-        .ghatal-search-controls input {
-            flex: 1;
-            min-width: 180px;
-        }
-        .ghatal-search-controls :disabled {
-            cursor: not-allowed;
-            opacity: 0.65;
-        }
-        .ghatal-back-btn {
-            padding: 8px 12px;
-            border: 0;
-            border-radius: 10px;
-            background: #16a34a;
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: 700;
-        }
-        .ghatal-search-status {
-            padding: 24px 14px;
-            border: 1px dashed var(--card-border);
-            border-radius: 12px;
-            color: var(--text-sub);
-            line-height: 1.7;
-            text-align: center;
-        }
-        
         /* স্পিনার অ্যানিমেশন */
         @keyframes scanSpin { 100% { transform: rotate(360deg); } }
 </style>
@@ -901,7 +851,7 @@
 
   <div class="category-body">
     <div class="app-view-grid">
-      <div id="service_ghatal_voter_search" class="service-card clr-blue" onclick="openModal('ghatalMunicipalityModal')" data-keywords="ghatal municipality ghatal voter list voter search ghatal municipality voter search ঘাটাল পৌরসভা ঘাটাল পৌরসভা ভোটার তালিকা ঘাটাল ভোটার তালিকা ভোটার লিস্ট ঘাটাল">
+      <div id="service_ghatal_voter_search" class="service-card clr-blue" onclick="openGhatalModal()" data-keywords="ghatal municipality ghatal voter list voter search ghatal municipality voter search ঘাটাল পৌরসভা ঘাটাল পৌরসভা ভোটার তালিকা ঘাটাল ভোটার তালিকা ভোটার লিস্ট ঘাটাল">
         <div class="icon-circle">🏛️</div>
         <div class="card-info">
           <div class="card-title">ঘাটাল পৌরসভা — ভোটার তালিকা</div>
@@ -1327,45 +1277,88 @@
         </div>
     </div>
 
-    <!-- ঘাটাল পৌরসভা ভোটার অনুসন্ধান UI; ভোটার তালিকার ডেটা যুক্ত হয়নি -->
-    <div id="ghatalMunicipalityModal" class="modal-overlay" onclick="closeModal('ghatalMunicipalityModal')">
-        <div class="modal-box" style="max-width: 680px;" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <h3 id="ghatalModalTitle">🏛️ ঘাটাল পৌরসভা</h3>
-                <button class="modal-close" onclick="closeModal('ghatalMunicipalityModal')" aria-label="বন্ধ করুন">✕</button>
-            </div>
-            <div class="modal-scroll-area">
-                <div id="ghatalMenuView">
-                    <div class="ghatal-search-note" style="margin-bottom: 14px;">
-                        এই পরীক্ষামূলক UI-তে ভোটার তালিকার তথ্য এখনও যোগ করা হয়নি। কোনো নাম বা EPIC অনুসন্ধান করা হচ্ছে না।
-                    </div>
-                    <button type="button" class="service-card clr-blue" style="width: 100%; text-align: left;" onclick="showGhatalVoterSearch()">
-                        <span class="icon-circle">🔍</span>
-                        <span class="card-info">
-                            <span class="card-title">ভোটার লিস্ট নাম অনুসন্ধান</span>
-                            <span class="card-dept">রোল ও পার্ট বাছাইয়ের UI দেখুন • ডেটা উপলব্ধ নয়</span>
-                        </span>
-                    </button>
+    <!-- ঘাটাল পৌরসভা ভোটার অনুসন্ধান: মূল prototype layout, তবে তালিকার ডেটা অনুপস্থিত -->
+    <div id="ghatalModal" class="ghatal-modal-overlay" onclick="closeGhatalModal()">
+        <div id="ghatalModalBox" class="ghatal-modal-box" role="dialog" aria-modal="true" aria-labelledby="ghatalModalTitle" onclick="event.stopPropagation()">
+            <div id="ghatalMainHeader" class="ghatal-modal-header">
+                <div>
+                    <h3 id="ghatalModalTitle" style="margin: 0; font-size: 17px;">🏛️ ঘাটাল পৌরসভা</h3>
+                    <small id="ghatalSubTitle" style="color: #cbd5e1;">নাগরিক পরিষেবা মেনু</small>
                 </div>
-                <div id="ghatalSearchView" style="display: none;">
-                    <button type="button" class="ghatal-back-btn" style="margin-bottom: 10px;" onclick="backToGhatalMenu()">← পৌরসভা মেনু</button>
-                    <div class="ghatal-search-note">
-                        ভোটার তালিকার ডেটা এখনও যোগ করা হয়নি। এটি কোনো পূর্ণ lookup নয়; কোনো নাম/EPIC সংরক্ষণ বা পাঠানো হচ্ছে না।
-                    </div>
-                    <div class="ghatal-search-controls" aria-label="ভোটার তালিকা অনুসন্ধানের নিষ্ক্রিয় ফিল্টার">
-                        <select disabled aria-label="রোল নির্বাচন">
-                            <option>2027 — তথ্য নেই</option>
-                            <option>2026 — তথ্য নেই</option>
-                            <option>2002 — তথ্য নেই</option>
+                <button class="ghatal-close-btn" onclick="closeGhatalModal()" aria-label="বন্ধ করুন">✕</button>
+            </div>
+
+            <div id="ghatalMenuView" class="ghatal-menu-view">
+                <button type="button" class="ghatal-menu-option" onclick="showGhatalVoterSearch()">
+                    <span style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 28px;">🔍</span>
+                        <span>
+                            <span style="display: block; font-size: 16px; font-weight: bold; color: #0f172a;">ভোটার লিস্ট নাম অনুসন্ধান</span>
+                            <span style="display: block; font-size: 12px; color: #475569; margin-top: 3px;">রোল ও পার্ট অনুসন্ধান UI • ভোটার ডেটা এখনও যোগ করা হয়নি</span>
+                        </span>
+                    </span>
+                    <span style="font-size: 18px; color: #1b365d; font-weight: bold;">➔</span>
+                </button>
+            </div>
+
+            <div id="ghatalSearchView" class="ghatal-search-view">
+                <div class="ghatal-search-controls">
+                    <div class="ghatal-single-row-bar">
+                        <button type="button" onclick="backToGhatalMenu()" class="ghatal-back-btn">← Back</button>
+
+                        <select id="ghatalRollSelect" class="ghatal-roll-select" disabled title="ভোটার তালিকার ডেটা নেই" aria-label="রোল নির্বাচন">
+                            <option selected>2027</option>
+                            <option>2026</option>
+                            <option>2002</option>
                         </select>
-                        <button type="button" disabled>পার্ট — তথ্য নেই</button>
-                        <input type="search" disabled placeholder="তথ্য যোগ না হওয়া পর্যন্ত অনুসন্ধান বন্ধ" aria-label="নিষ্ক্রিয় ভোটার নাম অনুসন্ধান">
-                        <button type="button" disabled aria-label="অনুসন্ধান বন্ধ">খুঁজুন</button>
-                        <button type="button" disabled aria-label="ভয়েস অনুসন্ধান বন্ধ">🎙️</button>
+
+                        <div class="ghatal-part-picker">
+                            <button type="button" class="ghatal-part-trigger" disabled title="ভোটার তালিকার ডেটা নেই">
+                                <span>Part —</span>
+                                <span style="font-size: 9px; flex-shrink: 0;">▼</span>
+                            </button>
+                        </div>
+
+                        <div class="ghatal-autocomplete-wrapper">
+                            <span class="ghatal-left-search-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </span>
+                            <input id="ghatalSearchInput" class="ghatal-search-input" type="text" autocomplete="off" disabled placeholder="নাম, অভিভাবক বা EPIC..." aria-label="নিষ্ক্রিয় ভোটার অনুসন্ধান">
+                            <div class="ghatal-input-actions">
+                                <button type="button" class="ghatal-clear-btn" disabled title="মুছে ফেলুন" aria-label="অনুসন্ধান মুছুন">✕</button>
+                                <button type="button" class="ghatal-send-btn" disabled title="সার্চ করুন" aria-label="অনুসন্ধান বন্ধ">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="ghatal-mic-btn" disabled title="মুখে বলে খুঁজুন" aria-label="ভয়েস অনুসন্ধান বন্ধ">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                                        <path d="M5 10a7 7 0 0 0 14 0"></path>
+                                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="ghatal-close-btn" style="width: 28px; height: 28px;" onclick="closeGhatalModal()" aria-label="বন্ধ করুন">✕</button>
                     </div>
-                    <div class="ghatal-search-status" role="status">
-                        ভোটার তালিকার ডেটা যোগ করা হয়নি। তাই কোনো অনুসন্ধান চালানো হয়নি এবং কোনো ফল দেখানো হচ্ছে না।
+
+                    <ul class="ghatal-suggestion-list" aria-hidden="true"></ul>
+
+                    <div class="ghatal-list-count" role="status">
+                        ভোটার তালিকার তথ্য এখনও যোগ করা হয়নি • কোনো lookup করা হয়নি
                     </div>
+                </div>
+
+                <div class="ghatal-results-area" role="status">
+                    <p class="ghatal-no-data">
+                        <strong>ভোটার তালিকার ডেটা উপলব্ধ নয়</strong>
+                        এই prototype-এ কোনো নাম বা EPIC অনুসন্ধান চালানো হয়নি। তালিকার তথ্য যোগ না হওয়া পর্যন্ত কোনো ফল দেখানো হবে না।
+                    </p>
                 </div>
             </div>
         </div>
@@ -2108,15 +2101,27 @@ function openComingSoon(serviceName) {
 }
 
 function showGhatalVoterSearch() {
+    document.getElementById('ghatalMainHeader').style.display = 'none';
     document.getElementById('ghatalMenuView').style.display = 'none';
-    document.getElementById('ghatalSearchView').style.display = 'block';
-    document.getElementById('ghatalModalTitle').innerText = '🏛️ ঘাটাল পৌরসভা — ভোটার তালিকা';
+    document.getElementById('ghatalSearchView').style.display = 'flex';
+    document.getElementById('ghatalModalBox').classList.add('search-mode');
 }
 
 function backToGhatalMenu() {
     document.getElementById('ghatalSearchView').style.display = 'none';
     document.getElementById('ghatalMenuView').style.display = 'block';
-    document.getElementById('ghatalModalTitle').innerText = '🏛️ ঘাটাল পৌরসভা';
+    document.getElementById('ghatalMainHeader').style.display = 'flex';
+    document.getElementById('ghatalModalBox').classList.remove('search-mode');
+}
+
+function openGhatalModal() {
+    backToGhatalMenu();
+    document.getElementById('ghatalModal').style.display = 'flex';
+}
+
+function closeGhatalModal() {
+    document.getElementById('ghatalModal').style.display = 'none';
+    backToGhatalMenu();
 }
 
 window.addEventListener('popstate', () => {
