@@ -280,21 +280,6 @@
         }
         .standalone-emergency-card:active { transform: scale(0.985); }
         
-        .standalone-cyber-card {
-            background: linear-gradient(135deg, #fefce8, #fef08a) !important;
-            border: 2px solid #eab308 !important;
-            border-radius: 14px;
-            padding: 11px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            box-shadow: 0 3px 10px rgba(234, 179, 8, 0.15);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-        .standalone-cyber-card:active { transform: scale(0.985); }
-
         .sec-left { display: flex; align-items: center; gap: 12px; }
         .sec-icon {
             width: 38px; height: 38px;
@@ -396,8 +381,6 @@
         [data-theme="dark"] .standalone-emergency-card { background: #1e151b !important; border-color: #ef4444 !important; }
         [data-theme="dark"] .standalone-emergency-card .sec-title { color: #fca5a5 !important; }
         [data-theme="dark"] .standalone-emergency-card .sec-icon { background: #7f1d1d !important; }
-        [data-theme="dark"] .standalone-cyber-card { background: #281c07 !important; border-color: #ca8a04 !important; }
-
         /* কার্ড লেআউট */
         .app-view-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .app-view-list { display: flex; flex-direction: column; gap: 8px; }
@@ -1266,70 +1249,22 @@
             <p id="cyberAlertContent" style="font-size: 15px; color: #92400e; line-height: 1.7; font-weight: 700; text-align: left; padding: 12px; background: #fef3c7; border-radius: 12px; margin-bottom: 0;">
                 <!-- জাভাস্ক্রিপ্ট দিয়ে শব্দগুলো এখানে বসবে -->
             </p>
-        </div>
-    </div>
-    
-    <!-- সাইবার স্ক্যাম চেকার (লিংক ও স্ক্রিনশট স্ক্যানার) -->
-    <div id="cyberCheckModal" class="modal-overlay" onclick="closeModal('cyberCheckModal')">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <h3><span class="material-symbols-outlined" style="color:#ca8a04;">security</span> সাইবার স্ক্যাম চেকার</h3>
-                <button class="modal-close" onclick="closeModal('cyberCheckModal')">&times;</button>
-            </div>
-            <div class="modal-scroll-area">
-                <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 15px; font-weight: 600;">
-                    পরিচিত ঠিকানা ও URL-এর ঝুঁকি পরীক্ষা করুন। যাচাই চাপলে লিংকটি Google Web Risk-এ পাঠানো হবে। ব্যক্তিগত token-সহ লিংক দেবেন না। ফল ভুলও হতে পারে; কোনো ফলই নিরাপত্তার নিশ্চয়তা নয়।
-                </p>
-
-                <!-- লিংক ইনপুট -->
-                <div style="margin-bottom: 12px;">
-                    <label style="font-size: 12px; font-weight: 800; color: var(--text-main); margin-bottom: 5px; display: block;">🔗 ওয়েবসাইট লিংক পেস্ট করুন:</label>
-                    <input type="url" id="cyberLinkInput" placeholder="যেমন: https://offer-free.com" style="width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--card-border); outline: none; font-size: 13.5px; background: var(--bg-color); color: var(--text-main);">
-                </div>
-
-                <!-- স্ক্রিনশট আপলোড -->
-                <div style="margin-bottom: 15px;">
-                    <label style="font-size: 12px; font-weight: 800; color: var(--text-main); margin-bottom: 5px; display: block;">📷 অথবা স্ক্রিনশট আপলোড করুন:</label>
-                    <label style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 90px; border: 2px dashed #94a3b8; border-radius: 12px; background: #f8fafc; cursor: pointer; color: #64748b;">
-                        <span class="material-symbols-outlined" style="font-size: 28px; margin-bottom: 4px;">cloud_upload</span>
-                        <span id="cyberFileName" style="font-size: 12px; font-weight: 600;">ছবি নির্বাচন করুন (স্বয়ংক্রিয় বিশ্লেষণ নেই)</span>
-                        <input type="file" id="cyberFileInput" accept="image/*" style="display: none;" onchange="document.getElementById('cyberFileName').innerText = this.files[0] ? this.files[0].name : 'ছবি নির্বাচন করুন'">
-                    </label>
-                </div>
-
-                <!-- স্ক্যান বাটন -->
-                <button onclick="triggerCyberScan()" style="width: 100%; background: linear-gradient(135deg, #eab308, #ca8a04); color: #ffffff; border: none; padding: 12px; border-radius: 12px; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(202, 138, 4, 0.3); display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    <span class="material-symbols-outlined">search</span> লিংক যাচাই করুন
-                </button>
-
-                <!-- রেজাল্ট বক্স -->
-                <div id="cyberScanResult" style="display: none; margin-top: 15px; padding: 12px; border-radius: 12px; background: #f0fdf4; border: 1.5px solid #bbf7d0; font-size: 13px;">
-                    <!-- Result logic will inject here -->
-                </div>
-
-                <hr style="border: none; border-top: 1px dashed var(--card-border); margin: 20px 0;">
-
-                <!-- হেল্পলাইন নম্বর -->
-                <div style="font-size: 13.5px; font-weight: 800; color: #dc2626; margin-bottom: 10px; text-align: center;">🚨 সাইবার ক্রাইম হেল্পলাইন</div>
-                
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                    <div class="sub-card-row" style="background: #fff1f2; border-color: #fecdd3; margin-bottom: 0;">
-                        <div class="bs-info">
-                            <span class="bs-title" style="color: #9f1239;">জাতীয় টোল-ফ্রি (National)</span>
-                            <span class="bs-desc">যেকোনো ফ্রড হলে সাথে সাথে কল করুন</span>
-                        </div>
-                        <a href="tel:1930" class="bs-btn btn-call" style="background: #e11d48;"><span class="material-symbols-outlined" style="font-size: 15px;">call</span> 1930</a>
+            <div style="font-size: 13.5px; font-weight: 800; color: #dc2626; margin: 14px 0 10px; text-align: center;">🚨 সাইবার ক্রাইম হেল্পলাইন</div>
+            <div style="display: flex; flex-direction: column; gap: 8px; text-align: left;">
+                <div class="sub-card-row" style="background: #fff1f2; border-color: #fecdd3; margin-bottom: 0;">
+                    <div class="bs-info">
+                        <span class="bs-title" style="color: #9f1239;">জাতীয় টোল-ফ্রি (National)</span>
+                        <span class="bs-desc">যেকোনো ফ্রড হলে সাথে সাথে কল করুন</span>
                     </div>
-
-                    <div class="sub-card-row" style="background: #eff6ff; border-color: #bfdbfe; margin-bottom: 0;">
-                        <div class="bs-info">
-                            <span class="bs-title" style="color: #1e40af;">লালবাজার সাইবার সেল</span>
-                            <span class="bs-desc">কলকাতা পুলিশ (Cyber Crime Branch)</span>
-                        </div>
-                        <a href="tel:03322143000" class="bs-btn btn-call" style="background: #2563eb;"><span class="material-symbols-outlined" style="font-size: 15px;">call</span> Call</a>
-                    </div>
+                    <a href="tel:1930" class="bs-btn btn-call" style="background: #e11d48;"><span class="material-symbols-outlined" style="font-size: 15px;">call</span> 1930</a>
                 </div>
-
+                <div class="sub-card-row" style="background: #eff6ff; border-color: #bfdbfe; margin-bottom: 0;">
+                    <div class="bs-info">
+                        <span class="bs-title" style="color: #1e40af;">লালবাজার সাইবার সেল</span>
+                        <span class="bs-desc">কলকাতা পুলিশ (Cyber Crime Branch)</span>
+                    </div>
+                    <a href="tel:03322143000" class="bs-btn btn-call" style="background: #2563eb;"><span class="material-symbols-outlined" style="font-size: 15px;">call</span> Call</a>
+                </div>
             </div>
         </div>
     </div>
@@ -1833,344 +1768,10 @@
     </footer>
 
 </div>
-<script>
-function handleVoiceCommandLogic(text) {
-    const lowerText = text.toLowerCase();
-    
-    // ব্যবসার সাথে যুক্ত কি-ওয়ার্ড (যেখানে আপনার প্রফেশনাল সাহায্য লাগবে)
-    const requiresProHelp = ['ভুল', 'সংশোধন', 'নতুন', 'পিভিসি', 'pvc', 'কারেকশন', 'ঠিকানা', 'নাম চেঞ্জ', 'লিংক', 'আপডেট'];
-    const needsHelp = requiresProHelp.some(keyword => lowerText.includes(keyword));
 
-    // সাধারণ সেবার কি-ওয়ার্ড (যেগুলো অ্যাপের কার্ডে সরাসরি আছে)
-    const basicServices = ['ব্যালেন্স', 'স্ট্যাটাস', 'ডাউনলোড', 'গ্যাস', 'বিদ্যুৎ', 'বিল', 'পর্চা', 'খাজনা', 'চেক'];
-    const isBasic = basicServices.some(keyword => lowerText.includes(keyword));
-
-    // প্রশ্নবোধক বা ব্যাখ্যামূলক শব্দ (যেগুলোর জন্য সত্যিই AI দরকার)
-    const needsKnowledge = ['কীভাবে', 'কিভাবে', 'কোথায়', 'নিয়ম', 'ফর্ম', 'উপায়', 'পদ্ধতি', 'ডিটেইলস'];
-    const isQuestion = needsKnowledge.some(keyword => lowerText.includes(keyword));
-
-    const aiBox = document.getElementById('aiResultBox');
-    const aiText = document.getElementById('aiResultText');
-
-    if (needsHelp) {
-        // API কল বাঁচিয়ে অফলাইন স্মার্ট রেসপন্স
-        const displayMsg = "কাজটি অত্যন্ত জটিল। ⚠️ সামান্য ভুল আপনার আবেদন রিজেক্ট হতে পারে। তাই আমাদের সাথে অথবা যেকোনো ডিজিট্যাল সেবা কেন্দ্রে যোগাযোগ করুন।";
-        const audioMsg = "কাজটি অত্যন্ত জটিল। সামান্য ভুল আপনার আবেদন রিজেক্ট হতে পারে। তাই আমাদের সাথে অথবা যেকোনো ডিজিট্যাল সেবা কেন্দ্রে যোগাযোগ করুন।";
-        
-        if(aiBox && aiText) {
-            aiBox.style.display = 'block';
-            aiText.innerHTML = `<span style="color:#b45309; font-weight:700;">${displayMsg}</span>`;
-        }
-
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            let ut = new SpeechSynthesisUtterance(audioMsg);
-            ut.lang = 'bn-IN';
-            ut.rate = 0.9;
-            window.speechSynthesis.speak(ut);
-        }
-        
-        highlightSupportCard();
-    } 
-    else if (isBasic && !isQuestion) {
-        // সাধারণ সার্চ হলে শুধু কার্ড ফিল্টার হবে, API কল হবে না
-        const msg = "আপনার খোঁজা পরিষেবাটি নিচে দেওয়া হলো। কার্ডে ক্লিক করে সহজেই নিজে কাজটি করতে পারেন।";
-        if(aiBox && aiText) {
-            aiBox.style.display = 'block';
-            aiText.innerHTML = `<span style="color:#0f766e; font-weight:700;">${msg}</span>`;
-        }
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            let ut = new SpeechSynthesisUtterance(msg);
-            ut.lang = 'bn-IN';
-            ut.rate = 0.9;
-            window.speechSynthesis.speak(ut);
-        }
-    } 
-    else {
-        // শুধুমাত্র অজানা বা জটিল প্রশ্ন হলেই জেমিনি এআই-কে কল করা হবে
-        askGeminiAI(text);
-    }
-}
-
-function highlightSupportCard() {
-    const supportCard = document.getElementById('digitalSupportCard');
-    if(supportCard) {
-        setTimeout(() => {
-            supportCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            supportCard.style.transform = 'scale(1.03)';
-            supportCard.style.boxShadow = '0 0 25px rgba(37, 99, 235, 0.4)';
-            supportCard.style.border = '2px solid #2563eb';
-            
-            setTimeout(() => {
-                supportCard.style.transform = 'scale(1)';
-                supportCard.style.boxShadow = 'none';
-                supportCard.style.border = '1.5px solid #bfdbfe';
-            }, 4000); 
-        }, 800); 
-    }
-}
-
-// এআই ডেইলি লিমিট ও জেমিনি কল করার ফাংশন
-async function askGeminiAI(userQuery) {
-    const aiBox = document.getElementById('aiResultBox');
-    const aiText = document.getElementById('aiResultText');
-    
-    if(!aiBox || !aiText) return;
-
-    const MAX_AI_SEARCHES = 3; // দিনে ৩ বারের লিমিট সেট করা হলো
-    const todayDate = new Date().toLocaleDateString('en-GB'); 
-    
-    let aiUsage = JSON.parse(localStorage.getItem('userAiUsage')) || { date: todayDate, count: 0 };
-
-    if (aiUsage.date !== todayDate) {
-        aiUsage = { date: todayDate, count: 0 };
-    }
-
-    if (aiUsage.count >= MAX_AI_SEARCHES) {
-        aiBox.style.display = 'block';
-        aiText.innerHTML = '<span style="color:#d97706; font-weight: 700;">⚠️ আপনার আজকের ফ্রি AI সার্চ লিমিট শেষ হয়েছে। সাধারণ সার্চ ব্যবহার করুন অথবা কাল আবার চেষ্টা করুন।</span>';
-        
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            let ut = new SpeechSynthesisUtterance("আপনার আজকের ফ্রি এআই সার্চ লিমিট শেষ হয়েছে। সাধারণ সার্চ ব্যবহার করুন।");
-            ut.lang = 'bn-IN';
-            ut.rate = 0.9;
-            window.speechSynthesis.speak(ut);
-        }
-        return; 
-    }
-
-    aiBox.style.display = 'block';
-    aiText.innerHTML = '<span style="color:#0d9488;">একটু অপেক্ষা করুন, AI আপনার উত্তর তৈরি করছে... ⏳</span>';
-
-    try {
-        aiUsage.count += 1;
-        localStorage.setItem('userAiUsage', JSON.stringify(aiUsage));
-
-        const response = await fetch('/api/gemini', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query: userQuery })
-        });
-
-        const data = await response.json();
-
-        if (response.ok && data.reply) {
-            let formattedReply = data.reply.replace(/\n/g, '<br>');
-            formattedReply = formattedReply.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>'); 
-            aiText.innerHTML = formattedReply;
-
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                let cleanText = data.reply.replace(/[*#]/g, ''); 
-                let ut = new SpeechSynthesisUtterance(cleanText);
-                ut.lang = 'bn-IN';
-                ut.rate = 0.85;
-                window.speechSynthesis.speak(ut);
-            }
-        } else {
-            aiText.innerHTML = '<span style="color:#dc2626;">দুঃখিত, কোনো উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।</span>';
-        }
-    } catch (error) {
-        console.error("AI Fetch Error:", error);
-        aiText.innerHTML = '<span style="color:#dc2626;">সার্ভারে কোনো সমস্যা হয়েছে। দয়া করে একটু পর আবার চেষ্টা করুন।</span>';
-        
-        // সার্ভার এরর হলে লিমিট কাউন্ট ফেরত দেওয়া
-        aiUsage.count -= 1;
-        localStorage.setItem('userAiUsage', JSON.stringify(aiUsage));
-    }
-}
-</script>
-    
 <script>
 // ==========================================
-// 1. সাইবার স্ক্যাম স্ক্যানার লজিক
-// ==========================================
-const cyberVerifiedHosts = new Set([
-    'wbseba.vercel.app',
-    'test-wbseba.vercel.app'
-]);
-const cyberOfficialSuffixes = ['gov.in', 'nic.in', 'bank.in'];
-const cyberShortenerHosts = new Set([
-    'bit.ly', 'tinyurl.com', 't.co', 'cutt.ly', 'rb.gy', 'shorturl.at'
-]);
-
-function classifyCyberLink(rawValue) {
-    const raw = rawValue.trim();
-    if (!raw) return { level: 'unknown', reason: 'কোনো ওয়েবসাইটের ঠিকানা দেওয়া হয়নি।' };
-
-    const hasScheme = /^[a-z][a-z\d+.-]*:/i.test(raw);
-    const candidate = hasScheme ? raw : `https://${raw}`;
-    let parsed;
-    try {
-        parsed = new URL(candidate);
-    } catch (_) {
-        return { level: 'unknown', reason: 'ঠিকানাটি পড়া যাচ্ছে না। বানান ও সম্পূর্ণ URL যাচাই করুন।' };
-    }
-
-    if (!['http:', 'https:'].includes(parsed.protocol)) {
-        return { level: 'unknown', reason: 'এটি সাধারণ HTTP/HTTPS ওয়েব ঠিকানা নয়, তাই যাচাই করা যাচ্ছে না।' };
-    }
-
-    const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
-    if (!host) return { level: 'unknown', reason: 'লিংকে ওয়েবসাইটের হোস্টনেম নেই।' };
-
-    if (parsed.username || parsed.password) {
-        return { level: 'risk', reason: 'ঠিকানার মধ্যে username/password ঢোকানো আছে—এটি পরিচয় আড়াল করার কৌশল হতে পারে।' };
-    }
-    if (parsed.protocol === 'http:' && host !== 'localhost') {
-        return { level: 'risk', reason: 'HTTP সংযোগ এনক্রিপ্টেড নয়। এতে লগইন, OTP, PIN বা পেমেন্টের তথ্য দেবেন না। এটি নিজে থেকে স্ক্যাম প্রমাণ করে না।' };
-    }
-    if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.startsWith('[')) {
-        return { level: 'risk', reason: 'ওয়েবসাইটটি পরিচিত ডোমেইনের বদলে সরাসরি IP address ব্যবহার করছে। সংবেদনশীল তথ্য দেবেন না।' };
-    }
-
-    if (cyberVerifiedHosts.has(host)) {
-        return {
-            level: 'known',
-            normalizedUrl: parsed.href,
-            reason: 'এই হোস্টটি WBSEBA-র পরিচিত ঠিকানার তালিকায় আছে।'
-        };
-    }
-
-    const matchesOfficialEnding = cyberOfficialSuffixes.some(suffix => host === suffix || host.endsWith(`.${suffix}`));
-    if (parsed.protocol === 'https:' && matchesOfficialEnding) {
-        return {
-            level: 'known',
-            normalizedUrl: parsed.href,
-            reason: 'হোস্টনেমটি সরকারি/ব্যাংক ডোমেইনের পরিচিত ending-এর সাথে মেলে। তবু পুরো address মিলিয়ে নিন; এই পরীক্ষা পেজটি compromised কি না যাচাই করে না।'
-        };
-    }
-
-    if (cyberShortenerHosts.has(host) || host.split('.').some(label => label.startsWith('xn--'))) {
-        return {
-            level: 'caution',
-            normalizedUrl: parsed.href,
-            reason: 'লিংকটি shortener বা বিশেষভাবে লেখা domain ব্যবহার করছে, তাই আসল গন্তব্য এখানে নিশ্চিত করা যাচ্ছে না। খোলার আগে প্রেরকের কাছে যাচাই করুন।'
-        };
-    }
-
-    const trustedWords = ['gov.in', 'nic.in', 'bank.in', 'wbseba'];
-    if (trustedWords.some(word => host.includes(word))) {
-        return {
-            level: 'risk',
-            reason: 'ডোমেইনে পরিচিত সরকারি/ব্যাংক/WBSEBA নাম অনুকরণ করা হয়েছে, কিন্তু আসল যাচাইকৃত হোস্টের সাথে মেলে না। এটি নকল হওয়ার জোরালো সংকেত—লিংক খুলবেন না বা তথ্য দেবেন না। এই নিয়ম ভুল ইতিবাচক ফলও দিতে পারে।'
-        };
-    }
-
-    return {
-        level: 'unknown',
-        normalizedUrl: parsed.href,
-        reason: 'এই local পরীক্ষায় পরিচিত ঠিকানা বা স্পষ্ট ঝুঁকির সংকেত মেলেনি। এর মানে লিংকটি নিরাপদ প্রমাণিত নয়; OTP/PIN দেবেন না এবং প্রেরককে যাচাই করুন।'
-    };
-}
-
-function showCyberScanResult(resultBox, result) {
-    const styles = {
-        known: { background: '#f0fdf4', border: '#bbf7d0', icon: 'verified_user', iconColor: '#16a34a', title: 'পরিচিত ডোমেইন (সবুজ)' , titleColor: '#166534', textColor: '#15803d' },
-        caution: { background: '#fffbeb', border: '#fde68a', icon: 'info', iconColor: '#d97706', title: 'সতর্কতা—ঠিকানা যাচাই করুন', titleColor: '#92400e', textColor: '#b45309' },
-        unknown: { background: '#fffbeb', border: '#fde68a', icon: 'help', iconColor: '#d97706', title: 'অজানা ডোমেইন—নিরাপদ প্রমাণিত নয়', titleColor: '#92400e', textColor: '#b45309' },
-        risk: { background: '#fef2f2', border: '#fecaca', icon: 'warning', iconColor: '#dc2626', title: 'লাল সতর্কতা—উচ্চ ঝুঁকির সংকেত', titleColor: '#9f1239', textColor: '#be123c' }
-    };
-    const style = styles[result.level] || styles.unknown;
-    resultBox.style.display = 'block';
-    resultBox.style.background = style.background;
-    resultBox.style.borderColor = style.border;
-    const googleAttribution = result.googleAdvisory
-        ? '<div style="font-size:11px; margin-top:6px;"><a href="https://docs.cloud.google.com/web-risk/docs/advisory" target="_blank" rel="noopener noreferrer">Advisory provided by Google</a></div>'
-        : '';
-    resultBox.innerHTML = `
-        <div style="display:flex; gap:10px; align-items:flex-start;">
-            <span class="material-symbols-outlined" style="color:${style.iconColor}; font-size:24px;">${style.icon}</span>
-            <div>
-                <div style="color:${style.titleColor}; font-weight:800; font-size:14px;">${style.title}</div>
-                <div style="color:${style.textColor}; font-size:12px; margin-top:3px;">${result.reason}</div>
-                ${googleAttribution}
-            </div>
-        </div>`;
-}
-
-async function triggerCyberScan() {
-    const linkInput = document.getElementById('cyberLinkInput').value.trim();
-    const hasScreenshot = document.getElementById('cyberFileInput').files.length > 0;
-    const resultBox = document.getElementById('cyberScanResult');
-
-    if (!linkInput && !hasScreenshot) {
-        alert('অনুগ্রহ করে একটি ওয়েবসাইটের লিংক দিন।');
-        return;
-    }
-
-    if (linkInput) {
-        const localResult = classifyCyberLink(linkInput);
-        if (localResult.level === 'risk' || !localResult.normalizedUrl) {
-            showCyberScanResult(resultBox, localResult);
-            return;
-        }
-
-        resultBox.style.display = 'block';
-        resultBox.style.background = '#f8fafc';
-        resultBox.style.borderColor = '#cbd5e1';
-        resultBox.textContent = 'Google Web Risk-এর তালিকার সাথে লিংকটি মিলিয়ে দেখা হচ্ছে…';
-
-        try {
-            const response = await fetch('/api/check-url', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ url: localResult.normalizedUrl })
-            });
-            const data = await response.json().catch(() => ({}));
-
-            if (!response.ok || data.checked !== true) throw new Error(data.code || 'lookup_unavailable');
-
-            if (data.threatDetected === true) {
-                const threatLabels = {
-                    SOCIAL_ENGINEERING: 'phishing বা প্রতারণামূলক পেজ',
-                    MALWARE: 'malware ছড়ানোর পেজ',
-                    UNWANTED_SOFTWARE: 'অনাকাঙ্ক্ষিত software ছড়ানোর পেজ'
-                };
-                const labels = Array.isArray(data.threatTypes)
-                    ? data.threatTypes.map(type => threatLabels[type]).filter(Boolean)
-                    : [];
-                showCyberScanResult(resultBox, {
-                    level: 'risk',
-                    googleAdvisory: true,
-                    reason: `Google Web Risk এই লিংকটিকে সম্ভাব্য ঝুঁকিপূর্ণ হিসেবে চিহ্নিত করেছে${labels.length ? `: ${labels.join(', ')}` : ''}। লিংকটি খুলবেন না বা ব্যক্তিগত/আর্থিক তথ্য দেবেন না।`
-                });
-            } else if (localResult.level === 'known') {
-                showCyberScanResult(resultBox, {
-                    level: 'known',
-                    reason: `${localResult.reason} Google Web Risk-এর তালিকায় এই URL-এর কোনো মিল পাওয়া যায়নি। এটি নিরাপত্তার নিশ্চয়তা নয়।`
-                });
-            } else if (localResult.level === 'caution') {
-                showCyberScanResult(resultBox, {
-                    level: 'caution',
-                    reason: `${localResult.reason} Google Web Risk-এর তালিকায় কোনো মিল পাওয়া যায়নি, তবু গন্তব্য যাচাই করুন।`
-                });
-            } else {
-                showCyberScanResult(resultBox, {
-                    level: 'unknown',
-                    reason: 'Google Web Risk-এর তালিকায় এই URL-এর কোনো মিল পাওয়া যায়নি। এটি নিরাপদ প্রমাণ করে না; অজানা সাইটে OTP/PIN দেবেন না।'
-                });
-            }
-        } catch (_) {
-            const fallbackLevel = localResult.level === 'known' ? 'known' : 'unknown';
-            showCyberScanResult(resultBox, {
-                level: fallbackLevel,
-                reason: `Google-এর live check এখন পাওয়া যাচ্ছে না। ${localResult.reason} live check ছাড়া লিংকটি নিরাপদ বলে নিশ্চিত করা যাচ্ছে না।`
-            });
-        }
-        return;
-    }
-
-    showCyberScanResult(resultBox, {
-        level: 'caution',
-        reason: 'এই সংস্করণে স্ক্রিনশটের লেখা বা লিংক পড়া হয় না। ছবির লিংকটি উপরের ঘরে কপি করে যাচাই করুন; ছবিটি স্ক্যান হয়েছে বা নিরাপদ—এমন দাবি করা হচ্ছে না।'
-    });
-}
-
-// ==========================================
-// 2. সাইবার সতর্কবার্তা ও স্পিচ সিন্থেসিস
+// 1. সাইবার সতর্কবার্তা ও স্পিচ সিন্থেসিস
 // ==========================================
 const cyberAlertRawText = "সরকারি ওয়েবসাইটের শেষে .gov.in অথবা .nic.in থাকে। ভারতীয় সমস্ত ব্যাংকের ওয়েবসাইটে শেষে .bank.in হয়। ব্যক্তিগত তথ্য ও আধার ওটিপি দিয়ে অচেনা লিংকে ভেরিফাই করবেন না।";
 let cyberUtterance = null;

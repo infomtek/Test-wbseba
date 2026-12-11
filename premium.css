@@ -359,10 +359,9 @@ a {
   line-height: 1.6;
 }
 
-/* ================= EMERGENCY / CYBER ================= */
+/* ================= EMERGENCY ================= */
 
-.standalone-emergency-card,
-.standalone-cyber-card {
+.standalone-emergency-card {
   position: relative;
   overflow: hidden;
   border-radius: var(--np-radius-lg);
@@ -372,8 +371,7 @@ a {
     box-shadow var(--np-transition);
 }
 
-.standalone-emergency-card:hover,
-.standalone-cyber-card:hover {
+.standalone-emergency-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--np-shadow-hover);
 }
@@ -540,7 +538,6 @@ footer a {
   #featuredDynamicBanner,
   .category-group,
   .standalone-emergency-card,
-  .standalone-cyber-card,
   #digitalSupportCard {
     border-radius: 18px;
   }
@@ -783,15 +780,13 @@ footer a {
   .service-card,
   .category-group,
   #featuredDynamicBanner,
-  .standalone-emergency-card,
-  .standalone-cyber-card {
+  .standalone-emergency-card {
     transition: none;
   }
 
   .service-card:hover,
   #featuredDynamicBanner:hover,
-  .standalone-emergency-card:hover,
-  .standalone-cyber-card:hover {
+  .standalone-emergency-card:hover {
     transform: none;
   }
 }
