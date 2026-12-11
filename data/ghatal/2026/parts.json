@@ -1,0 +1,320 @@
+﻿[
+    {
+        "code":  "101",
+        "file":  "101.json",
+        "station":  "Harisingpur Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "102",
+        "file":  "102.json",
+        "station":  "Gobindapur Prathamik Vidyalaya",
+        "status":  "pending"
+    },
+    {
+        "code":  "103",
+        "file":  "103.json",
+        "station":  "Belpukur Sisu Shiksha Kendra",
+        "status":  "pending"
+    },
+    {
+        "code":  "104",
+        "file":  "104.json",
+        "station":  "Kushapata Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "105",
+        "file":  "105.json",
+        "station":  "Kushapata Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "106",
+        "file":  "106.json",
+        "station":  "Agri Irrigation Office",
+        "status":  "pending"
+    },
+    {
+        "code":  "107",
+        "file":  "107.json",
+        "station":  "Radharani Sarakar Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "108",
+        "file":  "108.json",
+        "station":  "Basantakumari Uchcha Balika Bidyalaya (Purba)",
+        "status":  "pending"
+    },
+    {
+        "code":  "109",
+        "file":  "109.json",
+        "station":  "Basantakumari Uchcha Balika Bidyalaya (Purba)",
+        "status":  "pending"
+    },
+    {
+        "code":  "110",
+        "file":  "110.json",
+        "station":  "Basantakumari Uccha Balika Bidyalaya (Pashchim)",
+        "status":  "pending"
+    },
+    {
+        "code":  "111",
+        "file":  "111.json",
+        "station":  "PWD Office (Roads)",
+        "status":  "pending"
+    },
+    {
+        "code":  "112",
+        "file":  "112.json",
+        "station":  "PWD Office (Roads)",
+        "status":  "pending"
+    },
+    {
+        "code":  "113",
+        "file":  "113.json",
+        "station":  "Ghatal Pour Balika Bidyalaya",
+        "status":  "pending"
+    },
+    {
+        "code":  "114",
+        "file":  "114.json",
+        "station":  "Konnagar Kushapata S.K.U.S.",
+        "status":  "pending"
+    },
+    {
+        "code":  "115",
+        "file":  "115.json",
+        "station":  "PWD Office",
+        "status":  "pending"
+    },
+    {
+        "code":  "116",
+        "file":  "116.json",
+        "station":  "Pareshanagar Prathamik Bidyalay (Uttar)",
+        "status":  "pending"
+    },
+    {
+        "code":  "117",
+        "file":  "117.json",
+        "station":  "PHE Testing Lab",
+        "status":  "pending"
+    },
+    {
+        "code":  "118",
+        "file":  "118.json",
+        "station":  "Konnagar Ferri Bhitar Prathamik Bidyalaya",
+        "status":  "pending"
+    },
+    {
+        "code":  "119",
+        "file":  "119.json",
+        "station":  "Nishchindipur Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "120",
+        "file":  "120.json",
+        "station":  "Nishchindipur High School",
+        "status":  "pending"
+    },
+    {
+        "code":  "121",
+        "file":  "121.json",
+        "station":  "Ghatal Municipality office",
+        "status":  "pending"
+    },
+    {
+        "code":  "122",
+        "file":  "122.json",
+        "station":  "Alamganj Baneswar Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "123",
+        "file":  "123.json",
+        "station":  "Krishnanagar Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "124",
+        "file":  "124.json",
+        "station":  "Krishnanagar Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "125",
+        "file":  "125.json",
+        "station":  "Krishnanagar Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "126",
+        "file":  "126.json",
+        "station":  "Gambhiranagar Shitala Prathamik School",
+        "status":  "pending"
+    },
+    {
+        "code":  "127",
+        "file":  "127.json",
+        "station":  "Pouro Prathamik Swasthya Kendra",
+        "status":  "pending"
+    },
+    {
+        "code":  "128",
+        "file":  "128.json",
+        "station":  "Yogada Satsang Shriyukteshbar Bidyapith(Pashchim)",
+        "status":  "pending"
+    },
+    {
+        "code":  "129",
+        "file":  "129.json",
+        "station":  "Yogda Satsanga Srijukteswar Bidyapith (East)",
+        "status":  "available"
+    },
+    {
+        "code":  "130",
+        "file":  "130.json",
+        "station":  "Yogda Satsanga Srijukteswar Bidyapith (East)",
+        "status":  "pending"
+    },
+    {
+        "code":  "131",
+        "file":  "131.json",
+        "station":  "Chauli Shitalananda Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "132",
+        "file":  "132.json",
+        "station":  "Chauli Shitalananda Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "133",
+        "file":  "133.json",
+        "station":  "Chauli Netaji Bidyamandir",
+        "status":  "pending"
+    },
+    {
+        "code":  "134",
+        "file":  "134.json",
+        "station":  "Baruipada Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "135",
+        "file":  "135.json",
+        "station":  "Baruipada Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "136",
+        "file":  "136.json",
+        "station":  "Baruipada Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "137",
+        "file":  "137.json",
+        "station":  "Ghatal Gurudas High School",
+        "status":  "pending"
+    },
+    {
+        "code":  "138",
+        "file":  "138.json",
+        "station":  "Ghatal Gurudas High School",
+        "status":  "pending"
+    },
+    {
+        "code":  "139",
+        "file":  "139.json",
+        "station":  "Panchghora Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "140",
+        "file":  "140.json",
+        "station":  "Srirampur Gurudas Vidyaniketan (Primary School)",
+        "status":  "pending"
+    },
+    {
+        "code":  "141",
+        "file":  "141.json",
+        "station":  "Singpur Jr. Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "142",
+        "file":  "142.json",
+        "station":  "Singpur Prathamik Bidyalay (Uttar)",
+        "status":  "pending"
+    },
+    {
+        "code":  "143",
+        "file":  "143.json",
+        "station":  "Jayanagar Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "144",
+        "file":  "144.json",
+        "station":  "Garhpratapnagar Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "145",
+        "file":  "145.json",
+        "station":  "Garhpratapnagar Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "146",
+        "file":  "146.json",
+        "station":  "Kismot Ramachandrapur Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "147",
+        "file":  "147.json",
+        "station":  "Ramchandrapur Aashutosh Prathamik Bidyalay (Purba)",
+        "status":  "pending"
+    },
+    {
+        "code":  "148",
+        "file":  "148.json",
+        "station":  "Raghunathachak Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "149",
+        "file":  "149.json",
+        "station":  "Shukachandrapur Junior High School",
+        "status":  "pending"
+    },
+    {
+        "code":  "150",
+        "file":  "150.json",
+        "station":  "Sukchandrapur Prathamik Bidyalay",
+        "status":  "pending"
+    },
+    {
+        "code":  "151",
+        "file":  "151.json",
+        "station":  "Shyamasundarapur Shibtala Primary School",
+        "status":  "pending"
+    },
+    {
+        "code":  "152",
+        "file":  "152.json",
+        "station":  "Shyamsundarpur Prathamik Bidyalay (Pashchim)",
+        "status":  "pending"
+    },
+    {
+        "code":  "153",
+        "file":  "153.json",
+        "station":  "Birasingha Bhagabati Bidyalaya",
+        "status":  "pending"
+    }
+]

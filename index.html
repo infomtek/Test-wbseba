@@ -1313,10 +1313,23 @@
                         </select>
 
                         <div class="ghatal-part-picker">
-                            <select id="ghatalPartSelect" class="ghatal-part-select" onchange="loadGhatalPartData()" aria-label="পার্ট নির্বাচন">
-                                <option value="">Part —</option>
-                                <option value="129" selected>Part 129</option>
-                            </select>
+                            <button id="ghatalPartTrigger" type="button" class="ghatal-part-select" onclick="toggleGhatalPartPanel()" aria-haspopup="dialog" aria-expanded="false">
+                                <span id="ghatalPartTriggerText">Part 129</span>
+                                <span style="font-size: 9px;">▼</span>
+                            </button>
+                            <div id="ghatalPartPanel" class="ghatal-part-panel" role="dialog" aria-label="পার্ট নির্বাচন">
+                                <div class="ghatal-part-panel-head">
+                                    <strong>এক বা একাধিক Part নির্বাচন করুন</strong>
+                                    <button type="button" onclick="toggleGhatalPartPanel(false)" aria-label="বন্ধ করুন">✕</button>
+                                </div>
+                                <div class="ghatal-part-panel-grid">
+                                    <div id="ghatalPartCheckboxes" class="ghatal-part-checkboxes"></div>
+                                    <div id="ghatalStationPreview" class="ghatal-station-preview">
+                                        <strong>Polling Station</strong>
+                                        <span>Part নির্বাচন করুন</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="ghatal-autocomplete-wrapper">
@@ -1350,7 +1363,7 @@
                     <ul class="ghatal-suggestion-list" aria-hidden="true"></ul>
 
                     <div class="ghatal-list-count" role="status">
-                        SIR 2026 • পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন
+                        SIR 2026 • 1টি নির্বাচিত পার্টে নাম বা EPIC লিখে অনুসন্ধান করুন
                     </div>
                 </div>
 
@@ -2101,6 +2114,8 @@ function openComingSoon(serviceName) {
 }
 
 let ghatalVoterCache = {};
+let ghatalPartsCatalog = [];
+let ghatalSelectedParts = new Set(['129']);
 
 function normalizeGhatalText(value) {
     return String(value || '')
@@ -2121,16 +2136,22 @@ function escapeGhatalHtml(value) {
 
 async function loadGhatalAvailableParts() {
     const yearSelect = document.getElementById('ghatalRollSelect');
-    const partSelect = document.getElementById('ghatalPartSelect');
-    if (!yearSelect || !partSelect) return;
+    if (!yearSelect) return;
 
     const year = yearSelect.value || '2026';
     let manifest = null;
+    let catalog = [];
     try {
         const response = await fetch('data/ghatal/manifest.json', { cache: 'no-store' });
         if (response.ok) manifest = await response.json();
     } catch (error) {
         manifest = { '2026': ['129'], '2027': [], '2002': [] };
+    }
+    try {
+        const response = await fetch(`data/ghatal/${encodeURIComponent(year)}/parts.json`, { cache: 'no-store' });
+        if (response.ok) catalog = await response.json();
+    } catch (error) {
+        catalog = [];
     }
 
     ['2027', '2026', '2002'].forEach((availableYear) => {
@@ -2138,27 +2159,107 @@ async function loadGhatalAvailableParts() {
         if (option) option.disabled = !(manifest && Array.isArray(manifest[availableYear]) && manifest[availableYear].length);
     });
 
-    const parts = manifest && Array.isArray(manifest[year]) ? manifest[year] : [];
-    partSelect.innerHTML = '<option value="">Part —</option>' +
-        parts.map((part) => `<option value="${escapeGhatalHtml(part)}">Part ${escapeGhatalHtml(part)}</option>`).join('');
+    ghatalPartsCatalog = Array.isArray(catalog) ? catalog : [];
+    const availableParts = manifest && Array.isArray(manifest[year]) ? manifest[year] : [];
+    ghatalPartsCatalog.forEach((part) => {
+        if (availableParts.includes(part.code) && part.status === 'pending') part.status = 'available';
+    });
 
-    if (year === '2026' && parts.includes('129')) partSelect.value = '129';
-    else if (parts.length) partSelect.value = parts[0];
+    if (ghatalSelectedParts.size === 0 && availableParts.length) {
+        ghatalSelectedParts = new Set([availableParts[0]]);
+    }
+    ghatalSelectedParts.forEach((part) => {
+        if (!availableParts.includes(part)) ghatalSelectedParts.delete(part);
+    });
+    if (year === '2026' && ghatalSelectedParts.size === 0) ghatalSelectedParts.add('129');
 
-    if (year === '2026' && partSelect.value) loadGhatalPartData();
+    renderGhatalPartPanel();
+    updateGhatalPartTrigger();
+    if (ghatalSelectedParts.size) loadGhatalPartData();
     else clearGhatalSearch();
+}
+
+function toggleGhatalPartPanel(force) {
+    const panel = document.getElementById('ghatalPartPanel');
+    const trigger = document.getElementById('ghatalPartTrigger');
+    if (!panel || !trigger) return;
+    const open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+    panel.classList.toggle('open', open);
+    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function renderGhatalPartPanel() {
+    const container = document.getElementById('ghatalPartCheckboxes');
+    if (!container) return;
+    container.innerHTML = ghatalPartsCatalog.map((part) => {
+        const available = part.status === 'available';
+        const checked = ghatalSelectedParts.has(part.code) ? 'checked' : '';
+        return `
+            <label class="ghatal-part-check${available ? '' : ' pending'}"
+                   onmouseenter="previewGhatalStation('${escapeGhatalHtml(part.code)}')"
+                   onmouseleave="previewGhatalSelectedStations()">
+                <input type="checkbox" value="${escapeGhatalHtml(part.code)}"
+                       ${checked} ${available ? '' : 'disabled'}
+                       onchange="toggleGhatalPartSelection('${escapeGhatalHtml(part.code)}', this.checked)">
+                <span>${escapeGhatalHtml(part.code)}</span>
+            </label>
+        `;
+    }).join('');
+    previewGhatalSelectedStations();
+}
+
+function previewGhatalStation(code) {
+    const part = ghatalPartsCatalog.find((item) => item.code === code);
+    const preview = document.getElementById('ghatalStationPreview');
+    if (!preview || !part) return;
+    preview.innerHTML =
+        `<strong>Polling Station • Part ${escapeGhatalHtml(part.code)}</strong>` +
+        `<span>${escapeGhatalHtml(part.station)}</span>`;
+}
+
+function previewGhatalSelectedStations() {
+    const preview = document.getElementById('ghatalStationPreview');
+    if (!preview) return;
+    const selected = ghatalPartsCatalog.filter((part) => ghatalSelectedParts.has(part.code));
+    if (!selected.length) {
+        preview.innerHTML = '<strong>Polling Station</strong><span>Part নির্বাচন করুন</span>';
+        return;
+    }
+    preview.innerHTML =
+        `<strong>Polling Station • ${selected.length}টি Part</strong>` +
+        selected.map((part) => `<span>Part ${escapeGhatalHtml(part.code)} — ${escapeGhatalHtml(part.station)}</span>`).join('');
+}
+
+function toggleGhatalPartSelection(code, checked) {
+    if (checked) ghatalSelectedParts.add(code);
+    else ghatalSelectedParts.delete(code);
+    updateGhatalPartTrigger();
+    previewGhatalSelectedStations();
+    loadGhatalPartData();
+}
+
+function updateGhatalPartTrigger() {
+    const triggerText = document.getElementById('ghatalPartTriggerText');
+    if (!triggerText) return;
+    const selected = [...ghatalSelectedParts].sort((a, b) => Number(a) - Number(b));
+    triggerText.textContent = selected.length === 0
+        ? 'Part —'
+        : selected.length === 1
+            ? `Part ${selected[0]}`
+            : `${selected.length} Parts`;
 }
 
 async function loadGhatalPartData() {
     const year = document.getElementById('ghatalRollSelect').value;
-    const part = document.getElementById('ghatalPartSelect').value;
-    if (!year || !part) {
+    const selectedParts = [...ghatalSelectedParts];
+    if (!year || !selectedParts.length) {
         clearGhatalSearch();
         return;
     }
 
-    const cacheKey = `${year}/${part}`;
-    if (!ghatalVoterCache[cacheKey]) {
+    for (const part of selectedParts) {
+        const cacheKey = `${year}/${part}`;
+        if (ghatalVoterCache[cacheKey]) continue;
         try {
             const response = await fetch(`data/ghatal/${encodeURIComponent(year)}/${encodeURIComponent(part)}.json`, { cache: 'no-store' });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -2166,13 +2267,13 @@ async function loadGhatalPartData() {
             if (!Array.isArray(data)) throw new Error('Invalid voter JSON');
             ghatalVoterCache[cacheKey] = data;
         } catch (error) {
-            document.querySelector('.ghatal-list-count').textContent = 'তালিকা ফাইল লোড করা যায়নি';
-            document.querySelector('.ghatal-results-area').innerHTML =
-                '<p class="ghatal-no-data"><strong>তালিকা লোড হয়নি</strong>ডেটা ফাইল যোগ বা আপডেট করার পর আবার চেষ্টা করুন।</p>';
-            return;
+            ghatalSelectedParts.delete(part);
         }
     }
 
+    renderGhatalPartPanel();
+    updateGhatalPartTrigger();
+    previewGhatalSelectedStations();
     clearGhatalSearch();
 }
 
@@ -2184,7 +2285,7 @@ function handleGhatalSearchInput() {
     const count = document.querySelector('.ghatal-list-count');
     if (count) count.textContent = input.value.trim()
         ? 'অনুসন্ধানের জন্য সার্চ বোতাম চাপুন'
-        : 'SIR 2026 • পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন';
+        : `SIR 2026 • ${ghatalSelectedParts.size}টি নির্বাচিত পার্টে নাম বা EPIC লিখে অনুসন্ধান করুন`;
 }
 
 function clearGhatalSearch() {
@@ -2194,7 +2295,7 @@ function clearGhatalSearch() {
     if (clearBtn) clearBtn.style.display = 'none';
 
     const count = document.querySelector('.ghatal-list-count');
-    if (count) count.textContent = 'SIR 2026 • পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন';
+    if (count) count.textContent = `SIR 2026 • ${ghatalSelectedParts.size}টি নির্বাচিত পার্টে নাম বা EPIC লিখে অনুসন্ধান করুন`;
     const results = document.querySelector('.ghatal-results-area');
     if (results) {
         results.innerHTML =
@@ -2202,10 +2303,15 @@ function clearGhatalSearch() {
     }
 }
 
+function getGhatalStationName(code) {
+    const part = ghatalPartsCatalog.find((item) => item.code === String(code));
+    return part ? part.station : '';
+}
+
 function searchGhatalVoters() {
     const input = document.getElementById('ghatalSearchInput');
     const year = document.getElementById('ghatalRollSelect').value;
-    const part = document.getElementById('ghatalPartSelect').value;
+    const selectedParts = [...ghatalSelectedParts];
     const query = normalizeGhatalText(input && input.value);
     const results = document.querySelector('.ghatal-results-area');
     const count = document.querySelector('.ghatal-list-count');
@@ -2224,15 +2330,29 @@ function searchGhatalVoters() {
         return;
     }
 
-    const data = ghatalVoterCache[`${year}/${part}`];
-    if (!Array.isArray(data)) {
+    if (!selectedParts.length) {
+        if (count) count.textContent = 'Part নির্বাচন করুন';
+        if (results) results.innerHTML =
+            '<p class="ghatal-no-data"><strong>Part নির্বাচন করুন</strong>কমপক্ষে একটি available পার্ট সিলেক্ট করুন।</p>';
+        return;
+    }
+
+    const combinedData = [];
+    selectedParts.forEach((part) => {
+        const data = ghatalVoterCache[`${year}/${part}`];
+        if (Array.isArray(data)) {
+            data.forEach((voter) => combinedData.push({ ...voter, _selectedPart: part }));
+        }
+    });
+
+    if (!combinedData.length) {
         if (count) count.textContent = 'তালিকা লোড করা হয়নি';
         if (results) results.innerHTML =
             '<p class="ghatal-no-data"><strong>তালিকা লোড হয়নি</strong>পার্ট নির্বাচন করে আবার চেষ্টা করুন।</p>';
         return;
     }
 
-    const matches = data.filter((voter) => {
+    const matches = combinedData.filter((voter) => {
         const searchable = normalizeGhatalText(
             `${voter.Name || ''} ${voter.Guardian || ''} ${voter.EPIC || ''}`
         );
@@ -2256,6 +2376,7 @@ function searchGhatalVoters() {
                 <strong>${escapeGhatalHtml(voter.Name)}</strong>
                 <span>EPIC: ${escapeGhatalHtml(voter.EPIC)} • SL: ${escapeGhatalHtml(voter.SN)}</span>
                 <span>পার্ট: ${escapeGhatalHtml(voter['Part No'])} • ${escapeGhatalHtml(voter.Relation)}: ${escapeGhatalHtml(voter.Guardian)}</span>
+                <span>Polling Station: ${escapeGhatalHtml(getGhatalStationName(voter['Part No']))}</span>
                 <span>${escapeGhatalHtml(voter.Gender)} • বয়স: ${escapeGhatalHtml(voter.Age)} • বাড়ি: ${escapeGhatalHtml(voter['House No'])}</span>
             </div>
         `).join('') +

@@ -70,6 +70,8 @@ Other project files:
 
 ## Ghatal Municipality Voter Search
 - SIR Final Roll – Rev 2 – 2026 Part 129 voter data is stored under `data/ghatal/2026/129.json`.
+- All 53 Ghatal SIR 2026 Part numbers and polling-station names are stored in `data/ghatal/2026/parts.json`.
+- The Part selector supports multiple selections; only parts with an available JSON file are selectable.
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
 - Search requires a non-empty, at least two-character query and runs only against the selected local JSON file.
 - Empty searches and unavailable files do not show completed lookup results.
