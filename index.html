@@ -855,7 +855,7 @@
         <div class="icon-circle">🏛️</div>
         <div class="card-info">
           <div class="card-title">ঘাটাল পৌরসভা — ভোটার তালিকা</div>
-          <div class="card-dept">নাম ও EPIC অনুসন্ধান • পার্ট ১২৯-এর তালিকা যুক্ত</div>
+          <div class="card-dept">SIR Final Roll – Rev 2 – 2026 • পার্ট ১২৯</div>
         </div>
       </div>
     </div>
@@ -1294,7 +1294,7 @@
                         <span style="font-size: 28px;">🔍</span>
                         <span>
                             <span style="display: block; font-size: 16px; font-weight: bold; color: #0f172a;">ভোটার লিস্ট নাম অনুসন্ধান</span>
-                            <span style="display: block; font-size: 12px; color: #475569; margin-top: 3px;">রোল ও পার্ট অনুসন্ধান • পার্ট ১২৯-এর ডেটা উপলব্ধ</span>
+                            <span style="display: block; font-size: 12px; color: #475569; margin-top: 3px;">SIR Final Roll – Rev 2 – 2026 • পার্ট ১২৯</span>
                         </span>
                     </span>
                     <span style="font-size: 18px; color: #1b365d; font-weight: bold;">➔</span>
@@ -1307,8 +1307,8 @@
                         <button type="button" onclick="backToGhatalMenu()" class="ghatal-back-btn">← Back</button>
 
                         <select id="ghatalRollSelect" class="ghatal-roll-select" onchange="loadGhatalAvailableParts()" aria-label="রোল নির্বাচন">
-                            <option value="2027" selected>2027</option>
-                            <option value="2026" disabled>2026</option>
+                            <option value="2027" disabled>2027</option>
+                            <option value="2026" selected>2026</option>
                             <option value="2002" disabled>2002</option>
                         </select>
 
@@ -1350,14 +1350,14 @@
                     <ul class="ghatal-suggestion-list" aria-hidden="true"></ul>
 
                     <div class="ghatal-list-count" role="status">
-                        পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন
+                        SIR 2026 • পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন
                     </div>
                 </div>
 
                 <div class="ghatal-results-area" role="status">
                     <p class="ghatal-no-data">
                         <strong>নাম বা EPIC লিখুন</strong>
-                        খালি অনুসন্ধান চালানো হবে না। Part 129-এর 709 জন ভোটারের মধ্যে স্থানীয়ভাবে অনুসন্ধান হবে।
+                        খালি অনুসন্ধান চালানো হবে না। SIR Final Roll – Rev 2 – 2026-এর Part 129-এ 709 জন ভোটারের মধ্যে স্থানীয়ভাবে অনুসন্ধান হবে।
                     </p>
                 </div>
             </div>
@@ -2124,13 +2124,13 @@ async function loadGhatalAvailableParts() {
     const partSelect = document.getElementById('ghatalPartSelect');
     if (!yearSelect || !partSelect) return;
 
-    const year = yearSelect.value || '2027';
+    const year = yearSelect.value || '2026';
     let manifest = null;
     try {
         const response = await fetch('data/ghatal/manifest.json', { cache: 'no-store' });
         if (response.ok) manifest = await response.json();
     } catch (error) {
-        manifest = { '2027': ['129'] };
+        manifest = { '2026': ['129'], '2027': [], '2002': [] };
     }
 
     ['2027', '2026', '2002'].forEach((availableYear) => {
@@ -2142,10 +2142,10 @@ async function loadGhatalAvailableParts() {
     partSelect.innerHTML = '<option value="">Part —</option>' +
         parts.map((part) => `<option value="${escapeGhatalHtml(part)}">Part ${escapeGhatalHtml(part)}</option>`).join('');
 
-    if (year === '2027' && parts.includes('129')) partSelect.value = '129';
+    if (year === '2026' && parts.includes('129')) partSelect.value = '129';
     else if (parts.length) partSelect.value = parts[0];
 
-    if (year === '2027' && partSelect.value) loadGhatalPartData();
+    if (year === '2026' && partSelect.value) loadGhatalPartData();
     else clearGhatalSearch();
 }
 
@@ -2184,7 +2184,7 @@ function handleGhatalSearchInput() {
     const count = document.querySelector('.ghatal-list-count');
     if (count) count.textContent = input.value.trim()
         ? 'অনুসন্ধানের জন্য সার্চ বোতাম চাপুন'
-        : 'পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন';
+        : 'SIR 2026 • পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন';
 }
 
 function clearGhatalSearch() {
@@ -2194,11 +2194,11 @@ function clearGhatalSearch() {
     if (clearBtn) clearBtn.style.display = 'none';
 
     const count = document.querySelector('.ghatal-list-count');
-    if (count) count.textContent = 'পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন';
+    if (count) count.textContent = 'SIR 2026 • পার্ট ১২৯ থেকে নাম বা EPIC লিখে অনুসন্ধান করুন';
     const results = document.querySelector('.ghatal-results-area');
     if (results) {
         results.innerHTML =
-            '<p class="ghatal-no-data"><strong>নাম বা EPIC লিখুন</strong>খালি অনুসন্ধান চালানো হবে না। Part 129-এর 709 জন ভোটারের মধ্যে স্থানীয়ভাবে অনুসন্ধান হবে।</p>';
+            '<p class="ghatal-no-data"><strong>নাম বা EPIC লিখুন</strong>খালি অনুসন্ধান চালানো হবে না। SIR Final Roll – Rev 2 – 2026-এর Part 129-এ 709 জন ভোটারের মধ্যে স্থানীয়ভাবে অনুসন্ধান হবে।</p>';
     }
 }
 

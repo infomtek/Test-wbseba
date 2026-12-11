@@ -69,7 +69,7 @@ Other project files:
 - The Cyber Warning modal/audio and cybercrime hotline contacts remain available; the former category and search aliases have been repurposed for Ghatal Municipality voter-list search.
 
 ## Ghatal Municipality Voter Search
-- Part 129 voter data is stored under `data/ghatal/2027/129.json`.
+- SIR Final Roll – Rev 2 – 2026 Part 129 voter data is stored under `data/ghatal/2026/129.json`.
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
 - Search requires a non-empty, at least two-character query and runs only against the selected local JSON file.
 - Empty searches and unavailable files do not show completed lookup results.
