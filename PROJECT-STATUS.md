@@ -75,6 +75,7 @@ Other project files:
 - Uploaded SIR 2026 Part JSON files use `Part_<part>.json`; Parts 128, 129, 130, 148, 149, and 150 are available.
 - All Part is the default; typing four or more characters filters name, guardian, or EPIC automatically.
 - Clearing the search resets it; up to 100 matching voter rows are shown for All Part or selected Parts.
+- Search results and the cleared list use a compact, scrollable spreadsheet-style table; All Part can be unchecked to search only explicitly selected parts.
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
 - Search requires a non-empty, at least two-character query and runs only against the selected local JSON file.
 - Empty searches and unavailable files do not show completed lookup results.
