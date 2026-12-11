@@ -1334,7 +1334,7 @@
                                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                                 </svg>
                             </span>
-                            <input id="ghatalSearchInput" class="ghatal-search-input" type="text" autocomplete="off" placeholder="নাম, অভিভাবক বা EPIC..." aria-label="ভোটার অনুসন্ধান" oninput="handleGhatalSearchInput()" onkeydown="if(event.key === 'Enter') searchGhatalVoters()">
+                            <input id="ghatalSearchInput" class="ghatal-search-input" type="text" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="নাম, অভিভাবক বা EPIC..." aria-label="ভোটার অনুসন্ধান" oninput="handleGhatalSearchInput()" onkeydown="if(event.key === 'Enter') searchGhatalVoters()">
                             <div class="ghatal-input-actions">
                                 <button id="ghatalClearBtn" type="button" class="ghatal-clear-btn" title="মুছে ফেলুন" aria-label="অনুসন্ধান মুছুন" onclick="clearGhatalSearch()">✕</button>
                                 <button type="button" class="ghatal-send-btn" title="সার্চ করুন" aria-label="অনুসন্ধান করুন" onclick="searchGhatalVoters()">
@@ -1354,8 +1354,6 @@
 
                         <button type="button" class="ghatal-close-btn" style="width: 28px; height: 28px;" onclick="closeGhatalModal()" aria-label="বন্ধ করুন">✕</button>
                     </div>
-
-                    <ul class="ghatal-suggestion-list" aria-hidden="true"></ul>
 
                     <div class="ghatal-list-count" role="status">
                         SIR 2026 • All Part থেকে নাম বা EPIC লিখে অনুসন্ধান করুন
@@ -2225,7 +2223,7 @@ function filterGhatalPartPanel(query) {
     );
     html += filtered.map((part) => {
         const available = part.status === 'available';
-        const checked = available && (ghatalAllPartsSelected || ghatalSelectedParts.has(part.code));
+        const checked = available && !ghatalAllPartsSelected && ghatalSelectedParts.has(part.code);
         return `
             <label class="ghatal-part-check${available ? '' : ' pending'}${checked ? ' active-part' : ''}">
                 <input type="checkbox" value="${escapeGhatalHtml(part.code)}"
@@ -2241,6 +2239,7 @@ function filterGhatalPartPanel(query) {
 function selectAllGhatalParts(checked) {
     ghatalAllPartsSelected = checked;
     ghatalSelectedParts = new Set();
+    toggleGhatalPartPanel(false);
     updateGhatalPartTrigger();
     renderGhatalPartPanel();
     if (checked) loadGhatalPartData();
@@ -2250,12 +2249,11 @@ function selectAllGhatalParts(checked) {
 function toggleGhatalPartSelection(code, checked) {
     if (ghatalAllPartsSelected) {
         ghatalAllPartsSelected = false;
-        ghatalSelectedParts = new Set(ghatalPartsCatalog
-            .filter((part) => part.status === 'available')
-            .map((part) => part.code));
+        ghatalSelectedParts = new Set();
     }
     if (checked) ghatalSelectedParts.add(code);
     else ghatalSelectedParts.delete(code);
+    toggleGhatalPartPanel(false);
     updateGhatalPartTrigger();
     renderGhatalPartPanel();
     loadGhatalPartData();
@@ -2324,7 +2322,6 @@ function handleGhatalSearchInput() {
         return;
     }
     if (query.length < 4) {
-        hideGhatalSuggestions();
         const count = document.querySelector('.ghatal-list-count');
         if (count) count.textContent = 'সার্চের জন্য অন্তত ৪ অক্ষর লিখুন';
         const results = document.querySelector('.ghatal-results-area');
@@ -2335,51 +2332,11 @@ function handleGhatalSearchInput() {
     searchGhatalVoters();
 }
 
-function hideGhatalSuggestions() {
-    const list = document.querySelector('.ghatal-suggestion-list');
-    if (list) {
-        list.innerHTML = '';
-        list.style.display = 'none';
-        list.setAttribute('aria-hidden', 'true');
-    }
-}
-
-function renderGhatalSuggestions(list, rawQuery) {
-    const suggestionList = document.querySelector('.ghatal-suggestion-list');
-    if (!suggestionList) return;
-    if (!list.length) {
-        suggestionList.innerHTML = '<li class="ghatal-suggestion-item">নির্বাচিত পার্টে কোনো মিল পাওয়া যায়নি</li>';
-        suggestionList.style.display = 'block';
-        suggestionList.setAttribute('aria-hidden', 'false');
-        return;
-    }
-    suggestionList.innerHTML = list.map((voter) => `
-        <li class="ghatal-suggestion-item" onclick="selectGhatalSuggestion('${escapeGhatalHtml(getGhatalVoterField(voter, 'epic'))}')">
-            <strong>${escapeGhatalHtml(getGhatalVoterField(voter, 'name'))}</strong>
-            <span>${escapeGhatalHtml(getGhatalVoterField(voter, 'relation'))}: ${escapeGhatalHtml(getGhatalVoterField(voter, 'guardian'))}
-            • EPIC: ${escapeGhatalHtml(getGhatalVoterField(voter, 'epic'))} • Part ${escapeGhatalHtml(getGhatalVoterField(voter, 'part'))}</span>
-        </li>
-    `).join('');
-    suggestionList.style.display = 'block';
-    suggestionList.setAttribute('aria-hidden', 'false');
-}
-
-function selectGhatalSuggestion(epic) {
-    const input = document.getElementById('ghatalSearchInput');
-    const clearBtn = document.getElementById('ghatalClearBtn');
-    if (input) input.value = epic;
-    if (clearBtn) clearBtn.style.display = 'block';
-    hideGhatalSuggestions();
-    searchGhatalVoters();
-}
-
 function clearGhatalSearch() {
     const input = document.getElementById('ghatalSearchInput');
     if (input) input.value = '';
     const clearBtn = document.getElementById('ghatalClearBtn');
     if (clearBtn) clearBtn.style.display = 'none';
-    hideGhatalSuggestions();
-
     const count = document.querySelector('.ghatal-list-count');
     const year = document.getElementById('ghatalRollSelect')?.value || '2026';
     const parts = ghatalAllPartsSelected
@@ -2497,8 +2454,6 @@ function searchGhatalVoters() {
     });
     const orderedMatches = [...startsWith, ...contains];
     const matches = orderedMatches.slice(0, 100);
-
-    renderGhatalSuggestions(orderedMatches.slice(0, 20), input.value);
 
     if (count) count.textContent = matches.length
         ? orderedMatches.length > 100
