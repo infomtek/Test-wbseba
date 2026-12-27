@@ -85,7 +85,8 @@ Other project files:
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
 - Search requires a non-empty, at least four-character query and runs only against the selected local JSON files.
 - Empty searches and unavailable files do not show completed lookup results.
-- Ghatal municipality service cards can be maintained in `data/ghatal/services.csv`; the CSV header is ready and no records are present.
+- The Ghatal category has one municipality service card. Its modal shows voter search plus any additional service cards maintained in `data/ghatal/services.csv`.
+- The CSV can be opened and edited in Excel; use `title,description,icon,url,theme`, then save/publish the updated CSV with the Testing site. No additional service records have been invented.
 - Focused name and speech-normalization regressions are covered by `node --test tests/ghatal-search-utils.test.js`.
 
 ## Known Search Problems

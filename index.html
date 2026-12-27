@@ -847,15 +847,8 @@
       <div id="service_ghatal_voter_search" class="service-card clr-blue" onclick="openGhatalModal()" data-keywords="ghatal municipality ghatal voter list voter search ghatal municipality voter search ঘাটাল পৌরসভা ঘাটাল পৌরসভা ভোটার তালিকা ঘাটাল ভোটার তালিকা ভোটার লিস্ট ঘাটাল">
         <div class="icon-circle">🏛️</div>
         <div class="card-info">
-          <div class="card-title">ঘাটাল পৌরসভা — ভোটার তালিকা</div>
-          <div class="card-dept">SIR Final Roll – Rev 2 – 2026 • পার্ট ১২৯</div>
-        </div>
-      </div>
-      <div id="service_ghatal_sheet_list" class="service-card clr-orange" onclick="openGhatalModal(); showGhatalSheetServices();" data-keywords="ghatal excel csv service list ঘাটাল সেবা তালিকা ঘাটাল এক্সেল লিস্ট ঘাটাল csv লিস্ট">
-        <div class="icon-circle">📋</div>
-        <div class="card-info">
-          <div class="card-title">ঘাটাল পরিষেবা লিস্ট</div>
-          <div class="card-dept">Excel / CSV থেকে ছোট সেবামূলক কার্ড</div>
+          <div class="card-title">ঘাটাল পৌরসভার পরিষেবা</div>
+          <div class="card-dept">ভোটার তালিকা ও Excel-এ সম্পাদিত অন্যান্য পরিষেবা</div>
         </div>
       </div>
     </div>
@@ -1299,25 +1292,8 @@
                     </span>
                     <span style="font-size: 18px; color: #1b365d; font-weight: bold;">➔</span>
                 </button>
-                <button type="button" class="ghatal-menu-option" onclick="showGhatalSheetServices()" style="margin-top: 10px;">
-                    <span style="display: flex; align-items: center; gap: 12px;">
-                        <span style="font-size: 28px;">📋</span>
-                        <span>
-                            <span style="display: block; font-size: 16px; font-weight: bold; color: #0f172a;">ঘাটাল পরিষেবা লিস্ট</span>
-                            <span style="display: block; font-size: 12px; color: #475569; margin-top: 3px;">Excel / CSV থেকে ছোট সেবামূলক কার্ড</span>
-                        </span>
-                    </span>
-                    <span style="font-size: 18px; color: #1b365d; font-weight: bold;">➔</span>
-                </button>
-            </div>
-
-            <div id="ghatalSheetView" class="ghatal-sheet-view">
-                <div class="ghatal-sheet-toolbar">
-                    <button type="button" onclick="backToGhatalMenu()" class="ghatal-back-btn">← Back</button>
-                    <span>ঘাটাল পরিষেবা লিস্ট</span>
-                </div>
                 <div id="ghatalSheetCards" class="ghatal-sheet-cards" role="status">
-                    <p class="ghatal-no-data"><strong>তালিকা লোড হচ্ছে...</strong></p>
+                    <p class="ghatal-no-data"><strong>Excel তালিকার পরিষেবা লোড হচ্ছে...</strong></p>
                 </div>
             </div>
 
@@ -2514,7 +2490,6 @@ function showGhatalVoterSearch() {
 function backToGhatalMenu() {
     if (ghatalSpeechActive && ghatalSpeechRecognition) ghatalSpeechRecognition.stop();
     document.getElementById('ghatalSearchView').style.display = 'none';
-    document.getElementById('ghatalSheetView').style.display = 'none';
     document.getElementById('ghatalMenuView').style.display = 'block';
     document.getElementById('ghatalMainHeader').style.display = 'flex';
     document.getElementById('ghatalModalBox').classList.remove('search-mode');
@@ -2567,7 +2542,7 @@ async function loadGhatalSheetServices() {
         );
         if (!records.length) {
             container.innerHTML =
-                '<p class="ghatal-no-data"><strong>এখনও Excel/CSV লিস্ট যুক্ত হয়নি</strong><code>data/ghatal/services.csv</code>-এ লিস্ট যোগ করুন।<br>খালি করে কোনো তালিকা দেখানো হয়নি।</p>';
+                '<p class="ghatal-no-data"><strong>এখনও অতিরিক্ত পরিষেবা যোগ হয়নি</strong><code>data/ghatal/services.csv</code>-কে Excel-এ সম্পাদনা করে Testing site-এ আপডেট করলে পরিষেবার কার্ড এখানে দেখা যাবে।<br>খালি করে কোনো তালিকা দেখানো হয়নি।</p>';
             return;
         }
         container.innerHTML = `
@@ -2576,8 +2551,18 @@ async function loadGhatalSheetServices() {
                     const title = record.title || record.name || '';
                     const description = record.description || record.desc || '';
                     const icon = record.icon || '📋';
-                    const url = record.url || '';
-                    const theme = record.theme || 'blue';
+                    const rawUrl = String(record.url || '').trim();
+                    let url = '';
+                    if (rawUrl) {
+                        try {
+                            const parsedUrl = new URL(rawUrl, window.location.href);
+                            if (['http:', 'https:'].includes(parsedUrl.protocol)) url = parsedUrl.href;
+                        } catch (error) {
+                            url = '';
+                        }
+                    }
+                    const themeNames = ['blue', 'green', 'orange', 'purple', 'pink', 'yellow'];
+                    const theme = themeNames.includes(record.theme) ? record.theme : 'blue';
                     const content = `
                         <div class="ghatal-sheet-card-icon">${escapeGhatalHtml(icon)}</div>
                         <div class="ghatal-sheet-card-info">
@@ -2591,22 +2576,14 @@ async function loadGhatalSheetServices() {
             </div>`;
     } catch (error) {
         container.innerHTML =
-            '<p class="ghatal-no-data"><strong>সেবার তালিকা লোড হয়নি</strong><code>data/ghatal/services.csv</code> ফাইলটি যোগ করুন।<br>বর্তমানে কোনো লিস্ট কল্পিত বা তৈরি করা হয়নি।</p>';
+            '<p class="ghatal-no-data"><strong>অতিরিক্ত পরিষেবার তালিকা লোড হয়নি</strong><code>data/ghatal/services.csv</code> ফাইলটি পরীক্ষা করুন।<br>ভোটার তালিকার পরিষেবাটি ব্যবহার করা যাবে।</p>';
     }
-}
-
-function showGhatalSheetServices() {
-    document.getElementById('ghatalMainHeader').style.display = 'none';
-    document.getElementById('ghatalMenuView').style.display = 'none';
-    document.getElementById('ghatalSearchView').style.display = 'none';
-    document.getElementById('ghatalSheetView').style.display = 'flex';
-    document.getElementById('ghatalModalBox').classList.add('search-mode');
-    loadGhatalSheetServices();
 }
 
 function openGhatalModal() {
     backToGhatalMenu();
     document.getElementById('ghatalModal').style.display = 'flex';
+    loadGhatalSheetServices();
 }
 
 function closeGhatalModal() {

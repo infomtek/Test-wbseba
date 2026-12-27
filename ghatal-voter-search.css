@@ -62,6 +62,8 @@
 
 .ghatal-menu-view {
   padding: 18px;
+  overflow-y: auto;
+  min-height: 0;
 }
 
 .ghatal-menu-option {
@@ -81,31 +83,8 @@
   background: #eff6ff;
 }
 
-.ghatal-sheet-view {
-  display: none;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.ghatal-sheet-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
 .ghatal-sheet-cards {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px;
-  background: #f8fafc;
+  margin-top: 10px;
 }
 
 .ghatal-sheet-grid {

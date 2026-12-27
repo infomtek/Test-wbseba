@@ -115,15 +115,9 @@
   },
   {
     "id": "service_ghatal_voter_search",
-    "name": "ঘাটাল পৌরসভা — ভোটার তালিকা",
+    "name": "ঘাটাল পৌরসভার পরিষেবা",
     "category": "groupGhatalMunicipality",
-    "aliases": ["ঘাটাল পৌরসভা", "ঘাটাল পৌরসভা ভোটার তালিকা", "ঘাটাল ভোটার তালিকা", "ভোটার লিস্ট ঘাটাল", "ঘাটাল ভোটার অনুসন্ধান", "ghatal municipality", "ghatal voter list", "ghatal municipality voter search"]
-  },
-  {
-    "id": "service_ghatal_sheet_list",
-    "name": "ঘাটাল পরিষেবা লিস্ট",
-    "category": "groupGhatalMunicipality",
-    "aliases": ["ঘাটাল সেবা তালিকা", "ঘাটাল এক্সেল লিস্ট", "ঘাটাল csv লিস্ট", "ghatal excel service list", "ghatal municipality service list"]
+    "aliases": ["ঘাটাল পৌরসভা", "ঘাটাল পৌরসভার পরিষেবা", "ঘাটাল পৌরসভা ভোটার তালিকা", "ঘাটাল ভোটার তালিকা", "ভোটার লিস্ট ঘাটাল", "ঘাটাল ভোটার অনুসন্ধান", "ঘাটাল সেবা তালিকা", "ঘাটাল এক্সেল লিস্ট", "ঘাটাল পরিষেবা", "ghatal municipality", "ghatal voter list", "ghatal municipality voter search", "ghatal excel service list", "ghatal municipality service list"]
   },
   {
     "id": "service_ration",
