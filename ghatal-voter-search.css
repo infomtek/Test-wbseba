@@ -95,6 +95,7 @@
 
 .ghatal-sheet-card {
   min-height: 78px;
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -105,6 +106,9 @@
   border: 1px solid #cbd5e1;
   background: #ffffff;
   box-shadow: 0 2px 7px rgba(15, 23, 42, 0.08);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .ghatal-sheet-card-icon {

@@ -85,8 +85,8 @@ Other project files:
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
 - Search requires a non-empty, at least four-character query and runs only against the selected local JSON files.
 - Empty searches and unavailable files do not show completed lookup results.
-- The Ghatal category has one municipality service card. Its modal shows voter search plus rows tagged `ghatal` in the shared `SERVICES_SHEET_ID` Google Sheet.
-- Ghatal sheet rows use the existing `name,dept,icon,action_link,color` fields; add a row and set `category` to `ghatal`. The current sheet has no Ghatal-tagged rows, so no additional records are shown.
+- The Ghatal category has one municipality service card. Its modal shows rows tagged `ghatal` in the shared `SERVICES_SHEET_ID` Google Sheet.
+- Ghatal sheet rows use the existing `id,category,name,dept,action_link,icon,color` fields. The `service_ration_voter` row opens the existing local-JSON voter search directly and does not need a URL.
 - Focused name and speech-normalization regressions are covered by `node --test tests/ghatal-search-utils.test.js`.
 
 ## Known Search Problems

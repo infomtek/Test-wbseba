@@ -1282,18 +1282,8 @@
             </div>
 
             <div id="ghatalMenuView" class="ghatal-menu-view">
-                <button type="button" class="ghatal-menu-option" onclick="showGhatalVoterSearch()">
-                    <span style="display: flex; align-items: center; gap: 12px;">
-                        <span style="font-size: 28px;">🔍</span>
-                        <span>
-                            <span style="display: block; font-size: 16px; font-weight: bold; color: #0f172a;">ভোটার লিস্ট নাম অনুসন্ধান</span>
-                            <span style="display: block; font-size: 12px; color: #475569; margin-top: 3px;">SIR Final Roll – Rev 2 – 2026 • পার্ট ১২৯</span>
-                        </span>
-                    </span>
-                    <span style="font-size: 18px; color: #1b365d; font-weight: bold;">➔</span>
-                </button>
                 <div id="ghatalSheetCards" class="ghatal-sheet-cards" role="status">
-                    <p class="ghatal-no-data"><strong>Excel তালিকার পরিষেবা লোড হচ্ছে...</strong></p>
+                    <p class="ghatal-no-data"><strong>শেয়ার করা পরিষেবা তালিকা লোড হচ্ছে...</strong></p>
                 </div>
             </div>
 
@@ -2544,12 +2534,20 @@ async function loadGhatalSheetServices() {
                         }
                     }
                     const theme = themeBySheetColor[String(record.color || '').trim()] || 'blue';
+                    const isGhatalVoterSearch = [
+                        'service_ration_voter',
+                        'service_voter_search',
+                        'service_ghatal_voter_search'
+                    ].includes(String(record.id || '').trim());
                     const content = `
                         <div class="ghatal-sheet-card-icon">${escapeGhatalHtml(icon)}</div>
                         <div class="ghatal-sheet-card-info">
                             <div class="ghatal-sheet-card-title">${escapeGhatalHtml(title)}</div>
                             ${description ? `<div class="ghatal-sheet-card-desc">${escapeGhatalHtml(description)}</div>` : ''}
                         </div>`;
+                    if (isGhatalVoterSearch) {
+                        return `<button type="button" class="ghatal-sheet-card ghatal-sheet-${escapeGhatalHtml(theme)}" onclick="showGhatalVoterSearch()">${content}</button>`;
+                    }
                     return url
                         ? `<a class="ghatal-sheet-card ghatal-sheet-${escapeGhatalHtml(theme)}" href="${escapeGhatalHtml(url)}" target="_blank" rel="noopener noreferrer">${content}</a>`
                         : `<div class="ghatal-sheet-card ghatal-sheet-${escapeGhatalHtml(theme)}">${content}</div>`;
