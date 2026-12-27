@@ -848,7 +848,7 @@
         <div class="icon-circle">🏛️</div>
         <div class="card-info">
           <div class="card-title">ঘাটাল পৌরসভার পরিষেবা</div>
-          <div class="card-dept">ভোটার তালিকা ও Excel-এ সম্পাদিত অন্যান্য পরিষেবা</div>
+          <div class="card-dept">ভোটার তালিকা ও শেয়ার করা Google Sheet-এর পরিষেবা</div>
         </div>
       </div>
     </div>
@@ -2495,63 +2495,45 @@ function backToGhatalMenu() {
     document.getElementById('ghatalModalBox').classList.remove('search-mode');
 }
 
-function parseGhatalCsvLine(line) {
-    const fields = [];
-    let field = '';
-    let quoted = false;
-    for (let index = 0; index < line.length; index++) {
-        const char = line[index];
-        if (char === '"' && quoted && line[index + 1] === '"') {
-            field += '"';
-            index++;
-        } else if (char === '"') {
-            quoted = !quoted;
-        } else if (char === ',' && !quoted) {
-            fields.push(field.trim());
-            field = '';
-        } else {
-            field += char;
-        }
-    }
-    fields.push(field.trim());
-    return fields;
-}
-
-function parseGhatalCsv(text) {
-    const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(line => line.trim());
-    if (!lines.length) return [];
-    const headers = parseGhatalCsvLine(lines.shift()).map(header =>
-        header.toLocaleLowerCase('en').replace(/[\s_-]+/g, '')
-    );
-    return lines.map(line => {
-        const values = parseGhatalCsvLine(line);
-        const record = {};
-        headers.forEach((header, index) => record[header] = values[index] || '');
-        return record;
-    });
-}
-
 async function loadGhatalSheetServices() {
     const container = document.getElementById('ghatalSheetCards');
     if (!container) return;
     try {
-        const response = await fetch('data/ghatal/services.csv', { cache: 'no-store' });
-        if (!response.ok) throw new Error('CSV not available');
-        const records = parseGhatalCsv(await response.text()).filter(record =>
-            record.title || record.name
+        const response = await fetch(
+            `https://opensheet.elk.sh/${SERVICES_SHEET_ID}/Sheet1`,
+            { cache: 'no-store' }
+        );
+        if (!response.ok) throw new Error(`Google Sheet request failed: ${response.status}`);
+        const rows = await response.json();
+        if (!Array.isArray(rows)) throw new Error('Google Sheet response is not a list');
+        const records = rows.filter(record =>
+            String(record.category || '').trim().toLocaleLowerCase('en') === 'ghatal'
+            && (record.name || record.title)
         );
         if (!records.length) {
             container.innerHTML =
-                '<p class="ghatal-no-data"><strong>এখনও অতিরিক্ত পরিষেবা যোগ হয়নি</strong><code>data/ghatal/services.csv</code>-কে Excel-এ সম্পাদনা করে Testing site-এ আপডেট করলে পরিষেবার কার্ড এখানে দেখা যাবে।<br>খালি করে কোনো তালিকা দেখানো হয়নি।</p>';
+                '<p class="ghatal-no-data"><strong>এখনও অতিরিক্ত পরিষেবা যোগ হয়নি</strong>শেয়ার করা পরিষেবা Google Sheet-এ নতুন সারি যোগ করে category ঘরে <code>ghatal</code> লিখুন।<br>খালি করে কোনো তালিকা দেখানো হয়নি।</p>';
             return;
         }
+        const themeBySheetColor = {
+            'clr-blue': 'blue',
+            'clr-green': 'green',
+            'clr-orange': 'orange',
+            'clr-basanti': 'orange',
+            'clr-yellow': 'yellow',
+            'clr-purple': 'purple',
+            'clr-indigo': 'purple',
+            'clr-pink': 'pink',
+            'clr-red': 'pink',
+            'clr-teal': 'green'
+        };
         container.innerHTML = `
             <div class="ghatal-sheet-grid">
                 ${records.map((record) => {
-                    const title = record.title || record.name || '';
-                    const description = record.description || record.desc || '';
+                    const title = record.name || record.title || '';
+                    const description = record.dept || record.description || record.desc || '';
                     const icon = record.icon || '📋';
-                    const rawUrl = String(record.url || '').trim();
+                    const rawUrl = String(record.action_link || record.url || '').trim();
                     let url = '';
                     if (rawUrl) {
                         try {
@@ -2561,8 +2543,7 @@ async function loadGhatalSheetServices() {
                             url = '';
                         }
                     }
-                    const themeNames = ['blue', 'green', 'orange', 'purple', 'pink', 'yellow'];
-                    const theme = themeNames.includes(record.theme) ? record.theme : 'blue';
+                    const theme = themeBySheetColor[String(record.color || '').trim()] || 'blue';
                     const content = `
                         <div class="ghatal-sheet-card-icon">${escapeGhatalHtml(icon)}</div>
                         <div class="ghatal-sheet-card-info">
@@ -2576,7 +2557,7 @@ async function loadGhatalSheetServices() {
             </div>`;
     } catch (error) {
         container.innerHTML =
-            '<p class="ghatal-no-data"><strong>অতিরিক্ত পরিষেবার তালিকা লোড হয়নি</strong><code>data/ghatal/services.csv</code> ফাইলটি পরীক্ষা করুন।<br>ভোটার তালিকার পরিষেবাটি ব্যবহার করা যাবে।</p>';
+            '<p class="ghatal-no-data"><strong>অতিরিক্ত পরিষেবার তালিকা লোড হয়নি</strong>শেয়ার করা Google Sheet-এ সংযোগ করা যায়নি।<br>ভোটার তালিকার পরিষেবাটি ব্যবহার করা যাবে।</p>';
     }
 }
 
