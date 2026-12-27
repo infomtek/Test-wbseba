@@ -785,13 +785,6 @@
                 </div>
                 <div class="category-body">
                     <div id="serviceGrid1" class="app-view-grid">
-                        <div id="service_ghatal_camp" class="service-card clr-basanti" onclick="openModal('ghatalCampModal')" data-keywords="jonokalyan shibir seva sankalp ghatal camp জনকল্যাণ শিবির সেবা সংকল্প ক্যাম্প ঘাটাল বিধানসভা ১৪টি প্রকল্প">
-                            <div class="icon-circle">⛺</div>
-                            <div class="card-info">
-                                <div class="card-title">জনকল্যাণ শিবির (ঘাটাল বিধানসভা)</div>
-                                <div class="card-dept">১৪টি সরকারি প্রকল্প ও প্রয়োজনীয় নথিপত্রের তালিকা</div>
-                            </div>
-                        </div>
                         <a id="service_pension" href="https://samarth.wb.gov.in/track-applicant-public" target="_blank" class="service-card clr-purple" data-keywords="pension samarth bardhokya bidhoba dibyango ভাতা বার্ধক্য বিধবা দিব্যাঙ্গ">
                             <div class="icon-circle">♿</div>
                             <div class="card-info">
@@ -856,6 +849,13 @@
         <div class="card-info">
           <div class="card-title">ঘাটাল পৌরসভা — ভোটার তালিকা</div>
           <div class="card-dept">SIR Final Roll – Rev 2 – 2026 • পার্ট ১২৯</div>
+        </div>
+      </div>
+      <div id="service_ghatal_sheet_list" class="service-card clr-orange" onclick="openGhatalModal(); showGhatalSheetServices();" data-keywords="ghatal excel csv service list ঘাটাল সেবা তালিকা ঘাটাল এক্সেল লিস্ট ঘাটাল csv লিস্ট">
+        <div class="icon-circle">📋</div>
+        <div class="card-info">
+          <div class="card-title">ঘাটাল পরিষেবা লিস্ট</div>
+          <div class="card-dept">Excel / CSV থেকে ছোট সেবামূলক কার্ড</div>
         </div>
       </div>
     </div>
@@ -1299,6 +1299,26 @@
                     </span>
                     <span style="font-size: 18px; color: #1b365d; font-weight: bold;">➔</span>
                 </button>
+                <button type="button" class="ghatal-menu-option" onclick="showGhatalSheetServices()" style="margin-top: 10px;">
+                    <span style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 28px;">📋</span>
+                        <span>
+                            <span style="display: block; font-size: 16px; font-weight: bold; color: #0f172a;">ঘাটাল পরিষেবা লিস্ট</span>
+                            <span style="display: block; font-size: 12px; color: #475569; margin-top: 3px;">Excel / CSV থেকে ছোট সেবামূলক কার্ড</span>
+                        </span>
+                    </span>
+                    <span style="font-size: 18px; color: #1b365d; font-weight: bold;">➔</span>
+                </button>
+            </div>
+
+            <div id="ghatalSheetView" class="ghatal-sheet-view">
+                <div class="ghatal-sheet-toolbar">
+                    <button type="button" onclick="backToGhatalMenu()" class="ghatal-back-btn">← Back</button>
+                    <span>ঘাটাল পরিষেবা লিস্ট</span>
+                </div>
+                <div id="ghatalSheetCards" class="ghatal-sheet-cards" role="status">
+                    <p class="ghatal-no-data"><strong>তালিকা লোড হচ্ছে...</strong></p>
+                </div>
             </div>
 
             <div id="ghatalSearchView" class="ghatal-search-view">
@@ -1351,54 +1371,6 @@
                         <strong>নাম বা EPIC লিখুন</strong>
                         খালি অনুসন্ধান চালানো হবে না। চার অক্ষর লিখলেই স্বয়ংক্রিয়ভাবে মিল পাওয়া যাবে।
                     </p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- মোডাল: জনকল্যাণ শিবির (ঘাটাল বিধানসভা) -->
-    <div id="ghatalCampModal" class="modal-overlay" onclick="closeModal('ghatalCampModal')">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <h3>⛺ জনকল্যাণ শিবির (ঘাটাল বিধানসভা)</h3>
-                <button class="modal-close" onclick="closeModal('ghatalCampModal')">&times;</button>
-            </div>
-            <div class="modal-scroll-area">
-                <div style="background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;">
-                    <div style="font-size: 14.5px; font-weight: 800; color: #c2410c;">তারিখ: ২ - ৪ঠা অক্টোবর, ২০২৬ (ঘাটাল বিধানসভা)</div>
-                    <div style="font-size: 12px; font-weight: 600; color: #9a3412; margin-top: 2px;">জনতার সুবিধার্থে ক্যাম্পে উপস্থিত সরকারি প্রকল্পের তালিকা</div>
-                </div>
-
-                <div style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">
-                    <span>📋 যে সমস্ত কাজগুলি হবে (১৪টি সরকারি প্রকল্প):</span>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 14px;">
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">১. বার্ধক্য ভাতা</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">২. PM আবাস যোজনা</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">৩. বিধবা ভাতা</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">৪. আয়ুষ্মান ভারত</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">৫. প্রতিবন্ধী ভাতা</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">৬. PM সূর্যঘর</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">৭. কৃষকবন্ধু</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">৮. নতুন আবেদন</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">৯. অন্নপূর্ণা যোজনা</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">১০. আটকে থাকা টাকা সমাধান</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">১১. PM-KISAN</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">১২. PMAY</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">১৩. KCC</span></div>
-                    <div class="sub-card-row sub-theme-orange" style="margin-bottom: 0; padding: 9px 11px;"><span class="bs-title" style="font-size: 12.8px;">১৪. হেল্পডেস্ক ও তথ্য সহায়তা</span></div>
-                </div>
-
-                <div style="background: var(--bg-color); border: 1.5px solid var(--card-border); border-radius: 14px; padding: 12px 14px;">
-                    <div style="font-size: 13.5px; font-weight: 800; color: var(--text-main); margin-bottom: 7px;">📄 প্রয়োজনীয় নথিপত্র:</div>
-                    <div style="display: flex; flex-direction: column; gap: 5px; font-size: 12.2px; font-weight: 600; color: var(--text-sub);">
-                        <div>✔ আধার কার্ড</div>
-                        <div>✔ ব্যাংক পাসবুক</div>
-                        <div>✔ পাসপোর্ট মাপের ছবি</div>
-                        <div>✔ জমির কাগজ (প্রযোজ্য ক্ষেত্রে)</div>
-                        <div>✔ মোবাইল নম্বর</div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -2542,9 +2514,94 @@ function showGhatalVoterSearch() {
 function backToGhatalMenu() {
     if (ghatalSpeechActive && ghatalSpeechRecognition) ghatalSpeechRecognition.stop();
     document.getElementById('ghatalSearchView').style.display = 'none';
+    document.getElementById('ghatalSheetView').style.display = 'none';
     document.getElementById('ghatalMenuView').style.display = 'block';
     document.getElementById('ghatalMainHeader').style.display = 'flex';
     document.getElementById('ghatalModalBox').classList.remove('search-mode');
+}
+
+function parseGhatalCsvLine(line) {
+    const fields = [];
+    let field = '';
+    let quoted = false;
+    for (let index = 0; index < line.length; index++) {
+        const char = line[index];
+        if (char === '"' && quoted && line[index + 1] === '"') {
+            field += '"';
+            index++;
+        } else if (char === '"') {
+            quoted = !quoted;
+        } else if (char === ',' && !quoted) {
+            fields.push(field.trim());
+            field = '';
+        } else {
+            field += char;
+        }
+    }
+    fields.push(field.trim());
+    return fields;
+}
+
+function parseGhatalCsv(text) {
+    const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(line => line.trim());
+    if (!lines.length) return [];
+    const headers = parseGhatalCsvLine(lines.shift()).map(header =>
+        header.toLocaleLowerCase('en').replace(/[\s_-]+/g, '')
+    );
+    return lines.map(line => {
+        const values = parseGhatalCsvLine(line);
+        const record = {};
+        headers.forEach((header, index) => record[header] = values[index] || '');
+        return record;
+    });
+}
+
+async function loadGhatalSheetServices() {
+    const container = document.getElementById('ghatalSheetCards');
+    if (!container) return;
+    try {
+        const response = await fetch('data/ghatal/services.csv', { cache: 'no-store' });
+        if (!response.ok) throw new Error('CSV not available');
+        const records = parseGhatalCsv(await response.text()).filter(record =>
+            record.title || record.name
+        );
+        if (!records.length) {
+            container.innerHTML =
+                '<p class="ghatal-no-data"><strong>এখনও Excel/CSV লিস্ট যুক্ত হয়নি</strong><code>data/ghatal/services.csv</code>-এ লিস্ট যোগ করুন।<br>খালি করে কোনো তালিকা দেখানো হয়নি।</p>';
+            return;
+        }
+        container.innerHTML = `
+            <div class="ghatal-sheet-grid">
+                ${records.map((record) => {
+                    const title = record.title || record.name || '';
+                    const description = record.description || record.desc || '';
+                    const icon = record.icon || '📋';
+                    const url = record.url || '';
+                    const theme = record.theme || 'blue';
+                    const content = `
+                        <div class="ghatal-sheet-card-icon">${escapeGhatalHtml(icon)}</div>
+                        <div class="ghatal-sheet-card-info">
+                            <div class="ghatal-sheet-card-title">${escapeGhatalHtml(title)}</div>
+                            ${description ? `<div class="ghatal-sheet-card-desc">${escapeGhatalHtml(description)}</div>` : ''}
+                        </div>`;
+                    return url
+                        ? `<a class="ghatal-sheet-card ghatal-sheet-${escapeGhatalHtml(theme)}" href="${escapeGhatalHtml(url)}" target="_blank" rel="noopener noreferrer">${content}</a>`
+                        : `<div class="ghatal-sheet-card ghatal-sheet-${escapeGhatalHtml(theme)}">${content}</div>`;
+                }).join('')}
+            </div>`;
+    } catch (error) {
+        container.innerHTML =
+            '<p class="ghatal-no-data"><strong>সেবার তালিকা লোড হয়নি</strong><code>data/ghatal/services.csv</code> ফাইলটি যোগ করুন।<br>বর্তমানে কোনো লিস্ট কল্পিত বা তৈরি করা হয়নি।</p>';
+    }
+}
+
+function showGhatalSheetServices() {
+    document.getElementById('ghatalMainHeader').style.display = 'none';
+    document.getElementById('ghatalMenuView').style.display = 'none';
+    document.getElementById('ghatalSearchView').style.display = 'none';
+    document.getElementById('ghatalSheetView').style.display = 'flex';
+    document.getElementById('ghatalModalBox').classList.add('search-mode');
+    loadGhatalSheetServices();
 }
 
 function openGhatalModal() {
