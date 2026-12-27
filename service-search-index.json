@@ -60,12 +60,6 @@
     "aliases": ["ইনকাম সার্টিফিকেট স্ট্যাটাস", "আয় সার্টিফিকেট স্ট্যাটাস", "ইনকাম আবেদন স্ট্যাটাস", "income certificate status", "income application status", "panchayat income status"]
   },
   {
-    "id": "service_ghatal_camp",
-    "name": "জনকল্যাণ শিবির (সেবা সেতু অভিযান)",
-    "category": "groupSocial",
-    "aliases": ["জনকল্যাণ শিবির", "সেবা সেতু", "সেবা সেতু অভিযান", "সরকারি শিবির", "দুয়ারে সরকার শিবির", "জন কল্যাণ শিবির", "seba setu", "seva setu", "janakalyan camp", "government service camp"]
-  },
-  {
     "id": "service_pension",
     "name": "WB বার্ধক্য বিধবা দিব্যাঙ্গ ভাতা",
     "category": "groupSocial",
@@ -121,9 +115,9 @@
   },
   {
     "id": "service_ghatal_voter_search",
-    "name": "ঘাটাল পৌরসভা — ভোটার তালিকা",
+    "name": "ঘাটাল পৌরসভার পরিষেবা",
     "category": "groupGhatalMunicipality",
-    "aliases": ["ঘাটাল পৌরসভা", "ঘাটাল পৌরসভা ভোটার তালিকা", "ঘাটাল ভোটার তালিকা", "ভোটার লিস্ট ঘাটাল", "ঘাটাল ভোটার অনুসন্ধান", "ghatal municipality", "ghatal voter list", "ghatal municipality voter search"]
+    "aliases": ["ঘাটাল পৌরসভা", "ঘাটাল পৌরসভার পরিষেবা", "ঘাটাল পৌরসভা ভোটার তালিকা", "ঘাটাল ভোটার তালিকা", "ভোটার লিস্ট ঘাটাল", "ঘাটাল ভোটার অনুসন্ধান", "ভোটার কার্ডের নাম অনুসন্ধান", "ঘাটাল সেবা তালিকা", "ঘাটাল এক্সেল লিস্ট", "ঘাটাল পরিষেবা", "ghatal municipality", "ghatal voter list", "ghatal municipality voter search", "voter card name search", "ghatal excel service list", "ghatal municipality service list"]
   },
   {
     "id": "service_ration",

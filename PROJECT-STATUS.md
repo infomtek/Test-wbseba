@@ -67,6 +67,7 @@ Other project files:
 
 - The Cyber Scam Checker and its URL/screenshot scanning code have been removed from the testing site.
 - The Cyber Warning modal/audio and cybercrime hotline contacts remain available; the former category and search aliases have been repurposed for Ghatal Municipality voter-list search.
+- The duplicate Ghatal camp card/modal has been removed from the Social Protection category.
 
 ## Ghatal Municipality Voter Search
 - SIR Final Roll – Rev 2 – 2026 Part 129 voter data is stored under `data/ghatal/2026/129.json`.
@@ -84,6 +85,8 @@ Other project files:
 - Additional roll years and parts can be added under `data/ghatal/<year>/<part>.json` and listed in `data/ghatal/manifest.json`.
 - Search requires a non-empty, at least four-character query and runs only against the selected local JSON files.
 - Empty searches and unavailable files do not show completed lookup results.
+- The Ghatal category has one municipality service card. Its modal shows rows tagged `ghatal` in the shared `SERVICES_SHEET_ID` Google Sheet.
+- Ghatal sheet rows use the existing `id,category,name,dept,action_link,icon,color` fields. The `service_ration_voter` row opens the existing local-JSON voter search directly and does not need a URL.
 - Focused name and speech-normalization regressions are covered by `node --test tests/ghatal-search-utils.test.js`.
 
 ## Known Search Problems

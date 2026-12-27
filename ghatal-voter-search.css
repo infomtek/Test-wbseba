@@ -62,6 +62,8 @@
 
 .ghatal-menu-view {
   padding: 18px;
+  overflow-y: auto;
+  min-height: 0;
 }
 
 .ghatal-menu-option {
@@ -80,6 +82,71 @@
 .ghatal-menu-option:hover {
   background: #eff6ff;
 }
+
+.ghatal-sheet-cards {
+  margin-top: 10px;
+}
+
+.ghatal-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ghatal-sheet-card {
+  min-height: 78px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.08);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ghatal-sheet-card-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.ghatal-sheet-card-info {
+  min-width: 0;
+}
+
+.ghatal-sheet-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.ghatal-sheet-card-desc {
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #475569;
+}
+
+.ghatal-sheet-blue { border-color: #93c5fd; background: #eff6ff; }
+.ghatal-sheet-green { border-color: #86efac; background: #f0fdf4; }
+.ghatal-sheet-orange { border-color: #fdba74; background: #fff7ed; }
+.ghatal-sheet-purple { border-color: #c4b5fd; background: #f5f3ff; }
+.ghatal-sheet-pink { border-color: #f9a8d4; background: #fdf2f8; }
+.ghatal-sheet-yellow { border-color: #fde047; background: #fefce8; }
 
 .ghatal-search-view {
   display: none;
@@ -501,6 +568,20 @@
 }
 
 @media (max-width: 560px) {
+  .ghatal-sheet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ghatal-sheet-card {
+    min-height: 72px;
+    padding: 8px;
+  }
+
+  .ghatal-sheet-card-icon {
+    width: 34px;
+    height: 34px;
+  }
+
   .ghatal-voter-table {
     --ghatal-sl-column-width: 34px;
     min-width: 710px;
