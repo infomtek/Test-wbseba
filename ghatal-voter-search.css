@@ -322,6 +322,14 @@
   cursor: not-allowed;
 }
 
+.ghatal-part-status {
+  margin-left: auto;
+  color: #b45309;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .ghatal-part-check input {
   accent-color: #2563eb;
 }

@@ -116,13 +116,29 @@
         }
 
         .header-title {
-            font-size: 30px;
-            font-weight: 800;
+            font-size: 20px;
+            font-weight: 900;
             display: flex;
             align-items: center;
             gap: 8px;
             letter-spacing: -0.2px;
         }
+
+        .header-home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            margin-left: 2px;
+            padding: 0;
+            border: 1px solid rgba(255,255,255,0.38);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.14);
+            color: inherit;
+            cursor: pointer;
+        }
+        .header-home-btn .material-symbols-outlined { font-size: 20px; }
 
         .header-controls {
             display: flex;
@@ -606,7 +622,10 @@
         <div class="header-top">
             <div class="header-title">
                 <span class="material-symbols-outlined">account_balance</span>
-                নাগরিক পরিষেবা
+                <span>নাগরিক পরিষেবা</span>
+                <button type="button" class="header-home-btn" onclick="window.location.assign('/')" title="হোম পেজ" aria-label="হোম পেজ">
+                    <span class="material-symbols-outlined">home</span>
+                </button>
             </div>
             <div class="header-controls">
                 <button class="header-btn" onclick="toggleLayoutView()" title="লিস্ট/গ্রিড ভিউ">
@@ -2088,15 +2107,35 @@ async function loadGhatalAvailableParts() {
         catalog = [];
     }
 
-    ['2027', '2026', '2002'].forEach((availableYear) => {
-        const option = yearSelect.querySelector(`option[value="${availableYear}"]`);
-        if (option) option.disabled = !(manifest && Array.isArray(manifest[availableYear]) && manifest[availableYear].length);
+    ghatalPartsCatalog = Array.isArray(catalog) ? catalog : [];
+    const manifestParts = manifest && Array.isArray(manifest[year]) ? manifest[year] : [];
+    ghatalPartsCatalog.forEach((part) => {
+        if (manifestParts.includes(part.code)) part.status = 'available';
     });
 
-    ghatalPartsCatalog = Array.isArray(catalog) ? catalog : [];
-    const availableParts = manifest && Array.isArray(manifest[year]) ? manifest[year] : [];
-    ghatalPartsCatalog.forEach((part) => {
-        if (availableParts.includes(part.code) && part.status === 'pending') part.status = 'available';
+    await Promise.all(ghatalPartsCatalog.filter((part) => part.status !== 'available').map(async (part) => {
+        const candidates = [`Part_${part.code}.json`, part.file, `${part.code}.json`].filter(Boolean);
+        for (const fileName of [...new Set(candidates)]) {
+            try {
+                const response = await fetch(`data/ghatal/${encodeURIComponent(year)}/${encodeURIComponent(fileName)}`, { cache: 'no-store' });
+                if (!response.ok) continue;
+                const data = await response.json();
+                if (Array.isArray(data)) {
+                    part.status = 'available';
+                    return;
+                }
+            } catch (error) {
+                // Keep unavailable parts marked as updating.
+            }
+        }
+    }));
+
+    const availableParts = ghatalPartsCatalog.filter((part) => part.status === 'available').map((part) => part.code);
+    ['2027', '2026', '2002'].forEach((availableYear) => {
+        const option = yearSelect.querySelector(`option[value="${availableYear}"]`);
+        if (option) option.disabled = !(availableYear === year
+            ? availableParts.length
+            : manifest && Array.isArray(manifest[availableYear]) && manifest[availableYear].length);
     });
 
     ghatalSelectedParts.forEach((part) => {
@@ -2151,6 +2190,7 @@ function filterGhatalPartPanel(query) {
                        ${checked ? 'checked' : ''} ${available ? '' : 'disabled'}
                        onchange="toggleGhatalPartSelection('${escapeGhatalHtml(part.code)}', this.checked)">
                 <span>${escapeGhatalHtml(part.code)} - ${escapeGhatalHtml(part.station)}</span>
+                ${available ? '' : '<small class="ghatal-part-status">Updating...</small>'}
             </label>
         `;
     }).join('');
