@@ -116,29 +116,20 @@
         }
 
         .header-title {
-            font-size: 20px;
+            font-size: 40px;
             font-weight: 900;
             display: flex;
             align-items: center;
             gap: 8px;
             letter-spacing: -0.2px;
+            white-space: nowrap;
         }
 
-        .header-home-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            height: 34px;
-            margin-left: 2px;
-            padding: 0;
-            border: 1px solid rgba(255,255,255,0.38);
-            border-radius: 10px;
-            background: rgba(255,255,255,0.14);
-            color: inherit;
-            cursor: pointer;
+        @media (max-width: 480px) {
+            .header-top { flex-wrap: wrap; row-gap: 10px; }
+            .header-title { font-size: clamp(32px, 11vw, 40px); }
+            .header-controls { margin-left: auto; }
         }
-        .header-home-btn .material-symbols-outlined { font-size: 20px; }
 
         .header-controls {
             display: flex;
@@ -623,13 +614,13 @@
             <div class="header-title">
                 <span class="material-symbols-outlined">account_balance</span>
                 <span>নাগরিক পরিষেবা</span>
-                <button type="button" class="header-home-btn" onclick="window.location.assign('/')" title="হোম পেজ" aria-label="হোম পেজ">
-                    <span class="material-symbols-outlined">home</span>
-                </button>
             </div>
             <div class="header-controls">
                 <button class="header-btn" onclick="toggleLayoutView()" title="লিস্ট/গ্রিড ভিউ">
                     <span class="material-symbols-outlined" id="viewIcon">view_list</span>
+                </button>
+                <button class="header-btn" onclick="window.location.assign('/')" title="হোম পেজ" aria-label="হোম পেজ">
+                    <span class="material-symbols-outlined">home</span>
                 </button>
                 <button class="header-btn" onclick="toggleTheme()" title="ডার্ক/লাইট মোড">
                     <span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
