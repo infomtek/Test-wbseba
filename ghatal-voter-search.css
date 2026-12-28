@@ -499,7 +499,7 @@
 .ghatal-col-epic { width: 108px; }
 .ghatal-col-house { width: 56px; }
 .ghatal-col-part { width: 50px; }
-.ghatal-col-station { width: 174px; }
+.ghatal-col-status { width: 130px; }
 
 .ghatal-voter-table th,
 .ghatal-voter-table td {
@@ -575,6 +575,23 @@
   letter-spacing: 0.15px;
 }
 
+.ghatal-voter-table tbody tr.ghatal-row-inactive > td {
+  background: #fee2e2 !important;
+  color: #991b1b;
+}
+
+.ghatal-voter-table tbody tr.ghatal-row-shifted > td,
+.ghatal-voter-table tbody tr.ghatal-row-adjudication > td {
+  background: #ffedd5 !important;
+  color: #9a3412;
+}
+
+.ghatal-voter-table tbody tr.ghatal-row-inactive .ghatal-voter-status,
+.ghatal-voter-table tbody tr.ghatal-row-shifted .ghatal-voter-status,
+.ghatal-voter-table tbody tr.ghatal-row-adjudication .ghatal-voter-status {
+  font-weight: 700;
+}
+
 @media (max-width: 560px) {
   .ghatal-sheet-card {
     min-height: 60px;
@@ -601,7 +618,7 @@
   .ghatal-col-epic { width: 96px; }
   .ghatal-col-house { width: 48px; }
   .ghatal-col-part { width: 42px; }
-  .ghatal-col-station { width: 158px; }
+  .ghatal-col-status { width: 130px; }
 
   .ghatal-voter-table th,
   .ghatal-voter-table td {

@@ -2069,13 +2069,32 @@ function getGhatalVoterField(voter, field) {
         part: ['partNo', 'Part No'],
         gender: ['gender', 'Gender'],
         age: ['age', 'Age'],
-        house: ['houseNo', 'House No']
+        house: ['houseNo', 'House No'],
+        status: ['status', 'Status', 'currentStatus', 'Current Status', 'voterStatus', 'Voter Status', 'active', 'Active', 'isActive', 'Is Active']
     };
     const keys = aliases[field] || [field];
     for (const key of keys) {
         if (voter[key] !== undefined && voter[key] !== null) return voter[key];
     }
     return '';
+}
+
+function getGhatalVoterStatus(voter) {
+    const fieldStatus = getGhatalVoterField(voter, 'status');
+    const rawStatus = fieldStatus !== '' ? fieldStatus :
+        (voter.active ?? voter.Active ?? voter.isActive ?? voter['Is Active']);
+    if (typeof rawStatus === 'boolean') return rawStatus ? { label: 'Active', tone: 'active' } : { label: 'Inactive', tone: 'inactive' };
+    const label = String(rawStatus || '').trim();
+    const normalized = label.toLowerCase();
+    if (!label) return { label: 'Status unavailable', tone: 'unknown' };
+    if (/^(yes|true|1|active)$/i.test(label)) return { label: 'Active', tone: 'active' };
+    if (/^(no|false|0|inactive)$/i.test(label)) return { label: 'Inactive', tone: 'inactive' };
+    if (normalized.includes('adjudicat')) return { label, tone: 'adjudication' };
+    if (normalized.includes('shift')) return { label, tone: 'shifted' };
+    if (normalized.includes('delet') || normalized.includes('expired') || normalized.includes('not qualified') || normalized.includes('inactive')) {
+        return { label, tone: 'inactive' };
+    }
+    return { label, tone: 'active' };
 }
 
 async function loadGhatalAvailableParts() {
@@ -2396,17 +2415,18 @@ function renderGhatalVoterTable(voters, query = '') {
                     <col class="ghatal-col-sl"><col class="ghatal-col-name"><col class="ghatal-col-gender">
                     <col class="ghatal-col-age"><col class="ghatal-col-guardian"><col class="ghatal-col-relation">
                     <col class="ghatal-col-epic"><col class="ghatal-col-house"><col class="ghatal-col-part">
-                    <col class="ghatal-col-station">
+                    <col class="ghatal-col-status">
                 </colgroup>
                 <thead>
                     <tr>
                         <th>SL</th><th>নাম</th><th>লিঙ্গ</th><th>বয়স</th><th>অভিভাবক</th>
-                        <th>সম্পর্ক</th><th>EPIC</th><th>বাড়ি</th><th>Part</th><th>Polling Station</th>
+                        <th>সম্পর্ক</th><th>EPIC</th><th>বাড়ি</th><th>Part</th><th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
-                    ${voters.map((voter) => `
-                        <tr>
+                    ${voters.map((voter) => {
+                        const status = getGhatalVoterStatus(voter);
+                        return `<tr class="ghatal-row-${status.tone}">
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'sn'))}</td>
                             <td class="ghatal-voter-name">${highlightGhatalMatch(getGhatalVoterField(voter, 'name'), query)}</td>
                             <td>${escapeGhatalHtml(getGhatalGenderLabel(getGhatalVoterField(voter, 'gender')))}</td>
@@ -2416,9 +2436,9 @@ function renderGhatalVoterTable(voters, query = '') {
                             <td class="ghatal-voter-epic">${highlightGhatalMatch(getGhatalVoterField(voter, 'epic'), query)}</td>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'house'))}</td>
                             <td>${escapeGhatalHtml(getGhatalVoterField(voter, 'part'))}</td>
-                            <td>${escapeGhatalHtml(getGhatalStationName(getGhatalVoterField(voter, 'part')))}</td>
-                        </tr>
-                    `).join('')}
+                            <td class="ghatal-voter-status">${escapeGhatalHtml(status.label)}</td>
+                        </tr>`;
+                    }).join('')}
                 </tbody>
             </table>
         </div>`;
