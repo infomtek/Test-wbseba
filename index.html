@@ -2549,7 +2549,10 @@ async function loadGhatalSheetServices() {
         container.innerHTML = `
             <div class="ghatal-sheet-grid">
                 ${records.map((record) => {
-                    const title = record.name || record.title || '';
+                    const recordId = String(record.id || '').trim();
+                    const title = recordId === 'service_ghatal_voter_search'
+                        ? 'ভোটার লিস্ট - SIR FinalRoll-Rev2 - 2026'
+                        : record.name || record.title || '';
                     const description = record.dept || record.description || record.desc || '';
                     const icon = record.icon || '📋';
                     const rawUrl = String(record.action_link || record.url || '').trim();
@@ -2567,7 +2570,7 @@ async function loadGhatalSheetServices() {
                         'service_ration_voter',
                         'service_voter_search',
                         'service_ghatal_voter_search'
-                    ].includes(String(record.id || '').trim());
+                    ].includes(recordId);
                     const content = `
                         <div class="ghatal-sheet-card-icon">${escapeGhatalHtml(icon)}</div>
                         <div class="ghatal-sheet-card-info">
