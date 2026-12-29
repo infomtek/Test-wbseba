@@ -4833,7 +4833,7 @@
     "relation": "Father",
     "epic": "NUT0640128",
     "houseNo": "n0094",
-    "status": "Deleted - E (Expired)"
+    "status": "Active"
   },
   {
     "partNo": 149,
@@ -4845,7 +4845,7 @@
     "relation": "Husband",
     "epic": "WB/28/197/324263",
     "houseNo": "n009",
-    "status": "Active"
+    "status": "Deleted - E (Expired)"
   },
   {
     "partNo": 149,
@@ -6305,7 +6305,7 @@
     "name": "Sudha Pramanik",
     "gender": "Female",
     "age": null,
-    "guardian": "",
+    "guardian": "Goutam Pramanik",
     "relation": "Husband",
     "epic": "NUT2352086",
     "houseNo": "",
